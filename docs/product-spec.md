@@ -5,7 +5,7 @@ Working name: Fluenture (fluent + adventure)
 
 ## 1. Vision
 
-Fluenture is a language-learning app in the spirit of Duolingo, built around three ideas that Duolingo does not offer:
+Fluenture is a language-learning app with short, game-like practice sessions, built around three ideas that typical apps of this kind do not offer:
 
 1. **Explain first, then practice.** Every lesson opens with a short explanation (what an article is, when to use present perfect, in/on/at) and only then moves to exercises.
 2. **The learner chooses.** No forced path. The learner picks the language, the area (expressions, verb tenses, sentence structure, pronunciation, reading, listening, writing) and the section, and can jump anywhere at any time.
@@ -25,7 +25,7 @@ Primary goal: help one learner move from B2 to fluent spoken English. The first 
 Language (English, later Italian)
   -> Area (Expressions, Verb tenses, Sentence structure, Pronunciation, Reading, Listening, Writing)
      -> Section (e.g. "Greetings", "Work", "Travel"; "Present perfect"; "in / on / at")
-        -> Lesson (mini-lesson + 10 exercises)
+        -> Lesson (mini-lesson + 10 to 15 exercises)
 ```
 
 Rules:
@@ -36,11 +36,13 @@ Rules:
 
 ## 4. Lesson model
 
-A lesson = one mini-lesson (about 30 seconds of reading) + exactly 10 exercises.
+A lesson = one mini-lesson (about 30 seconds of reading) + a session of 10 to 15 exercises.
+
+The content of a lesson holds a pool of exercises (at least 10). The lesson composition engine picks the exercises for each session, so the session length can change without touching content.
 
 **Mini-lesson.** Examples first (2 or 3 sentences), then the rule in one line, then a memory hook if useful. No walls of text.
 
-**Exercise phases:**
+**Exercise phases** (in order, for a 10-exercise session; longer sessions keep the same proportions):
 
 | Exercises | Phase     | Purpose                                    |
 | --------- | --------- | ------------------------------------------ |
@@ -76,7 +78,7 @@ With AI, later: 11. Translate Spanish to English. 12. Free writing with correcti
 Exercises must be challenging, not obvious.
 
 - Wrong options must be **plausible**: real errors Spanish speakers make (for/since, "I am agree", false friends such as actually or assist, "I have 21 years").
-- Position and length of the correct answer are randomized. The correct answer must not systematically be the longest or sit in the same position. This is enforced by an automated test on the content.
+- Position and length of the correct answer are randomized. The correct answer must not systematically be the longest or sit in the same position. Content stores the answer and the distractors separately and the app shuffles them at runtime, so position bias cannot happen; length bias is checked by the content validator.
 - Exactly one correct answer, unless alternatives are explicitly listed.
 - Example. Bad: "She ___ to school every day: go / goes / banana". Good: "By the time we got there, the movie ___: had already started / has already started / already started / was already starting".
 
@@ -108,7 +110,7 @@ Because the log is append-only, offline sync between devices has no edit conflic
 **Version 1**
 
 - Language, area, section and lesson navigation; free choice of what to study.
-- Mini-lesson plus 10-exercise lesson (core exercise types).
+- Mini-lesson plus a 10 to 15 exercise session (core exercise types).
 - My expressions: every expression seen is saved automatically with meaning, examples, section and performance; searchable.
 - Notes ("Apuntes"): every mini-lesson stays consultable.
 - Mastery per item and lesson composition engine.

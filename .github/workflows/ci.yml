@@ -23,6 +23,7 @@ jobs:
     outputs:
       web: ${{ steps.filter.outputs.web }}
       api: ${{ steps.filter.outputs.api }}
+      content: ${{ steps.filter.outputs.content }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -41,6 +42,12 @@ jobs:
               - '.github/workflows/ci.yml'
             api:
               - 'apps/api/**'
+              - '.github/workflows/ci.yml'
+            content:
+              - 'content/**'
+              - 'packages/content-schema/**'
+              - 'pnpm-lock.yaml'
+              - '.nvmrc'
               - '.github/workflows/ci.yml'
 
   web:
@@ -87,10 +94,32 @@ jobs:
       - name: Build (compile, format check, tests with Testcontainers)
         run: ./gradlew build
 
+  content:
+    needs: changes
+    if: needs.changes.outputs.content == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm --filter @fluenture/content-schema lint
+      - name: Type check
+        run: pnpm --filter @fluenture/content-schema typecheck
+      - name: Test validator rules
+        run: pnpm --filter @fluenture/content-schema test
+      - name: Validate content
+        run: pnpm content:validate
+
   # Single required check for branch protection. Passes when every job that ran succeeded.
   ci-ok:
     if: always()
-    needs: [changes, web, api]
+    needs: [changes, web, api, content]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job failed or was cancelled

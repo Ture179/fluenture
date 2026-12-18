@@ -100,7 +100,9 @@ pnpm --filter @fluenture/web check:pwa        # after build: manifest, icons, se
 ./gradlew spotlessApply    # format Java and Gradle files
 ./gradlew build            # what CI runs: compile, format check, tests
 
-# content validation
+# content (packages/content-schema + content/)
+pnpm content:validate                               # validate every lesson under content/
+pnpm --filter @fluenture/content-schema test        # unit tests of the validator rules
 # e2e
 ```
 

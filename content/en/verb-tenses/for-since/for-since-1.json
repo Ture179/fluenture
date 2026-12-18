@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "en.verb-tenses.for-since.1",
+  "language": "en",
+  "instructionLanguage": "es",
+  "area": "verb-tenses",
+  "section": "for-since",
+  "title": "For y since: cuánto hace que pasa algo",
+  "miniLesson": {
+    "examples": [
+      {
+        "text": "I've lived in Rosario for three years.",
+        "translation": "Vivo en Rosario hace tres años."
+      },
+      {
+        "text": "I've lived in Rosario since 2021.",
+        "translation": "Vivo en Rosario desde 2021."
+      },
+      {
+        "text": "How long have you known her?",
+        "translation": "¿Hace cuánto que la conocés?"
+      }
+    ],
+    "rule": "For va con un período (three years); since, con el momento en que empezó (2021). Los dos piden present perfect, no presente.",
+    "memoryHook": "For = cuánto dura. Since = desde cuándo."
+  },
+  "items": [
+    {
+      "id": "en.for-since.for-period",
+      "kind": "rule",
+      "text": "for + period of time",
+      "meaning": "for con una duración: for three years, for ages, for a week."
+    },
+    {
+      "id": "en.for-since.since-point",
+      "kind": "rule",
+      "text": "since + starting point",
+      "meaning": "since con el momento de inicio: since 2021, since Monday, since I was a kid."
+    },
+    {
+      "id": "en.for-since.present-perfect-duration",
+      "kind": "rule",
+      "text": "present perfect for something that started in the past and continues",
+      "meaning": "Para algo que empezó antes y sigue: I have lived here (no «I live here») since 2021."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "en.verb-tenses.for-since.1.ex-01",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.for-since.for-period"],
+      "prompt": "Elegí la opción correcta: I've worked here ___ three years.",
+      "answer": "for",
+      "distractors": ["since", "during", "from"],
+      "explanation": "«Three years» es un período, y los períodos van con for."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-02",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.for-since.since-point"],
+      "prompt": "Elegí la opción correcta: She has been vegan ___ 2021.",
+      "answer": "since",
+      "distractors": ["for", "from", "in"],
+      "explanation": "2021 es el momento en que empezó, así que va since."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-03",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.for-since.since-point"],
+      "prompt": "¿Qué significa «I haven't seen him since Monday»?",
+      "answer": "No lo veo desde el lunes.",
+      "distractors": [
+        "No lo vi el lunes.",
+        "No lo voy a ver hasta el lunes.",
+        "No lo veo hace un lunes."
+      ],
+      "explanation": "Since Monday marca desde cuándo no lo ves, y la situación sigue hasta hoy."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-04",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.for-since.since-point"],
+      "instruction": "Elegí la palabra que completa la oración.",
+      "sentence": "We've known each other ___ we were kids.",
+      "answer": "since",
+      "distractors": ["for", "after", "while"],
+      "explanation": "«We were kids» marca el momento de inicio, así que va since."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-05",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.for-since.present-perfect-duration", "en.for-since.since-point"],
+      "prompt": "¿Cuál de estas oraciones es correcta?",
+      "answer": "I have lived in Rosario since 2019.",
+      "distractors": [
+        "I live in Rosario since 2019.",
+        "I'm living in Rosario since 2019.",
+        "I have been living in Rosario for 2019."
+      ],
+      "explanation": "Algo que empezó en 2019 y sigue pide present perfect más since, no presente."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-06",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.for-since.for-period"],
+      "instruction": "Elegí la palabra que completa la oración.",
+      "sentence": "I've been waiting ___ twenty minutes.",
+      "answer": "for",
+      "distractors": ["since", "during", "by"],
+      "explanation": "Veinte minutos es una duración, así que va for."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-07",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.for-since.present-perfect-duration"],
+      "instruction": "Elegí la forma verbal correcta.",
+      "sentence": "They ___ married since 2015.",
+      "answer": "have been",
+      "distractors": ["are", "were", "are being"],
+      "explanation": "Since 2015 indica algo que empezó antes y sigue, así que va present perfect: have been."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-08",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.for-since.for-period", "en.for-since.present-perfect-duration"],
+      "prompt": "¿Cómo decís «Hace dos horas que te espero»?",
+      "answer": "I've been waiting for you for two hours.",
+      "distractors": [
+        "I'm waiting you since two hours.",
+        "I waited for you two hours ago.",
+        "I've been waiting for you since two hours."
+      ],
+      "explanation": "«Hace dos horas que…» es una duración que sigue: present perfect continuous más for."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-09",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.for-since.since-point"],
+      "instruction": "Escribí for o since.",
+      "sentence": "I've had this phone ___ last Christmas.",
+      "answer": "since",
+      "explanation": "«Last Christmas» es el momento en que empezó, así que va since."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-10",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.for-since.for-period"],
+      "instruction": "Escribí for o since.",
+      "sentence": "She's been studying English ___ six months.",
+      "answer": "for",
+      "explanation": "Seis meses es una duración, así que va for."
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-11",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.for-since.present-perfect-duration"],
+      "instruction": "Completá con el auxiliar que falta.",
+      "sentence": "How long ___ you known her?",
+      "answer": "have",
+      "explanation": "«How long» sobre algo que sigue pide present perfect: How long have you known her?"
+    },
+    {
+      "id": "en.verb-tenses.for-since.1.ex-12",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.for-since.present-perfect-duration", "en.for-since.since-point"],
+      "instruction": "Completá con el verbo live en el tiempo correcto.",
+      "sentence": "We ___ here since we got married.",
+      "answer": "have lived",
+      "acceptedAlternatives": ["'ve lived", "have been living", "'ve been living"],
+      "explanation": "Algo que empezó al casarse y sigue pide present perfect: have lived."
+    }
+  ]
+}
