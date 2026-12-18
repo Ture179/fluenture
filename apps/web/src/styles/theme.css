@@ -46,6 +46,12 @@
   --wrong-icon: #c2410c;
   --right-text: #0b6b4b;
   --right-icon: #15803d;
+  --right-soft: #e7f6ef;
+  --wrong-soft: #ffede6;
+  --right-button: #15803d;
+  --right-button-strong: #0e5a2b;
+  --wrong-button: #c2410c;
+  --wrong-button-strong: #8a2e08;
 }
 
 .dark {
@@ -85,6 +91,12 @@
   --wrong-icon: #f97316;
   --right-text: #9be3c4;
   --right-icon: #22a05a;
+  --right-soft: #11281f;
+  --wrong-soft: #2c1a13;
+  --right-button: #15803d;
+  --right-button-strong: #0e5a2b;
+  --wrong-button: #c2410c;
+  --wrong-button-strong: #8a2e08;
 }
 
 @theme inline {
@@ -124,6 +136,12 @@
   --color-incorrect-icon: var(--wrong-icon);
   --color-correct: var(--right-text);
   --color-correct-icon: var(--right-icon);
+  --color-correct-soft: var(--right-soft);
+  --color-incorrect-soft: var(--wrong-soft);
+  --color-correct-button: var(--right-button);
+  --color-correct-button-strong: var(--right-button-strong);
+  --color-incorrect-button: var(--wrong-button);
+  --color-incorrect-button-strong: var(--wrong-button-strong);
 }
 
 /* Area colors are the same in both modes and pass AA with white text. */
