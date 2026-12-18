@@ -18,12 +18,43 @@ export interface SessionExercise {
   exercise: Exercise;
   /** Shuffled answer and distractors, for exercises with options. */
   options?: string[];
+  /** True for a review of an item from another lesson (spec section 4). */
+  review?: true;
 }
+
+/** Reviews per session when enough items are due: "2 or 3" in spec section 4. */
+export const MAX_REVIEWS_PER_SESSION = 3;
 
 export interface SessionOptions {
   seed: number;
   /** Requested length, kept between 10 and 15 and never above the pool size. */
   length?: number;
+  /**
+   * Items the learner masters. Exercises that only practice them are left out, as long as
+   * the rest of the pool still fills a session of the minimum length.
+   */
+  skipItemIds?: Iterable<string>;
+  /**
+   * Candidate review exercises from other lessons, most urgent first. Up to 3 are used, one
+   * per item; they replace lesson exercises, so the session length does not change.
+   */
+  reviews?: readonly Exercise[];
+}
+
+/** Up to MAX_REVIEWS_PER_SESSION review exercises, one per item, keeping the given priority. */
+export function pickReviews(
+  candidates: readonly Exercise[],
+  max = MAX_REVIEWS_PER_SESSION,
+): Exercise[] {
+  const picked: Exercise[] = [];
+  const items = new Set<string>();
+  for (const exercise of candidates) {
+    if (picked.length >= max) break;
+    if (exercise.itemIds.some((id) => items.has(id))) continue;
+    picked.push(exercise);
+    for (const id of exercise.itemIds) items.add(id);
+  }
+  return picked;
 }
 
 /** How many exercises of each phase a session of `length` has: about 30 / 40 / 30 percent. */
@@ -59,11 +90,20 @@ function withOptions(exercise: Exercise, random: Random): SessionExercise {
 }
 
 export function composeSession(
-  exercises: readonly Exercise[],
-  { seed, length = DEFAULT_SESSION_LENGTH }: SessionOptions,
+  allExercises: readonly Exercise[],
+  { seed, length = DEFAULT_SESSION_LENGTH, skipItemIds = [], reviews = [] }: SessionOptions,
 ): SessionExercise[] {
   const random = seededRandom(seed);
-  const total = sessionLength(length, exercises.length);
+  const skip = new Set(skipItemIds);
+  const fresh = allExercises.filter((exercise) => !exercise.itemIds.every((id) => skip.has(id)));
+  // Mastered items are skipped only while the rest still fills a minimum session.
+  const exercises = fresh.length >= MIN_SESSION_LENGTH ? fresh : allExercises;
+
+  const reviewExercises = pickReviews(reviews);
+  const total = Math.max(
+    0,
+    sessionLength(length, exercises.length + reviewExercises.length) - reviewExercises.length,
+  );
 
   const pool: Record<Phase, Exercise[]> = { recognize: [], use: [], produce: [] };
   for (const exercise of shuffle(exercises, random)) pool[exercise.phase].push(exercise);
@@ -102,11 +142,18 @@ export function composeSession(
     for (const exercise of pool[phase]) if (hasRoom(exercise)) take(exercise);
   }
 
-  // 3. Phases in order; inside each phase, a shuffled order.
+  // 3. Phases in order, reviews mixed into their phase; inside each phase, a shuffled order.
+  const reviewSet = new Set(reviewExercises);
   return PHASE_ORDER.flatMap((phase) =>
     shuffle(
-      pool[phase].filter((exercise) => chosen.has(exercise)),
+      [
+        ...pool[phase].filter((exercise) => chosen.has(exercise)),
+        ...reviewExercises.filter((exercise) => exercise.phase === phase),
+      ],
       random,
     ),
-  ).map((exercise) => withOptions(exercise, random));
+  ).map((exercise) => {
+    const entry = withOptions(exercise, random);
+    return reviewSet.has(exercise) ? { ...entry, review: true as const } : entry;
+  });
 }

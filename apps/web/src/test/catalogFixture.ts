@@ -2,6 +2,7 @@ import { AREAS } from '@fluenture/content-schema/areas';
 
 import type { Catalog, SectionEntry } from '../content/catalog';
 import { testLesson } from './lessonFixture';
+import { testLesson2 } from './lessonFixture2';
 import { testSituation } from './situationFixture';
 
 const verbTenses: SectionEntry[] = [
@@ -17,7 +18,7 @@ const verbTenses: SectionEntry[] = [
     title: 'Past simple',
     order: 2,
     lessons: [
-      { id: 'l2', title: 'Lección 2' },
+      { id: testLesson2.id, title: testLesson2.title },
       { id: 'l3', title: 'Lección 3' },
     ],
   },
@@ -33,5 +34,8 @@ export const testCatalog: Catalog = {
   ],
 };
 
-export const testLessons = new Map([[testLesson.id, testLesson]]);
+export const testLessons = new Map([
+  [testLesson.id, testLesson],
+  [testLesson2.id, testLesson2],
+]);
 export const testSituations = new Map([[testSituation.id, testSituation]]);

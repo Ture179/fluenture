@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import es from '../locales/es.json';
+import { testCatalog, testLessons, testSituations } from '../test/catalogFixture';
 import { renderApp } from '../test/renderApp';
+import { createMemoryEventStore } from '../storage/eventStore';
 
 const PRACTICE_PATH = '/learn/en/verb-tenses/for-since/en.test.for-since/practice';
 
@@ -198,6 +200,42 @@ describe('Practice', () => {
       correct: false,
       v: 1,
     });
+  });
+
+  it('mixes in a review of an item from another lesson that is due today', async () => {
+    const user = userEvent.setup();
+    const events = createMemoryEventStore();
+    // Answered wrong yesterday: due today.
+    await events.append({
+      lessonId: 'en.test.past-simple',
+      language: 'en',
+      exerciseId: 'en.test.past-simple.ex-01',
+      exerciseType: 'multiple-choice',
+      phase: 'use',
+      itemIds: ['en.test.went'],
+      response: 'goed',
+      correct: false,
+      nearMiss: false,
+      answeredAt: Date.now() - 86_400_000,
+      responseTimeMs: 1000,
+    });
+    renderApp(PRACTICE_PATH, testCatalog, testLessons, testSituations, events);
+
+    expect(await screen.findByText('1/5')).toBeInTheDocument();
+    for (let i = 0; i < 5; i += 1) {
+      if (screen.queryByText(es.practice.review)) break;
+      const group = screen.queryByRole('group', { name: es.practice.options });
+      if (group) {
+        const [first] = within(group).getAllByRole('button');
+        if (first) await user.click(first);
+      } else {
+        await user.type(screen.getByRole('textbox', { name: es.practice.yourAnswer }), 'x');
+      }
+      await user.click(check());
+      await user.click(await screen.findByRole('button', { name: es.practice.continue }));
+    }
+    expect(screen.getByText(es.practice.review)).toBeInTheDocument();
+    expect(screen.getByText('Yesterday we ___ to the beach.')).toBeInTheDocument();
   });
 
   it('closes back to the lesson intro', async () => {

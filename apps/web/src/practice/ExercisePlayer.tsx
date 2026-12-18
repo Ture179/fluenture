@@ -133,6 +133,11 @@ export function ExercisePlayer({
       <main className="flex flex-1 flex-col gap-6 px-5 pt-4 pb-6">
         {before}
         <div className="flex flex-col gap-2.5">
+          {entry.review ? (
+            <span className="self-start rounded-full bg-subtle px-2.5 py-1 text-xs font-black tracking-wide text-nav-active uppercase">
+              {t('practice.review')}
+            </span>
+          ) : null}
           <Heading className="m-0 text-[13px] leading-4 font-black tracking-wide text-muted uppercase">
             {instruction}
           </Heading>
