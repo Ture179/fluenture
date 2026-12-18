@@ -1,0 +1,52 @@
+version: 2
+
+# Weekly updates. Minor and patch updates are grouped into one PR per ecosystem;
+# major updates come as separate PRs so their breaking changes are reviewed one by one.
+updates:
+  - package-ecosystem: npm # pnpm workspace: root package.json and pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      js-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (ADR 0002).
+      - dependency-name: typescript
+        versions: ['>=7']
+      # Types must match the Node.js major in .nvmrc (24).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: gradle
+    directory: /apps/api
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      gradle-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci(deps)
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker-compose
+    directory: /apps/api
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore(deps)
