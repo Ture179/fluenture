@@ -38,6 +38,8 @@
   --area-expressions-highlight: #ede9ff;
   --area-verb-tenses-text: #b4380f;
   --area-verb-tenses-highlight: #ffede6;
+  --area-vocabulary-text: #0f766e;
+  --area-vocabulary-highlight: #ccfbf1;
 
   /* Answer feedback and typical mistakes. */
   --wrong-text: #b4380f;
@@ -76,6 +78,8 @@
   --area-expressions-highlight: #2a2150;
   --area-verb-tenses-text: #ff9a6b;
   --area-verb-tenses-highlight: #3d2216;
+  --area-vocabulary-text: #5eead4;
+  --area-vocabulary-highlight: #11312d;
 
   --wrong-text: #ffc2a6;
   --wrong-icon: #f97316;
@@ -113,6 +117,8 @@
   --color-area-expressions-highlight: var(--area-expressions-highlight);
   --color-area-verb-tenses-text: var(--area-verb-tenses-text);
   --color-area-verb-tenses-highlight: var(--area-verb-tenses-highlight);
+  --color-area-vocabulary-text: var(--area-vocabulary-text);
+  --color-area-vocabulary-highlight: var(--area-vocabulary-highlight);
 
   --color-incorrect: var(--wrong-text);
   --color-incorrect-icon: var(--wrong-icon);
@@ -131,6 +137,11 @@
   --color-area-verb-tenses-strong: #8a2e08;
   --color-area-verb-tenses-shape: #dd5a1e;
   --color-area-verb-tenses-soft: #ffe4d5;
+
+  --color-area-vocabulary: #0f766e;
+  --color-area-vocabulary-strong: #0b5a54;
+  --color-area-vocabulary-shape: #17907f;
+  --color-area-vocabulary-soft: #ccfbf1;
 
   --radius-tile: 18px;
   --radius-button: 16px;

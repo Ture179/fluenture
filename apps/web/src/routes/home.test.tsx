@@ -20,10 +20,10 @@ describe('Home screen', () => {
     if (!list) throw new Error('areas section not found');
     const expressions = within(list).getByText(es.areas.expressions);
     expect(expressions.closest('a')).toBeNull();
-    expect(within(list).getAllByText(es.common.soon)).toHaveLength(6);
+    expect(within(list).getAllByText(es.common.soon)).toHaveLength(7);
   });
 
-  it('lists all seven areas in order', async () => {
+  it('lists all eight areas in order', async () => {
     renderApp('/');
 
     await screen.findByRole('heading', { name: es.home.areasHeading });

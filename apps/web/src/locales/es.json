@@ -48,6 +48,7 @@
   "areas": {
     "expressions": "Expresiones",
     "verb-tenses": "Tiempos verbales",
+    "vocabulary": "Vocabulario",
     "sentence-structure": "Oraciones",
     "pronunciation": "Pronunciación",
     "reading": "Lectura",
@@ -88,7 +89,10 @@
     "correct": "Correcto",
     "back": "Atrás",
     "next": "Siguiente",
-    "practice": "Practicar"
+    "practice": "Practicar",
+    "dialogue": "Diálogo",
+    "pronunciation": "Cómo suena",
+    "listenWord": "Escuchar: {{text}}"
   },
   "practice": {
     "title": "Práctica",

@@ -23,7 +23,7 @@ export function checkFocusItemCount(lesson: Lesson, file: string): ContentIssue[
   ];
 }
 
-const OPTIONAL_SECTIONS = ['hint', 'goesWith', 'commonMistake'] as const;
+const OPTIONAL_SECTIONS = ['hint', 'pronunciation', 'goesWith', 'commonMistake'] as const;
 
 /** Focus items get the same treatment: same optional sections and the same number of examples. */
 export function checkFocusSymmetry(lesson: Lesson, file: string): ContentIssue[] {
@@ -129,6 +129,24 @@ export function checkExampleHighlights(lesson: Lesson, file: string): ContentIss
   );
 }
 
+/** Highlighted parts of each dialogue line appear in that line. */
+export function checkDialogueHighlights(lesson: Lesson, file: string): ContentIssue[] {
+  const lines = lesson.intro.idea.dialogue ?? [];
+  return lines.flatMap((line, lineIndex) =>
+    (line.highlights ?? []).flatMap((highlight, index) =>
+      line.text.includes(highlight)
+        ? []
+        : [
+            issue(
+              file,
+              ['intro', 'idea', 'dialogue', lineIndex, 'highlights', index],
+              `"${highlight}" does not appear in "${line.text}"`,
+            ),
+          ],
+    ),
+  );
+}
+
 /** A typical mistake shows two different sentences. */
 export function checkMistakes(lesson: Lesson, file: string): ContentIssue[] {
   const mistakes: { mistake: Mistake; path: (string | number)[] }[] = [];
@@ -154,5 +172,6 @@ export const introRules = [
   checkSummaryTable,
   checkItemsIntroduced,
   checkExampleHighlights,
+  checkDialogueHighlights,
   checkMistakes,
 ];

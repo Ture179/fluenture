@@ -5,6 +5,7 @@
 export const AREAS = [
   'expressions',
   'verb-tenses',
+  'vocabulary',
   'sentence-structure',
   'pronunciation',
   'reading',

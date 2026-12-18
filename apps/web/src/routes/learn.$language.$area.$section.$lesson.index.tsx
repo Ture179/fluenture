@@ -122,9 +122,12 @@ function LessonIntroPage() {
         {page.kind === 'idea' ? (
           <IntroIdeaPage
             text={lesson.intro.idea.text}
+            dialogue={lesson.intro.idea.dialogue}
             items={items}
             lang={lesson.language}
             accentClass={palette.text}
+            highlightClass={palette.highlight}
+            onListen={onListen}
           />
         ) : null}
         {page.kind === 'item' ? (

@@ -14,6 +14,7 @@ export function focusItem(id: string, word: string): FocusItem {
     text: word,
     meaning: `meaning of ${word}`,
     hint: `hint for ${word}`,
+    pronunciation: `${word.toUpperCase()}-ish`,
     explanation: `What ${word} is.`,
     goesWith: ['one', 'two'],
     examples: [
@@ -78,7 +79,23 @@ export function validLesson(): Lesson {
     section: 'test-section',
     title: 'Test lesson',
     intro: {
-      idea: { text: 'The idea of the lesson.' },
+      idea: {
+        text: 'The idea of the lesson.',
+        dialogue: [
+          {
+            speaker: 'A',
+            text: "I've lived here for years.",
+            translation: 'Vivo acá hace años.',
+            highlights: ['for'],
+          },
+          {
+            speaker: 'B',
+            text: 'Since when?',
+            translation: '¿Desde cuándo?',
+            highlights: ['Since'],
+          },
+        ],
+      },
       summary: {
         table: { rows: [{ label: 'Answers', values: ['how long?', 'since when?'] }] },
         keyPoint: { text: 'Both take the present perfect.', itemIds: ['en.test.support'] },

@@ -23,7 +23,7 @@ Primary goal: help one learner move from B2 to fluent spoken English. The first 
 
 ```
 Language (English, later Italian)
-  -> Area (Expressions, Verb tenses, Sentence structure, Pronunciation, Reading, Listening, Writing)
+  -> Area (Expressions, Verb tenses, Vocabulary, Sentence structure, Pronunciation, Reading, Listening, Writing)
      -> Section (e.g. "Greetings", "Work", "Travel"; "Present perfect"; "in / on / at")
         -> Lesson (intro in short pages + 10 to 15 exercises)
 ```
@@ -33,6 +33,38 @@ Rules:
 - Sections have a suggested order but nothing is locked.
 - Each section has a placement check ("I already know this") to skip content.
 - Every lesson's intro stays available later as a note ("Apuntes") for reference.
+- Every section ends with a "Situation" lesson that mixes everything in the section in a longer dialogue.
+- The Review tab mixes items from all lessons, prioritising what is about to be forgotten.
+
+### Curriculum plan (version 1)
+
+Decided in ADR 0007. Sections in suggested order; lessons are added in batches.
+
+**Expressions** (by situation, 2 or 3 lessons of 4 or 5 expressions each):
+
+1. Small talk and reactions (What's up, Can't complain, I'm down, That sucks, No way, My bad)
+2. University and work (Heads up, Catch up, Swamped, Pull an all-nighter)
+3. Plans and going out (Grab a bite, Count me in, I'll pass, Rain check, Running late)
+4. Opinions (Kind of, I guess, It's not a big deal, I'm not really into it, Makes sense)
+5. Complaints, humor and slang (I can't stand, It's driving me crazy, No kidding, Cheesy, Dude)
+6. Phrasal verbs (Pick up, Figure out, Run into, Show up, End up)
+
+**Verb tenses** (from zero, one tense at a time):
+
+1. Present simple vs. present continuous
+2. Past simple
+3. Irregular verbs (in groups of five)
+4. Present perfect
+5. For and since
+6. Present perfect vs. past simple
+7. Then: future forms, past continuous, past perfect, conditionals
+
+**Vocabulary** (single words, a few per lesson):
+
+1. Useful everyday verbs (afford, avoid, deal with, struggle, achieve)
+2. Adverbs that change the meaning (actually, eventually, hardly, barely, already)
+3. False friends (assist, realize, sensible, embarrassed, library)
+4. Describing adjectives (awkward, reliable, overwhelming, thoughtful)
 
 ## 4. Lesson model
 
@@ -42,8 +74,8 @@ The content of a lesson holds a pool of exercises (at least 10). The lesson comp
 
 **Lesson intro.** Before practicing, the learner gets the full context of what the lesson teaches, in short pages (format in ADR 0005):
 
-1. **Idea:** the problem the lesson solves, in the learner's language, and each item with its short meaning.
-2. **One page per item, all with the same structure:** what it means, what it goes with, 2 or 3 examples with translation and audio, and the typical mistake Spanish speakers make.
+1. **Idea:** the problem the lesson solves, in the learner's language, an optional short dialogue that shows the items together in context, and each item with its short meaning.
+2. **One page per item (up to 5), all with the same structure:** what it means, how it sounds (approximate pronunciation and audio), what it goes with, 2 or 3 examples with translation and audio, and the typical mistake Spanish speakers make.
 3. **Summary:** a comparison of the items, the key point they share and a common mistake.
 
 Items in the same lesson always get the same treatment. No walls of text: each page reads in about 15 to 20 seconds.

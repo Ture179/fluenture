@@ -13,7 +13,22 @@ export const testLesson: Lesson = {
   section: 'for-since',
   title: 'Cuánto hace que pasa algo',
   intro: {
-    idea: { text: 'En español decimos hace y desde. En inglés, cada idea tiene su palabra:' },
+    idea: {
+      text: 'En español decimos hace y desde. En inglés, cada idea tiene su palabra:',
+      dialogue: [
+        {
+          speaker: 'Sam',
+          text: 'How long have you lived here?',
+          translation: '¿Hace cuánto que vivís acá?',
+        },
+        {
+          speaker: 'Ana',
+          text: 'For three years, since 2021.',
+          translation: 'Hace tres años, desde 2021.',
+          highlights: ['For', 'since'],
+        },
+      ],
+    },
     summary: {
       table: {
         rows: [
@@ -37,6 +52,7 @@ export const testLesson: Lesson = {
       text: 'for',
       meaning: 'cuánto dura',
       hint: 'un período',
+      pronunciation: 'for',
       explanation: 'Marca un período.',
       goesWith: ['three years', 'ages'],
       examples: [
@@ -60,6 +76,7 @@ export const testLesson: Lesson = {
       text: 'since',
       meaning: 'desde cuándo',
       hint: 'un momento',
+      pronunciation: 'SINS',
       explanation: 'Marca el momento de inicio.',
       goesWith: ['2021', 'Monday'],
       examples: [
