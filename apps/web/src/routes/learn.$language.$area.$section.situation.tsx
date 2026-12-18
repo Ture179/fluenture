@@ -11,6 +11,7 @@ import { Conversation } from '../practice/Conversation';
 import { ExercisePlayer } from '../practice/ExercisePlayer';
 import { PracticeHeader } from '../practice/PracticeHeader';
 import { initialPracticeState, practiceReducer } from '../practice/practiceState';
+import { useRecordAnswers } from '../practice/useRecordAnswers';
 import { PracticeSummary } from '../practice/PracticeSummary';
 import { situationSession, visibleConversation } from '../practice/situationSession';
 import { summarize } from '../practice/summary';
@@ -61,6 +62,8 @@ function SituationRun({ situation, items, seed, onRepeat }: SituationRunProps) {
     [session, situation],
   );
   const [state, dispatch] = useReducer(reducer, undefined, () => initialPracticeState(Date.now()));
+  const { events } = Route.useRouteContext();
+  useRecordAnswers(state.answers, events);
   const speech = useSpeech(situation.language);
 
   const entry = session[state.index];

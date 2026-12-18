@@ -5,6 +5,7 @@ import type { Lesson, Situation } from '@fluenture/content-schema';
 
 import type { Catalog } from '../content/catalog';
 import { createAppRouter } from '../router';
+import { createMemoryEventStore, type EventStore } from '../storage/eventStore';
 import { ThemeProvider } from '../theme/ThemeProvider';
 import { testCatalog, testLessons, testSituations } from './catalogFixture';
 
@@ -14,9 +15,10 @@ export function renderApp(
   catalog: Catalog = testCatalog,
   lessons: ReadonlyMap<string, Lesson> = testLessons,
   situations: ReadonlyMap<string, Situation> = testSituations,
+  events: EventStore = createMemoryEventStore(),
 ) {
   const router = createAppRouter(
-    { catalog, lessons, situations },
+    { catalog, lessons, situations, events },
     createMemoryHistory({ initialEntries: [path] }),
   );
   const result = render(
@@ -24,5 +26,5 @@ export function renderApp(
       <RouterProvider router={router} />
     </ThemeProvider>,
   );
-  return { router, ...result };
+  return { router, events, ...result };
 }

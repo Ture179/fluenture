@@ -117,6 +117,23 @@ describe('Situation conversation', () => {
     ).toEqual(['forcuánto dura', 'sincedesde cuándo']);
   });
 
+  it('saves turns to the event log with the Situation as lesson', async () => {
+    const user = userEvent.setup();
+    const { events } = renderApp(PATH);
+
+    await user.click(await screen.findByRole('button', { name: 'For three years.' }));
+    await user.click(screen.getByRole('button', { name: es.practice.check }));
+    await screen.findByRole('status');
+
+    expect(await events.all()).toEqual([
+      expect.objectContaining({
+        lessonId: 'en.test.situation',
+        exerciseId: 'en.test.situation.turn-01',
+        correct: true,
+      }),
+    ]);
+  });
+
   it('closes back to the section', async () => {
     const user = userEvent.setup();
     renderApp(PATH);
