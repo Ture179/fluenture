@@ -24,6 +24,7 @@ jobs:
       web: ${{ steps.filter.outputs.web }}
       api: ${{ steps.filter.outputs.api }}
       content: ${{ steps.filter.outputs.content }}
+      engine: ${{ steps.filter.outputs.engine }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -44,6 +45,12 @@ jobs:
               - '.github/workflows/ci.yml'
             api:
               - 'apps/api/**'
+              - '.github/workflows/ci.yml'
+            engine:
+              - 'packages/lesson-engine/**'
+              - 'packages/content-schema/**'
+              - 'pnpm-lock.yaml'
+              - '.nvmrc'
               - '.github/workflows/ci.yml'
             content:
               - 'content/**'
@@ -116,6 +123,26 @@ jobs:
       - name: Validate content
         run: pnpm content:validate
 
+  engine:
+    needs: changes
+    if: needs.changes.outputs.engine == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm --filter @fluenture/lesson-engine lint
+      - name: Type check
+        run: pnpm --filter @fluenture/lesson-engine typecheck
+      - name: Test
+        run: pnpm --filter @fluenture/lesson-engine test
+
   # Formatting covers every file (docs included), so it runs on every change.
   format:
     runs-on: ubuntu-latest
@@ -155,7 +182,7 @@ jobs:
   # Single required check for branch protection. Passes when every job that ran succeeded.
   ci-ok:
     if: always()
-    needs: [changes, format, web, api, content, secrets]
+    needs: [changes, format, web, api, content, engine, secrets]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job failed or was cancelled
