@@ -1,6 +1,6 @@
 # 0003. Content format for lessons
 
-- Status: Accepted
+- Status: Accepted, partially superseded by [0005](0005-lesson-intro-format.md) (the `miniLesson` part)
 - Date: 2026-12-18
 
 ## Context

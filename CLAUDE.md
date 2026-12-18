@@ -67,6 +67,17 @@ A change is done when:
 - Every answer is an append-only event; derived state (mastery, streak, review queue) is computed from events.
 - Offline behavior is a requirement. Do not add a feature that breaks core study flows without connection.
 
+## Design rules
+
+Visual design and UI stack are in ADR 0004; the lesson intro format in ADR 0005.
+
+- No emojis anywhere (UI, content, docs shown to users). Use the in-house inline SVG icons.
+- One accent color per screen: the area's color. Primary blue only for primary actions and progress. Green and orange only for answer feedback.
+- Avoid the generated-UI look: no gradient washes, no rainbow of colors, not every block in a bordered box.
+- Every screen works in light and dark mode, and text meets WCAG AA contrast in both.
+- Items in the same lesson get the same treatment (same sections, same number of examples).
+- Do not name other language-learning apps in the repo, issues or PRs.
+
 ## Security
 
 - Never commit secrets, tokens, `.env` files or keys. Use environment variables and `.env.example`.

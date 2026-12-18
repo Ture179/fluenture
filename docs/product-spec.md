@@ -25,22 +25,28 @@ Primary goal: help one learner move from B2 to fluent spoken English. The first 
 Language (English, later Italian)
   -> Area (Expressions, Verb tenses, Sentence structure, Pronunciation, Reading, Listening, Writing)
      -> Section (e.g. "Greetings", "Work", "Travel"; "Present perfect"; "in / on / at")
-        -> Lesson (mini-lesson + 10 to 15 exercises)
+        -> Lesson (intro in short pages + 10 to 15 exercises)
 ```
 
 Rules:
 
 - Sections have a suggested order but nothing is locked.
 - Each section has a placement check ("I already know this") to skip content.
-- Every lesson's explanation stays available later as a note ("Apuntes") for reference.
+- Every lesson's intro stays available later as a note ("Apuntes") for reference.
 
 ## 4. Lesson model
 
-A lesson = one mini-lesson (about 30 seconds of reading) + a session of 10 to 15 exercises.
+A lesson = an intro of a few short pages (1 to 2 minutes in total) + a session of 10 to 15 exercises.
 
 The content of a lesson holds a pool of exercises (at least 10). The lesson composition engine picks the exercises for each session, so the session length can change without touching content.
 
-**Mini-lesson.** Examples first (2 or 3 sentences), then the rule in one line, then a memory hook if useful. No walls of text.
+**Lesson intro.** Before practicing, the learner gets the full context of what the lesson teaches, in short pages (format in ADR 0005):
+
+1. **Idea:** the problem the lesson solves, in the learner's language, and each item with its short meaning.
+2. **One page per item, all with the same structure:** what it means, what it goes with, 2 or 3 examples with translation and audio, and the typical mistake Spanish speakers make.
+3. **Summary:** a comparison of the items, the key point they share and a common mistake.
+
+Items in the same lesson always get the same treatment. No walls of text: each page reads in about 15 to 20 seconds.
 
 **Exercise phases** (in order, for a 10-exercise session; longer sessions keep the same proportions):
 
@@ -110,9 +116,9 @@ Because the log is append-only, offline sync between devices has no edit conflic
 **Version 1**
 
 - Language, area, section and lesson navigation; free choice of what to study.
-- Mini-lesson plus a 10 to 15 exercise session (core exercise types).
+- Lesson intro in pages plus a 10 to 15 exercise session (core exercise types).
 - My expressions: every expression seen is saved automatically with meaning, examples, section and performance; searchable.
-- Notes ("Apuntes"): every mini-lesson stays consultable.
+- Notes ("Apuntes"): every lesson intro stays consultable.
 - Mastery per item and lesson composition engine.
 - Daily review.
 - Error log.
@@ -154,7 +160,8 @@ XP, leagues, hearts or lives, gems, social features, payments.
 - **Accessibility:** keyboard navigation, screen reader support, sufficient contrast; checked automatically.
 - **Observability:** error tracking and backend health metrics.
 - **Internationalization:** UI strings externalized; language as data.
-- **UX principles:** examples before rules, immediate feedback with the reason, no punishment (no lives), one primary action per screen, a visible "I have a question" action, clear end-of-lesson summary.
+- **UX principles:** meaning first, then examples, then the rule; immediate feedback with the reason; no punishment (no lives); one primary action per screen; a visible "I have a question" action; clear end-of-lesson summary.
+- **Visual design:** professional and friendly, no emojis, one accent color per screen (the area's color), light and dark mode (ADR 0004).
 
 ## 13. Technical direction (to be confirmed in ADRs)
 
@@ -176,6 +183,7 @@ XP, leagues, hearts or lives, gems, social features, payments.
 ## 15. Glossary
 
 - **Item:** a unit of knowledge (an expression, a rule, a word) that has its own mastery level.
+- **Lesson intro:** the short pages shown before practice: idea, one page per item, summary.
 - **Area / Section / Lesson:** see section 3.
 - **Event log:** append-only record of every answer.
 - **Mastery:** state of an item: new, learning, known, mastered.
