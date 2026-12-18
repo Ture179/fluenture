@@ -1,16 +1,106 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ButtonLink } from '../../components/Button';
+import { findConfusions } from '../../practice/errorLog';
+
+const RANGES = [7, 30] as const;
+
 export const Route = createFileRoute('/_tabs/progress')({
+  loader: async ({ context }) => ({ answers: await context.events.all(), now: Date.now() }),
   component: ProgressPage,
 });
 
 function ProgressPage() {
   const { t } = useTranslation();
+  const { answers, now } = Route.useLoaderData();
+  const { lessons } = Route.useRouteContext();
+  const [days, setDays] = useState<(typeof RANGES)[number]>(7);
+
+  const confusions = useMemo(
+    () => findConfusions(answers, lessons.values(), now, days),
+    [answers, lessons, now, days],
+  );
+
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-5">
       <h1 className="m-0 text-[26px] leading-tight font-black">{t('progress.title')}</h1>
-      <p className="m-0 text-[15px] text-muted">{t('placeholder.comingSoon')}</p>
+
+      <section aria-labelledby="errors-heading" className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="errors-heading" className="m-0 text-[19px] leading-[22px] font-black">
+            {t('progress.errorsHeading')}
+          </h2>
+          <fieldset className="m-0 flex gap-1.5 border-0 p-0">
+            <legend className="sr-only">{t('progress.rangeLabel')}</legend>
+            {RANGES.map((range) => (
+              <label
+                key={range}
+                className="flex h-9 cursor-pointer items-center rounded-full border-2 border-border px-3 text-sm font-extrabold text-muted has-checked:border-primary has-checked:bg-subtle has-checked:text-nav-active has-focus-visible:outline-3 has-focus-visible:outline-nav-active"
+              >
+                <input
+                  type="radio"
+                  name="range"
+                  value={range}
+                  checked={days === range}
+                  onChange={() => {
+                    setDays(range);
+                  }}
+                  className="sr-only"
+                />
+                {t(range === 7 ? 'progress.range7' : 'progress.range30')}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+
+        {confusions.length === 0 ? (
+          <p className="m-0 text-[15px] text-muted">{t('progress.noErrors')}</p>
+        ) : (
+          <ul className="m-0 list-none overflow-hidden rounded-[20px] border-2 border-b-4 border-border bg-surface p-0">
+            {confusions.map((confusion, index) => {
+              const lesson = lessons.get(confusion.lessonId);
+              return (
+                <li
+                  key={`${confusion.itemId}|${confusion.given}`}
+                  className={`flex items-center gap-3 px-4 py-3 ${index > 0 ? 'border-t-2 border-divider' : ''}`}
+                >
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span
+                      lang={lesson?.language}
+                      className="text-[15px] leading-[21px] font-extrabold"
+                    >
+                      {t(confusion.typed ? 'progress.typed' : 'progress.chose', {
+                        given: confusion.given,
+                        expected: confusion.expected,
+                      })}
+                    </span>
+                    <span className="text-[13px] leading-[18px] text-muted">
+                      {confusion.itemText} · {t('progress.times', { count: confusion.count })}
+                    </span>
+                  </div>
+                  {lesson ? (
+                    <ButtonLink
+                      to="/learn/$language/$area/$section/$lesson/practice"
+                      params={{
+                        language: lesson.language,
+                        area: lesson.area,
+                        section: lesson.section,
+                        lesson: lesson.id,
+                      }}
+                      variant="secondary"
+                      aria-label={t('progress.practiceItem', { item: confusion.itemText })}
+                    >
+                      {t('progress.practice')}
+                    </ButtonLink>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
