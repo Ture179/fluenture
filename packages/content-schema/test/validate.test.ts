@@ -134,7 +134,14 @@ describe('validateLessonFile', () => {
 
     it('fails when an item is never practiced', () => {
       const lesson = validLesson();
-      lesson.items.push({ id: 'en.test.unused', kind: 'word', text: 'x', meaning: 'y' });
+      lesson.items.push({
+        id: 'en.test.unused',
+        role: 'supporting',
+        kind: 'word',
+        text: 'x',
+        meaning: 'y',
+      });
+      lesson.intro.summary.keyPoint.itemIds.push('en.test.unused');
       expect(messages(lesson).join()).toMatch(/"en.test.unused" is not practiced/);
     });
   });

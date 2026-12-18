@@ -1,3 +1,4 @@
+import { introRules } from './rules/intro-rules.ts';
 import { lessonRules } from './rules/lesson-rules.ts';
 import { issue, type ContentIssue } from './rules/types.ts';
 import { lessonSchema, type Lesson } from './schema.ts';
@@ -64,6 +65,7 @@ export function validateLessonFile({ file, text }: ContentFile): {
   const issues = [
     ...checkPathMatchesLesson(lesson, file),
     ...lessonRules.flatMap((rule) => rule(lesson, file)),
+    ...introRules.flatMap((rule) => rule(lesson, file)),
   ];
   return { lesson, issues };
 }

@@ -1,5 +1,8 @@
 import { BLANK, type Exercise, type Lesson, type Phase } from '../schema.ts';
+import { normalizeAnswer } from './normalize.ts';
 import { issue, type ContentIssue } from './types.ts';
+
+export { normalizeAnswer };
 
 /**
  * Content quality rules that the schema alone cannot express.
@@ -20,15 +23,6 @@ export const MIN_EXERCISES_PER_PHASE: Readonly<Record<Phase, number>> = {
 export const MAX_LONGEST_ANSWER_RATIO = 0.5;
 /** Below this many choice exercises the ratio is not meaningful. */
 export const MIN_CHOICE_EXERCISES_FOR_LENGTH_CHECK = 4;
-
-/** Normalizes an answer for comparison: case, surrounding spaces, inner spacing and final punctuation. */
-export function normalizeAnswer(text: string): string {
-  return text
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .replace(/[.!?]+$/, '');
-}
 
 function choiceOptions(exercise: Exercise): { answer: string; distractors: string[] } | undefined {
   if (exercise.type === 'multiple-choice') return exercise;

@@ -1,14 +1,18 @@
 import { z } from 'zod';
 
 /**
- * Content schema for lessons. See docs/adr/0003-content-format.md.
+ * Content schema for lessons. See docs/adr/0003-content-format.md and
+ * docs/adr/0005-lesson-intro-format.md.
  *
- * A lesson file holds a mini-lesson, the items it teaches and a pool of exercises.
+ * A lesson file holds an intro in pages, the items it teaches and a pool of exercises.
  * How many exercises a session shows (10 to 15) is decided at runtime by the
  * lesson composition engine, not by the content.
  */
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
+
+/** At most this many items get their own intro page, so the intro has at most 6 pages. */
+export const MAX_FOCUS_ITEMS = 4;
 
 /** Stable identifiers. The answer event log references them, so they never change once published. */
 export const idSchema = z
@@ -38,26 +42,67 @@ const nonEmptyText = z.string().trim().min(1);
 /** One-sentence reason shown after every answer, right or wrong. */
 export const explanationSchema = nonEmptyText.max(240, 'must be one short sentence');
 
-export const itemSchema = z.strictObject({
+/** A typical mistake: the wrong sentence, the right one and why. */
+export const mistakeSchema = z.strictObject({
+  wrong: nonEmptyText,
+  right: nonEmptyText,
+  why: explanationSchema,
+});
+
+/** Example on an item page. `highlight` is the part of `text` shown highlighted. */
+export const introExampleSchema = z.strictObject({
+  text: nonEmptyText,
+  translation: nonEmptyText,
+  highlight: nonEmptyText,
+});
+
+const itemBase = {
   id: idSchema,
   kind: z.enum(['expression', 'rule', 'word']),
-  /** The item in the target language, e.g. "for + period of time". */
+  /** The item in the target language, e.g. "for". */
   text: nonEmptyText,
-  /** Meaning or description in the instruction language. */
+  /** Short meaning in the instruction language, e.g. "cuánto dura". */
   meaning: nonEmptyText,
+};
+
+/** An item with its own intro page. All focus items of a lesson share the same sections. */
+export const focusItemSchema = z.strictObject({
+  ...itemBase,
+  role: z.literal('focus'),
+  /** One-line hint for the idea page, e.g. "un período: three years". */
+  hint: nonEmptyText.max(80).optional(),
+  /** What it is, in one or two sentences. */
+  explanation: nonEmptyText.max(240),
+  /** Words it usually goes with, e.g. "three years", "ages". */
+  goesWith: z.array(nonEmptyText).min(1).max(6).optional(),
+  examples: z.array(introExampleSchema).min(2).max(3),
+  commonMistake: mistakeSchema.optional(),
 });
 
-export const exampleSchema = z.strictObject({
-  text: nonEmptyText,
-  translation: nonEmptyText.optional(),
+/** An item without its own page, explained by the summary's key point. */
+export const supportingItemSchema = z.strictObject({
+  ...itemBase,
+  role: z.literal('supporting'),
 });
 
-export const miniLessonSchema = z.strictObject({
-  /** Examples first: 2 or 3 sentences. */
-  examples: z.array(exampleSchema).min(2).max(3),
-  /** The rule in one line. */
-  rule: nonEmptyText.max(200),
-  memoryHook: nonEmptyText.max(200).optional(),
+export const itemSchema = z.discriminatedUnion('role', [focusItemSchema, supportingItemSchema]);
+
+export const introSchema = z.strictObject({
+  /** First page: the problem the lesson solves, in the instruction language. */
+  idea: z.strictObject({ text: nonEmptyText.max(400) }),
+  summary: z.strictObject({
+    /** Comparison table: each row has one value per focus item, in item order. */
+    table: z
+      .strictObject({
+        rows: z
+          .array(z.strictObject({ label: nonEmptyText, values: z.array(nonEmptyText).min(1) }))
+          .min(1),
+      })
+      .optional(),
+    /** What the focus items share. Lists the items it explains (supporting items). */
+    keyPoint: z.strictObject({ text: nonEmptyText.max(300), itemIds: z.array(idSchema) }),
+    commonMistake: mistakeSchema.optional(),
+  }),
 });
 
 const exerciseBase = {
@@ -105,12 +150,16 @@ export const lessonSchema = z.strictObject({
   area: areaSchema,
   section: idSchema,
   title: nonEmptyText,
-  miniLesson: miniLessonSchema,
+  intro: introSchema,
   items: z.array(itemSchema).min(1),
   exercises: z.array(exerciseSchema),
 });
 
 export type Item = z.infer<typeof itemSchema>;
+export type FocusItem = z.infer<typeof focusItemSchema>;
+export type SupportingItem = z.infer<typeof supportingItemSchema>;
+export type Mistake = z.infer<typeof mistakeSchema>;
+export type Intro = z.infer<typeof introSchema>;
 export type MultipleChoiceExercise = z.infer<typeof multipleChoiceSchema>;
 export type FillBlankExercise = z.infer<typeof fillBlankSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
