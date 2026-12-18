@@ -39,3 +39,39 @@ export function reviewCandidates(
 export function masteredItemIds(lesson: Lesson, states: ReadonlyMap<string, ItemState>): string[] {
   return lesson.items.map((item) => item.id).filter((id) => states.get(id)?.mastery === 'mastered');
 }
+
+export interface ReviewOverview {
+  /** Review exercises for today's due items, most urgent first. */
+  candidates: Exercise[];
+  dueCount: number;
+  counts: { learning: number; known: number; mastered: number };
+  /** Next day something will be due, when nothing is due today. */
+  nextDueDay: string | null;
+}
+
+/** What the Review tab shows: what is due today and how the learner's items are doing. */
+export function reviewOverview(
+  states: ReadonlyMap<string, ItemState>,
+  lessons: Iterable<Lesson>,
+  language: string,
+  today: string,
+): ReviewOverview {
+  const languageLessons = [...lessons].filter((lesson) => lesson.language === language);
+  const itemIds = new Set(languageLessons.flatMap((lesson) => lesson.items.map((item) => item.id)));
+  const own = [...states.values()].filter((state) => itemIds.has(state.itemId));
+  const due = own
+    .filter((state) => state.dueDay <= today)
+    .sort((a, b) => a.dueDay.localeCompare(b.dueDay) || a.itemId.localeCompare(b.itemId));
+  const counts = { learning: 0, known: 0, mastered: 0 };
+  for (const state of own) if (state.mastery !== 'new') counts[state.mastery] += 1;
+  const upcoming = own
+    .map((state) => state.dueDay)
+    .filter((day) => day > today)
+    .sort();
+  return {
+    candidates: reviewCandidates(due, languageLessons, '', language),
+    dueCount: due.length,
+    counts,
+    nextDueDay: due.length === 0 ? (upcoming[0] ?? null) : null,
+  };
+}

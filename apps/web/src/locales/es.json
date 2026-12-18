@@ -24,7 +24,21 @@
     "back": "Volver"
   },
   "review": {
-    "title": "Repaso"
+    "title": "Repaso",
+    "dueTitle_one": "Tenés {{count}} palabra para repasar hoy",
+    "dueTitle_other": "Tenés {{count}} palabras para repasar hoy",
+    "dueText": "Son las que estás por olvidarte, de todas tus lecciones.",
+    "start": "Empezar repaso",
+    "nothingTitle": "No tenés nada para repasar hoy",
+    "nextDue": "Tu próximo repaso es el {{day}}.",
+    "noHistory": "Cuando practiques lecciones, acá vas a repasar lo que estás por olvidarte.",
+    "statsHeading": "Tus palabras",
+    "learning": "Aprendiendo",
+    "known": "Conocidas",
+    "mastered": "Dominadas",
+    "close": "Salir del repaso",
+    "back": "Volver a Repaso",
+    "sessionTitle": "Repaso de hoy"
   },
   "progress": {
     "title": "Progreso"

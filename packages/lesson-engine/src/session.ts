@@ -83,7 +83,8 @@ function availableQuotas(length: number, pool: Record<Phase, Exercise[]>): Recor
   return quotas;
 }
 
-function withOptions(exercise: Exercise, random: Random): SessionExercise {
+/** A session entry for an exercise, with its options shuffled when it has distractors. */
+export function withOptions(exercise: Exercise, random: Random): SessionExercise {
   const { distractors } = exercise;
   if (!distractors) return { exercise };
   return { exercise, options: shuffle([exercise.answer, ...distractors], random) };
@@ -156,4 +157,22 @@ export function composeSession(
     const entry = withOptions(exercise, random);
     return reviewSet.has(exercise) ? { ...entry, review: true as const } : entry;
   });
+}
+
+/**
+ * A review-only session (the Review tab, spec section 8): one exercise per due item, most
+ * urgent first, up to `length`, in phase order and all marked as reviews.
+ */
+export function composeReviewSession(
+  candidates: readonly Exercise[],
+  { seed, length = DEFAULT_SESSION_LENGTH }: SessionOptions,
+): SessionExercise[] {
+  const random = seededRandom(seed);
+  const picked = pickReviews(candidates, Math.min(MAX_SESSION_LENGTH, Math.max(1, length)));
+  return PHASE_ORDER.flatMap((phase) =>
+    shuffle(
+      picked.filter((exercise) => exercise.phase === phase),
+      random,
+    ),
+  ).map((exercise) => ({ ...withOptions(exercise, random), review: true as const }));
 }
