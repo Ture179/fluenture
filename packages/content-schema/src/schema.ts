@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
-import { AREAS } from './areas.ts';
+import { AREAS, BLANK } from './areas.ts';
+
+export { BLANK };
 
 /**
  * Content schema for lessons. See docs/adr/0003-content-format.md and
@@ -129,8 +131,6 @@ export const multipleChoiceSchema = z.strictObject({
   answer: nonEmptyText,
   distractors: z.array(nonEmptyText).min(2).max(4),
 });
-
-export const BLANK = '___';
 
 /**
  * Fill in the blank. With distractors the learner chooses; without them the learner types.

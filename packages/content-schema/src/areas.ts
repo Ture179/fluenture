@@ -17,3 +17,6 @@ export type Area = (typeof AREAS)[number];
 
 /** File name of the section metadata inside each section folder. */
 export const SECTION_FILE = '_section.json';
+
+/** Blank marker in fill-blank sentences. */
+export const BLANK = '___';

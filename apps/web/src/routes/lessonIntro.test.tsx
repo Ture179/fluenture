@@ -199,7 +199,7 @@ describe('Lesson intro', () => {
     renderApp(`${LESSON_PATH}?page=4`);
 
     await user.click(await screen.findByRole('link', { name: es.lesson.practice }));
-    expect(await screen.findByRole('heading', { name: es.practice.title })).toBeInTheDocument();
+    expect(await screen.findByText('1/4')).toBeInTheDocument();
   });
 
   it('shows not found for a lesson of another section', async () => {
