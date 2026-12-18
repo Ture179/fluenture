@@ -124,7 +124,8 @@
       "toReview": "Para repasar",
       "nothingToReview": "No te equivocaste en ninguna. ¡Seguí así!",
       "repeat": "Repetir"
-    }
+    },
+    "review": "Repaso"
   },
   "situation": {
     "conversation": "Conversación",

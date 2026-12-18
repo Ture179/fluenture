@@ -5,7 +5,7 @@ import type { Exercise, Lesson, Phase } from '@fluenture/content-schema';
 import { describe, expect, it } from 'vitest';
 
 import { seededRandom, shuffle } from '../src/random.ts';
-import { composeSession, phaseQuotas, PHASE_ORDER } from '../src/session.ts';
+import { composeSession, phaseQuotas, pickReviews, PHASE_ORDER } from '../src/session.ts';
 
 function mc(n: number, phase: Phase, itemId: string): Exercise {
   return {
@@ -119,6 +119,67 @@ describe('composeSession', () => {
     }
     // Expected 250 each; allow normal variation.
     for (const count of counts) expect(count).toBeGreaterThan(200);
+  });
+});
+
+describe('composeSession: mastered items', () => {
+  it('leaves out exercises of mastered items when the rest fills a session', () => {
+    // i1 is practiced by exercises 1, 6 and 11; the other 11 exercises still fill 10.
+    for (let seed = 0; seed < 20; seed += 1) {
+      const session = composeSession(pool, { seed, skipItemIds: ['i1'] });
+      expect(session).toHaveLength(10);
+      expect(session.flatMap((s) => s.exercise.itemIds)).not.toContain('i1');
+    }
+  });
+
+  it('keeps them when skipping would leave too few exercises', () => {
+    const session = composeSession(pool, { seed: 1, skipItemIds: ['i1', 'i2', 'i3'] });
+    expect(session).toHaveLength(10);
+  });
+});
+
+describe('composeSession: reviews from other lessons', () => {
+  const reviewPool: Exercise[] = [
+    mc(101, 'recognize', 'r1'),
+    mc(102, 'use', 'r2'),
+    typed(103, 'r3'),
+    mc(104, 'use', 'r4'),
+    mc(105, 'recognize', 'r1'),
+  ];
+
+  it('adds up to 3 reviews, marked, without making the session longer', () => {
+    const session = composeSession(pool, { seed: 4, reviews: reviewPool });
+    expect(session).toHaveLength(10);
+    const reviews = session.filter((s) => s.review);
+    expect(reviews.map((s) => s.exercise.id).sort()).toEqual(['ex-101', 'ex-102', 'ex-103']);
+    expect(
+      session.filter((s) => !s.review).every((s) => !s.exercise.itemIds[0]?.startsWith('r')),
+    ).toBe(true);
+  });
+
+  it('keeps reviews in phase order with the lesson exercises', () => {
+    const order = composeSession(pool, { seed: 4, reviews: reviewPool }).map((s) =>
+      PHASE_ORDER.indexOf(s.exercise.phase),
+    );
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it('has no reviews when none are given', () => {
+    expect(composeSession(pool, { seed: 4 }).some((s) => s.review)).toBe(false);
+  });
+});
+
+describe('pickReviews', () => {
+  it('picks one exercise per item, in priority order, up to the maximum', () => {
+    const candidates = [
+      mc(1, 'use', 'a'),
+      mc(2, 'use', 'a'),
+      mc(3, 'use', 'b'),
+      mc(4, 'use', 'c'),
+      mc(5, 'use', 'd'),
+    ];
+    expect(pickReviews(candidates).map((e) => e.id)).toEqual(['ex-1', 'ex-3', 'ex-4']);
+    expect(pickReviews(candidates, 1).map((e) => e.id)).toEqual(['ex-1']);
   });
 });
 

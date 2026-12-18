@@ -1,4 +1,4 @@
-import { composeSession } from '@fluenture/lesson-engine';
+import { composeSession, computeItemStates, dueItems, localDayOf } from '@fluenture/lesson-engine';
 import type { Lesson } from '@fluenture/content-schema';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { useMemo, useReducer, useState } from 'react';
@@ -12,16 +12,29 @@ import { PracticeHeader } from '../practice/PracticeHeader';
 import { initialPracticeState, practiceReducer } from '../practice/practiceState';
 import { useRecordAnswers } from '../practice/useRecordAnswers';
 import { PracticeSummary } from '../practice/PracticeSummary';
+import { masteredItemIds, reviewCandidates } from '../practice/reviews';
 import { summarize } from '../practice/summary';
 
 export const Route = createFileRoute('/learn/$language/$area/$section/$lesson/practice')({
-  loader: ({ params, context }) => {
+  loader: async ({ params, context }) => {
     const section = findSection(context.catalog, params.language, params.area, params.section);
     const lesson = context.lessons.get(params.lesson);
     if (!section || !lesson || !section.lessons.some((entry) => entry.id === lesson.id)) {
       throw notFound();
     }
-    return { lesson };
+    // Mastery and due reviews come from the answer event log (ADR 0009, 0010).
+    const states = computeItemStates(await context.events.all());
+    const due = dueItems(states, localDayOf(Date.now()));
+    const others = [...context.lessons.values()];
+    return {
+      lesson,
+      reviews: reviewCandidates(due, others, lesson.id, lesson.language),
+      skipItemIds: masteredItemIds(lesson, states),
+      // Reviews can name items of other lessons in the summary.
+      items: others
+        .filter((entry) => entry.language === lesson.language)
+        .flatMap((entry) => entry.items),
+    };
   },
   component: PracticePage,
 });
@@ -53,7 +66,11 @@ function PracticeSession({ lesson, seed, onRepeat }: PracticeSessionProps) {
   const { t } = useTranslation();
   const params = Route.useParams();
 
-  const session = useMemo(() => composeSession(lesson.exercises, { seed }), [lesson, seed]);
+  const { reviews, skipItemIds, items } = Route.useLoaderData();
+  const session = useMemo(
+    () => composeSession(lesson.exercises, { seed, reviews, skipItemIds }),
+    [lesson, seed, reviews, skipItemIds],
+  );
   const reducer = useMemo(
     () => practiceReducer(session, { lessonId: lesson.id, language: lesson.language }),
     [session, lesson],
@@ -82,7 +99,7 @@ function PracticeSession({ lesson, seed, onRepeat }: PracticeSessionProps) {
   if (finished) {
     return (
       <PracticeSummary
-        summary={summarize(state.answers, lesson.items)}
+        summary={summarize(state.answers, items)}
         lang={lesson.language}
         actions={
           <>
