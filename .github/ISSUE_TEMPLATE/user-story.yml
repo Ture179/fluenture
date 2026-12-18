@@ -1,0 +1,40 @@
+name: User story
+description: A small, shippable piece of value, delivered in one or two PRs.
+labels: ["story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: Who wants what, and why.
+      value: |
+        **As** a ..., **I want** ..., **so that** ...
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in, and anything explicitly left out.
+      placeholder: "- ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: One or more Gherkin scenarios.
+      render: gherkin
+      value: |
+        Scenario: ...
+          Given ...
+          When ...
+          Then ...
+    validations:
+      required: true
+  - type: input
+    id: epic
+    attributes:
+      label: Epic
+      description: Parent epic issue number, if any.
+      placeholder: "#2"
