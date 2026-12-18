@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "en.expressions.small-talk.situation",
+  "language": "en",
+  "instructionLanguage": "es",
+  "area": "expressions",
+  "section": "small-talk",
+  "title": "Situación: después de la facu",
+  "setting": "Te cruzás con Sam a la salida de la facu. Usá lo que aprendiste en las dos lecciones de la sección.",
+  "steps": [
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "Hey! What's up?",
+      "translation": "¡Hola! ¿Qué onda?"
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-01",
+        "phase": "recognize",
+        "itemIds": ["en.small-talk.whats-up"],
+        "type": "multiple-choice",
+        "prompt": "¿Qué le contestás?",
+        "answer": "Not much. You?",
+        "distractors": ["I'm fine, thank you.", "Yes, everything's up."],
+        "explanation": "A «What's up?» se contesta corto: «Not much»; lo otro suena a libro o es literal."
+      }
+    },
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "Same. How's it going?",
+      "translation": "Lo mismo. ¿Cómo va?"
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-02",
+        "phase": "produce",
+        "itemIds": ["en.small-talk.cant-complain"],
+        "type": "fill-blank",
+        "instruction": "Respondé que todo bien, sin detalles.",
+        "sentence": "Can't ___.",
+        "answer": "complain",
+        "explanation": "«Can't complain» es «no me quejo»: todo bien, sin entrar en detalles."
+      }
+    },
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "Wanna grab pizza later?",
+      "translation": "¿Comemos una pizza más tarde?"
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-03",
+        "phase": "use",
+        "itemIds": ["en.small-talk.im-down"],
+        "type": "multiple-choice",
+        "prompt": "Querés ir. ¿Qué le decís?",
+        "answer": "I'm down!",
+        "distractors": ["I'm low!", "I'm done!"],
+        "explanation": "«I'm down» es aceptar el plan: «me prendo»."
+      }
+    },
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "Cool. Oh, and I lost my keys today.",
+      "translation": "Bárbaro. Ah, y hoy perdí las llaves."
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-04",
+        "phase": "use",
+        "itemIds": ["en.small-talk.that-sucks"],
+        "type": "fill-blank",
+        "instruction": "Reaccioná: qué garrón.",
+        "sentence": "Oh man, that ___.",
+        "answer": "sucks",
+        "distractors": ["suck", "is sucks"],
+        "explanation": "Con «that», el verbo lleva -s: «that sucks»."
+      }
+    },
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "Yeah. Honestly, I'm beat. Can we meet at nine instead of eight?",
+      "translation": "Sí. La verdad, estoy muerto. ¿Nos vemos a las nueve en vez de a las ocho?"
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-05",
+        "phase": "use",
+        "itemIds": ["en.reactions.sounds-good"],
+        "type": "multiple-choice",
+        "prompt": "Te parece bien. ¿Qué le decís?",
+        "answer": "Sounds good.",
+        "distractors": ["That's sounds good.", "Sound good to me."],
+        "explanation": "«Sounds good» es aceptar: «dale». «That's sounds» tendría dos verbos."
+      }
+    },
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "Where are you? It's nine fifteen!",
+      "translation": "¿Dónde estás? ¡Son las nueve y cuarto!"
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-06",
+        "phase": "produce",
+        "itemIds": ["en.reactions.my-bad"],
+        "type": "fill-blank",
+        "instruction": "Disculpate rápido: fue culpa tuya.",
+        "sentence": "Sorry, my ___! I'm almost there.",
+        "answer": "bad",
+        "explanation": "«My bad» es la disculpa rápida para errores chicos, como llegar tarde."
+      }
+    },
+    {
+      "kind": "line",
+      "speaker": "Sam",
+      "text": "No way! You're never late.",
+      "translation": "¡No puede ser! Vos nunca llegás tarde."
+    },
+    {
+      "kind": "turn",
+      "exercise": {
+        "id": "en.expressions.small-talk.situation.turn-07",
+        "phase": "use",
+        "itemIds": ["en.small-talk.hang-out"],
+        "type": "multiple-choice",
+        "prompt": "Al final, proponés verse más seguido. ¿Qué decís?",
+        "answer": "We should hang out more often.",
+        "distractors": ["We should go out with us more often.", "We should hang on more often."],
+        "explanation": "«Hang out» es juntarse con amigos; «hang on» es «esperá un momento»."
+      }
+    }
+  ]
+}

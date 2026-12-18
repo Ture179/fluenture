@@ -20,3 +20,6 @@ export const SECTION_FILE = '_section.json';
 
 /** Blank marker in fill-blank sentences. */
 export const BLANK = '___';
+
+/** File name of the optional Situation lesson at the end of a section (ADR 0008). */
+export const SITUATION_FILE = '_situation.json';
