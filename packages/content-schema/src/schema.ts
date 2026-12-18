@@ -13,8 +13,8 @@ import { AREAS } from './areas.ts';
 
 export const SCHEMA_VERSION = 2;
 
-/** At most this many items get their own intro page, so the intro has at most 6 pages. */
-export const MAX_FOCUS_ITEMS = 4;
+/** At most this many items get their own intro page, so the intro has at most 7 pages. */
+export const MAX_FOCUS_ITEMS = 5;
 
 /** Stable identifiers. The answer event log references them, so they never change once published. */
 export const idSchema = z
@@ -50,6 +50,14 @@ export const introExampleSchema = z.strictObject({
   highlight: nonEmptyText,
 });
 
+/** One line of the idea page dialogue. `highlights` are parts of `text` shown highlighted. */
+export const dialogueLineSchema = z.strictObject({
+  speaker: nonEmptyText.max(20),
+  text: nonEmptyText,
+  translation: nonEmptyText,
+  highlights: z.array(nonEmptyText).max(5).optional(),
+});
+
 const itemBase = {
   id: idSchema,
   kind: z.enum(['expression', 'rule', 'word']),
@@ -65,6 +73,8 @@ export const focusItemSchema = z.strictObject({
   role: z.literal('focus'),
   /** One-line hint for the idea page, e.g. "un período: three years". */
   hint: nonEmptyText.max(80).optional(),
+  /** Approximate pronunciation for Spanish speakers, e.g. "CHÍ-si" (ADR 0007). */
+  pronunciation: nonEmptyText.max(60).optional(),
   /** What it is, in one or two sentences. */
   explanation: nonEmptyText.max(240),
   /** Words it usually goes with, e.g. "three years", "ages". */
@@ -83,7 +93,11 @@ export const itemSchema = z.discriminatedUnion('role', [focusItemSchema, support
 
 export const introSchema = z.strictObject({
   /** First page: the problem the lesson solves, in the instruction language. */
-  idea: z.strictObject({ text: nonEmptyText.max(400) }),
+  idea: z.strictObject({
+    text: nonEmptyText.max(400),
+    /** Optional mini dialogue that shows the items together in context (ADR 0007). */
+    dialogue: z.array(dialogueLineSchema).min(2).max(8).optional(),
+  }),
   summary: z.strictObject({
     /** Comparison table: each row has one value per focus item, in item order. */
     table: z
@@ -154,6 +168,7 @@ export type FocusItem = z.infer<typeof focusItemSchema>;
 export type SupportingItem = z.infer<typeof supportingItemSchema>;
 export type Mistake = z.infer<typeof mistakeSchema>;
 export type Intro = z.infer<typeof introSchema>;
+export type DialogueLine = z.infer<typeof dialogueLineSchema>;
 export type MultipleChoiceExercise = z.infer<typeof multipleChoiceSchema>;
 export type FillBlankExercise = z.infer<typeof fillBlankSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;

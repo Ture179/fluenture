@@ -1,6 +1,6 @@
 # 0005. Lesson intro in pages, one per item
 
-- Status: Accepted
+- Status: Accepted, amended by [0007](0007-curriculum-and-intro-additions.md) (dialogue, pronunciation, up to 5 focus items)
 - Date: 2026-12-18
 - Supersedes: the `miniLesson` part of ADR 0003. The rest of ADR 0003 (file layout, ids, exercise pool, answers apart from distractors, validator rules for exercises) still holds.
 

@@ -36,6 +36,14 @@ const PALETTES = {
     shape: 'bg-area-verb-tenses-shape',
     meta: 'text-area-verb-tenses-soft',
   },
+  vocabulary: {
+    tile: 'border-area-vocabulary border-b-area-vocabulary-strong bg-area-vocabulary text-white',
+    header: 'bg-area-vocabulary',
+    text: 'text-area-vocabulary-text',
+    highlight: 'bg-area-vocabulary-highlight text-area-vocabulary-text',
+    shape: 'bg-area-vocabulary-shape',
+    meta: 'text-area-vocabulary-soft',
+  },
 } as const satisfies Partial<Record<Area, AreaPalette>>;
 
 export const SOON_PALETTE: AreaPalette = {
@@ -50,6 +58,7 @@ export const SOON_PALETTE: AreaPalette = {
 export const AREA_ICONS: Record<Area, IconName> = {
   expressions: 'expressions',
   'verb-tenses': 'verb-tenses',
+  vocabulary: 'vocabulary',
   'sentence-structure': 'sentence-structure',
   pronunciation: 'pronunciation',
   reading: 'reading',
@@ -61,6 +70,7 @@ export const AREA_ICONS: Record<Area, IconName> = {
 export const AREA_SHAPES: Record<Area, string> = {
   expressions: 'rounded-full',
   'verb-tenses': 'rounded-[14px]',
+  vocabulary: 'rounded-[24px_6px]',
   'sentence-structure': 'rounded-lg',
   pronunciation: 'rounded-full',
   reading: 'rounded-[20px]',

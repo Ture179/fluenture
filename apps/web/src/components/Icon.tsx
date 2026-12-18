@@ -6,6 +6,7 @@ const ICON_PATHS = {
   // Areas
   expressions: 'M4 5h16v11H9l-5 4z',
   'verb-tenses': 'M12 4a8 8 0 1 0 0.01 0zM12 8v4l3 2',
+  vocabulary: 'M3 19l5-14 5 14M4.8 14h6.4M15 13h4.5v6H16a2 2 0 0 1 0-4h3.5',
   'sentence-structure': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h16v7H4z',
   pronunciation: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
   reading: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',

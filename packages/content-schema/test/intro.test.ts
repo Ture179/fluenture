@@ -51,18 +51,26 @@ describe('lesson intro (ADR 0005)', () => {
       }));
       lesson.intro.summary.keyPoint.itemIds = lesson.items.map((item) => item.id);
       delete lesson.intro.summary.table;
-      expect(messages(lesson).join()).toMatch(/between 1 and 4 focus items \(found 0\)/);
+      expect(messages(lesson).join()).toMatch(/between 1 and 5 focus items \(found 0\)/);
     });
 
-    it('fails with more than 4 focus items', () => {
+    it('accepts up to 5 focus items', () => {
       const lesson = validLesson();
       for (const word of ['c', 'd', 'e']) lesson.items.push(focusItem(`en.test.${word}`, word));
-      expect(messages(lesson).join()).toMatch(/\(found 5\)/);
+      // Other rules (practice, table) are not the point here.
+      expect(messages(lesson).join()).not.toMatch(/focus items \(found/);
+    });
+
+    it('fails with more than 5 focus items', () => {
+      const lesson = validLesson();
+      for (const word of ['c', 'd', 'e', 'f'])
+        lesson.items.push(focusItem(`en.test.${word}`, word));
+      expect(messages(lesson).join()).toMatch(/between 1 and 5 focus items \(found 6\)/);
     });
   });
 
   describe('symmetry', () => {
-    it.each(['hint', 'goesWith', 'commonMistake'] as const)(
+    it.each(['hint', 'pronunciation', 'goesWith', 'commonMistake'] as const)(
       'fails when only some focus items have %s, naming the one missing it',
       (section) => {
         const lesson = withFocus(validLesson(), 1, (item) => {
@@ -115,6 +123,29 @@ describe('lesson intro (ADR 0005)', () => {
       const lesson = validLesson();
       lesson.intro.summary.keyPoint.itemIds.push('en.test.ghost');
       expect(messages(lesson).join()).toMatch(/unknown item "en.test.ghost"/);
+    });
+  });
+
+  describe('dialogue', () => {
+    it('is optional', () => {
+      const lesson = validLesson();
+      delete lesson.intro.idea.dialogue;
+      expect(messages(lesson)).toEqual([]);
+    });
+
+    it('fails when a highlight is not in its line, naming the line', () => {
+      const lesson = validLesson();
+      const line = lesson.intro.idea.dialogue?.[1];
+      if (line) line.highlights = ['For'];
+      expect(messages(lesson)).toContainEqual(
+        'intro.idea.dialogue.1.highlights.0: "For" does not appear in "Since when?"',
+      );
+    });
+
+    it('needs at least two lines', () => {
+      const lesson = validLesson();
+      lesson.intro.idea.dialogue = lesson.intro.idea.dialogue?.slice(0, 1);
+      expect(messages(lesson)).toContainEqual(expect.stringMatching(/^intro\.idea\.dialogue:/));
     });
   });
 

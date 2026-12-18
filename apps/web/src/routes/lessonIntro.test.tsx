@@ -72,6 +72,32 @@ describe('Lesson intro', () => {
     expect(screen.getByRole('link', { name: es.lesson.practice })).toBeInTheDocument();
   });
 
+  it('shows the dialogue on the idea page, with the items highlighted', async () => {
+    renderApp(LESSON_PATH);
+
+    const dialogue = (await screen.findByRole('heading', { name: es.lesson.dialogue }))
+      .parentElement;
+    if (!dialogue) throw new Error('dialogue not found');
+    expect(within(dialogue).getAllByRole('listitem')).toHaveLength(2);
+    expect(within(dialogue).getByText('For').tagName).toBe('MARK');
+    expect(within(dialogue).getByText('since').tagName).toBe('MARK');
+    expect(within(dialogue).getByText('Hace tres años, desde 2021.')).toBeInTheDocument();
+  });
+
+  it('shows how an item sounds and reads the word aloud', async () => {
+    const user = userEvent.setup();
+    const speak = installSpeech([{ lang: 'en-US', name: 'Samantha' }]);
+    renderApp(`${LESSON_PATH}?page=3`);
+
+    expect(
+      await screen.findByRole('heading', { name: es.lesson.pronunciation }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('SINS')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Escuchar: since' }));
+    expect((speak.mock.calls[0]?.[0] as { text: string }).text).toBe('since');
+  });
+
   it('shows every section of an item page', async () => {
     renderApp(`${LESSON_PATH}?page=3`);
 
