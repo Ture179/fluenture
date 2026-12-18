@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-18
+- Amended: 2026-12-18 (pnpm installed directly instead of through Corepack; TypeScript held at 6.0 until typescript-eslint supports 7)
 
 ## Context
 
@@ -29,8 +30,8 @@ docs                      Product spec, ADRs
 ### JavaScript / TypeScript
 
 - **Node.js 24 (LTS)**, pinned in `.nvmrc`.
-- **pnpm workspaces** as package manager, activated through Corepack and pinned with the `packageManager` field in the root `package.json`.
-- **React + TypeScript (strict) + Vite**, with `vite-plugin-pwa` for the service worker and manifest.
+- **pnpm workspaces** as package manager, pinned with the `packageManager` field in the root `package.json`.
+- **React + TypeScript (strict) + Vite**. TypeScript stays on 6.0 until `typescript-eslint` supports 7.x; with `vite-plugin-pwa` for the service worker and manifest.
 - **Zod** for the content schema, in `packages/content-schema`, consumed by both `apps/web` and the content validator.
 
 ### Backend
@@ -49,6 +50,6 @@ docs                      Product spec, ADRs
 
 ## Consequences
 
-- Contributors need Corepack enabled (`corepack enable`) to get the pinned pnpm version.
+- Contributors install pnpm themselves (`npm install -g pnpm@<version in packageManager>`). Corepack is not used: it does not support pnpm 12 and is no longer bundled with recent Node.js releases. CI reads the version from `packageManager`.
 - CI needs both a Node and a JDK setup, split by path filters so each workflow only runs when its area changes.
 - `packages/` is added to the repository structure in `CLAUDE.md`.

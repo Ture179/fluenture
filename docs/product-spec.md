@@ -29,6 +29,7 @@ Language (English, later Italian)
 ```
 
 Rules:
+
 - Sections have a suggested order but nothing is locked.
 - Each section has a placement check ("I already know this") to skip content.
 - Every lesson's explanation stays available later as a note ("Apuntes") for reference.
@@ -41,11 +42,11 @@ A lesson = one mini-lesson (about 30 seconds of reading) + exactly 10 exercises.
 
 **Exercise phases:**
 
-| Exercises | Phase | Purpose |
-|---|---|---|
-| 1 to 3 | Recognize | Pick or identify the right answer |
-| 4 to 7 | Use | Build or complete sentences, listen, match |
-| 8 to 10 | Produce | Type, say or correct without options |
+| Exercises | Phase     | Purpose                                    |
+| --------- | --------- | ------------------------------------------ |
+| 1 to 3    | Recognize | Pick or identify the right answer          |
+| 4 to 7    | Use       | Build or complete sentences, listen, match |
+| 8 to 10   | Produce   | Type, say or correct without options       |
 
 **Composition:** most exercises cover the new items of the lesson. 2 or 3 are spaced-repetition reviews of older items that are close to being forgotten. Items already mastered are not shown.
 
@@ -94,6 +95,7 @@ Each content item can have several difficulty variants.
 Every answer is stored as an **append-only event**: item id, exercise type, correct or not, timestamp, response time, difficulty.
 
 Everything else is derived from this log:
+
 - Mastery state per item: new, learning, known, mastered.
 - Daily review queue (spaced repetition).
 - Error log: patterns such as "confused for and since 5 times this week", which feed targeted practice.
@@ -104,6 +106,7 @@ Because the log is append-only, offline sync between devices has no edit conflic
 ## 9. Features
 
 **Version 1**
+
 - Language, area, section and lesson navigation; free choice of what to study.
 - Mini-lesson plus 10-exercise lesson (core exercise types).
 - My expressions: every expression seen is saved automatically with meaning, examples, section and performance; searchable.
@@ -117,12 +120,14 @@ Because the log is append-only, offline sync between devices has no edit conflic
 - "Ask Claude" button: copies the exercise, the answer and the explanation to the clipboard and opens Claude for follow-up questions. No AI backend in version 1.
 
 **Version 1.5**
+
 - Reading: long texts with comprehension questions (multiple choice, true/false/not given, vocabulary in context, short open answer compared with a model answer).
 - Listening and pronunciation areas.
 - Tap-to-save: tap an unknown word or expression in a text to save it to My expressions with its sentence.
 - Roleplay cards: scenarios (interview, restaurant, discussing a plan) that generate a ready-to-use prompt for a conversation with Claude; feedback can be pasted back into the error log.
 
 **Version 2**
+
 - In-app AI chat and roleplay through the API (rate limits and per-user cost caps required).
 - Writing with AI correction.
 - Italian.

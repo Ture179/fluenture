@@ -1,6 +1,6 @@
 name: User story
 description: A small, shippable piece of value, delivered in one or two PRs.
-labels: ["story"]
+labels: ['story']
 body:
   - type: textarea
     id: story
@@ -16,7 +16,7 @@ body:
     attributes:
       label: Scope
       description: What is in, and anything explicitly left out.
-      placeholder: "- ..."
+      placeholder: '- ...'
     validations:
       required: true
   - type: textarea
@@ -37,4 +37,4 @@ body:
     attributes:
       label: Epic
       description: Parent epic issue number, if any.
-      placeholder: "#2"
+      placeholder: '#2'
