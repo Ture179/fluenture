@@ -12,7 +12,8 @@
     "test": "pnpm -r test",
     "build": "pnpm -r build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "content:validate": "pnpm --filter @fluenture/content-schema validate"
   },
   "devDependencies": {
     "prettier": "^3.10.3"
