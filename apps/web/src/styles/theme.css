@@ -1,0 +1,123 @@
+/*
+ * Design tokens (ADR 0004). Every color the UI uses is defined here once.
+ * Light values live on :root, dark values on .dark; Tailwind utilities read them
+ * through the @theme mapping below, so components rarely need `dark:` variants.
+ */
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f3f4f7;
+  --text: #1b1f2a;
+  --muted: #5b6275;
+  --border: #e6e8ef;
+  --border-strong: #d5d8e0;
+  --divider: #eef0f5;
+
+  --primary: #2558e8;
+  --primary-strong: #1a3fb0;
+  --primary-light: #3c6cf0;
+  --nav-active: #2558e8;
+
+  --soon-bg: #f4f5f8;
+  --soon-border: #e6e8ef;
+  --soon-strong: #dadde6;
+  --soon-icon-bg: #e6e8ef;
+  --soon-shape: #eceef3;
+
+  --streak-bg: #fff1ec;
+  --streak-text: #b4380f;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #12141a;
+  --surface: #171a21;
+  --subtle: #1c1f27;
+  --text: #f3f4f7;
+  --muted: #a3a9b8;
+  --border: #2a2e39;
+  --border-strong: #0b0c10;
+  --divider: #22252e;
+
+  --primary: #2f62f0;
+  --primary-strong: #1c3fa8;
+  --primary-light: #4a77f5;
+  --nav-active: #8daeff;
+
+  --soon-bg: #1c1f27;
+  --soon-border: #262a34;
+  --soon-strong: #0b0c10;
+  --soon-icon-bg: #2a2e39;
+  --soon-shape: #22262f;
+
+  --streak-bg: #2c1e1a;
+  --streak-text: #ffb59e;
+}
+
+@theme inline {
+  --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-divider: var(--divider);
+
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-light: var(--primary-light);
+  --color-nav-active: var(--nav-active);
+
+  --color-soon: var(--soon-bg);
+  --color-soon-border: var(--soon-border);
+  --color-soon-strong: var(--soon-strong);
+  --color-soon-icon: var(--soon-icon-bg);
+  --color-soon-shape: var(--soon-shape);
+
+  --color-streak: var(--streak-bg);
+  --color-streak-text: var(--streak-text);
+}
+
+/* Area colors are the same in both modes and pass AA with white text. */
+@theme {
+  --color-area-expressions: #5b3df5;
+  --color-area-expressions-strong: #3f25c9;
+  --color-area-expressions-shape: #7a62ff;
+  --color-area-expressions-soft: #ede9ff;
+
+  --color-area-verb-tenses: #c2410c;
+  --color-area-verb-tenses-strong: #8a2e08;
+  --color-area-verb-tenses-shape: #dd5a1e;
+  --color-area-verb-tenses-soft: #ffe4d5;
+
+  --radius-tile: 18px;
+  --radius-button: 16px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--nav-active);
+    outline-offset: 2px;
+  }
+}

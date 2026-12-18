@@ -1,6 +1,41 @@
 {
+  "app": {
+    "name": "Fluenture"
+  },
   "home": {
-    "title": "Fluenture",
+    "title": "Hola de nuevo",
     "tagline": "Primero entendés, después practicás."
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "Inicio",
+    "review": "Repaso",
+    "progress": "Progreso",
+    "profile": "Perfil"
+  },
+  "common": {
+    "soon": "Próximamente"
+  },
+  "review": {
+    "title": "Repaso"
+  },
+  "progress": {
+    "title": "Progreso"
+  },
+  "placeholder": {
+    "comingSoon": "Esta sección llega pronto."
+  },
+  "profile": {
+    "title": "Perfil",
+    "theme": {
+      "legend": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "back": "Volver al inicio"
   }
 }
