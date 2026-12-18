@@ -22,6 +22,7 @@ jobs:
       pull-requests: read
     outputs:
       web: ${{ steps.filter.outputs.web }}
+      api: ${{ steps.filter.outputs.api }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -37,6 +38,9 @@ jobs:
               - '.nvmrc'
               - '.prettierrc.json'
               - '.prettierignore'
+              - '.github/workflows/ci.yml'
+            api:
+              - 'apps/api/**'
               - '.github/workflows/ci.yml'
 
   web:
@@ -65,10 +69,28 @@ jobs:
       - name: PWA check
         run: pnpm --filter @fluenture/web check:pwa
 
+  api:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build (compile, format check, tests with Testcontainers)
+        run: ./gradlew build
+
   # Single required check for branch protection. Passes when every job that ran succeeded.
   ci-ok:
     if: always()
-    needs: [changes, web]
+    needs: [changes, web, api]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job failed or was cancelled
