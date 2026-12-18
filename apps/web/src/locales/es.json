@@ -62,6 +62,37 @@
   },
   "section": {
     "back": "Volver al área",
-    "comingSoon": "La intro y la práctica de esta sección llegan pronto."
+    "lessonsHeading": "Lecciones"
+  },
+  "lesson": {
+    "close": "Salir de la lección",
+    "step": "{{current}} de {{total}}",
+    "ideaEyebrow": "{{area}} · La idea",
+    "itemEyebrow": "{{kind}} {{position}} de {{total}}",
+    "kind": {
+      "word": "Palabra",
+      "expression": "Expresión",
+      "rule": "Regla"
+    },
+    "meaning": "= {{meaning}}",
+    "summaryEyebrow": "Resumen",
+    "summarySubtitle": "Lo que tenés que llevarte",
+    "whatItIs": "Qué es",
+    "goesWith": "Va con",
+    "examples": "Ejemplos",
+    "commonMistake": "Error típico",
+    "keyPoint": "Clave:",
+    "tableAspect": "Aspecto",
+    "listen": "Escuchar: {{text}}",
+    "incorrect": "Incorrecto",
+    "correct": "Correcto",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "practice": "Practicar"
+  },
+  "practice": {
+    "title": "Práctica",
+    "comingSoon": "Los ejercicios de esta lección llegan pronto.",
+    "back": "Volver a la lección"
   }
 }

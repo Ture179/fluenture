@@ -15,7 +15,9 @@ import { Route as TabsProfileRouteImport } from './routes/_tabs/profile'
 import { Route as TabsProgressRouteImport } from './routes/_tabs/progress'
 import { Route as TabsReviewRouteImport } from './routes/_tabs/review'
 import { Route as LearnLanguageAreaIndexRouteImport } from './routes/learn.$language.$area.index'
-import { Route as LearnLanguageAreaSectionRouteImport } from './routes/learn.$language.$area.$section'
+import { Route as LearnLanguageAreaSectionIndexRouteImport } from './routes/learn.$language.$area.$section.index'
+import { Route as LearnLanguageAreaSectionLessonIndexRouteImport } from './routes/learn.$language.$area.$section.$lesson.index'
+import { Route as LearnLanguageAreaSectionLessonPracticeRouteImport } from './routes/learn.$language.$area.$section.$lesson.practice'
 
 const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
@@ -46,10 +48,22 @@ const LearnLanguageAreaIndexRoute = LearnLanguageAreaIndexRouteImport.update({
   path: '/learn/$language/$area/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LearnLanguageAreaSectionRoute =
-  LearnLanguageAreaSectionRouteImport.update({
-    id: '/learn/$language/$area/$section',
-    path: '/learn/$language/$area/$section',
+const LearnLanguageAreaSectionIndexRoute =
+  LearnLanguageAreaSectionIndexRouteImport.update({
+    id: '/learn/$language/$area/$section/',
+    path: '/learn/$language/$area/$section/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnLanguageAreaSectionLessonIndexRoute =
+  LearnLanguageAreaSectionLessonIndexRouteImport.update({
+    id: '/learn/$language/$area/$section/$lesson/',
+    path: '/learn/$language/$area/$section/$lesson/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnLanguageAreaSectionLessonPracticeRoute =
+  LearnLanguageAreaSectionLessonPracticeRouteImport.update({
+    id: '/learn/$language/$area/$section/$lesson/practice',
+    path: '/learn/$language/$area/$section/$lesson/practice',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -58,16 +72,20 @@ export interface FileRoutesByFullPath {
   '/profile': typeof TabsProfileRoute
   '/progress': typeof TabsProgressRoute
   '/review': typeof TabsReviewRoute
-  '/learn/$language/$area/$section': typeof LearnLanguageAreaSectionRoute
   '/learn/$language/$area/': typeof LearnLanguageAreaIndexRoute
+  '/learn/$language/$area/$section/': typeof LearnLanguageAreaSectionIndexRoute
+  '/learn/$language/$area/$section/$lesson/practice': typeof LearnLanguageAreaSectionLessonPracticeRoute
+  '/learn/$language/$area/$section/$lesson/': typeof LearnLanguageAreaSectionLessonIndexRoute
 }
 export interface FileRoutesByTo {
   '/profile': typeof TabsProfileRoute
   '/progress': typeof TabsProgressRoute
   '/review': typeof TabsReviewRoute
   '/': typeof TabsIndexRoute
-  '/learn/$language/$area/$section': typeof LearnLanguageAreaSectionRoute
   '/learn/$language/$area': typeof LearnLanguageAreaIndexRoute
+  '/learn/$language/$area/$section': typeof LearnLanguageAreaSectionIndexRoute
+  '/learn/$language/$area/$section/$lesson/practice': typeof LearnLanguageAreaSectionLessonPracticeRoute
+  '/learn/$language/$area/$section/$lesson': typeof LearnLanguageAreaSectionLessonIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -76,8 +94,10 @@ export interface FileRoutesById {
   '/_tabs/progress': typeof TabsProgressRoute
   '/_tabs/review': typeof TabsReviewRoute
   '/_tabs/': typeof TabsIndexRoute
-  '/learn/$language/$area/$section': typeof LearnLanguageAreaSectionRoute
   '/learn/$language/$area/': typeof LearnLanguageAreaIndexRoute
+  '/learn/$language/$area/$section/': typeof LearnLanguageAreaSectionIndexRoute
+  '/learn/$language/$area/$section/$lesson/practice': typeof LearnLanguageAreaSectionLessonPracticeRoute
+  '/learn/$language/$area/$section/$lesson/': typeof LearnLanguageAreaSectionLessonIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -86,16 +106,20 @@ export interface FileRouteTypes {
     | '/profile'
     | '/progress'
     | '/review'
-    | '/learn/$language/$area/$section'
     | '/learn/$language/$area/'
+    | '/learn/$language/$area/$section/'
+    | '/learn/$language/$area/$section/$lesson/practice'
+    | '/learn/$language/$area/$section/$lesson/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/profile'
     | '/progress'
     | '/review'
     | '/'
-    | '/learn/$language/$area/$section'
     | '/learn/$language/$area'
+    | '/learn/$language/$area/$section'
+    | '/learn/$language/$area/$section/$lesson/practice'
+    | '/learn/$language/$area/$section/$lesson'
   id:
     | '__root__'
     | '/_tabs'
@@ -103,14 +127,18 @@ export interface FileRouteTypes {
     | '/_tabs/progress'
     | '/_tabs/review'
     | '/_tabs/'
-    | '/learn/$language/$area/$section'
     | '/learn/$language/$area/'
+    | '/learn/$language/$area/$section/'
+    | '/learn/$language/$area/$section/$lesson/practice'
+    | '/learn/$language/$area/$section/$lesson/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   TabsRoute: typeof TabsRouteWithChildren
-  LearnLanguageAreaSectionRoute: typeof LearnLanguageAreaSectionRoute
   LearnLanguageAreaIndexRoute: typeof LearnLanguageAreaIndexRoute
+  LearnLanguageAreaSectionIndexRoute: typeof LearnLanguageAreaSectionIndexRoute
+  LearnLanguageAreaSectionLessonPracticeRoute: typeof LearnLanguageAreaSectionLessonPracticeRoute
+  LearnLanguageAreaSectionLessonIndexRoute: typeof LearnLanguageAreaSectionLessonIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -157,11 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnLanguageAreaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/learn/$language/$area/$section': {
-      id: '/learn/$language/$area/$section'
+    '/learn/$language/$area/$section/': {
+      id: '/learn/$language/$area/$section/'
       path: '/learn/$language/$area/$section'
-      fullPath: '/learn/$language/$area/$section'
-      preLoaderRoute: typeof LearnLanguageAreaSectionRouteImport
+      fullPath: '/learn/$language/$area/$section/'
+      preLoaderRoute: typeof LearnLanguageAreaSectionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$language/$area/$section/$lesson/': {
+      id: '/learn/$language/$area/$section/$lesson/'
+      path: '/learn/$language/$area/$section/$lesson'
+      fullPath: '/learn/$language/$area/$section/$lesson/'
+      preLoaderRoute: typeof LearnLanguageAreaSectionLessonIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$language/$area/$section/$lesson/practice': {
+      id: '/learn/$language/$area/$section/$lesson/practice'
+      path: '/learn/$language/$area/$section/$lesson/practice'
+      fullPath: '/learn/$language/$area/$section/$lesson/practice'
+      preLoaderRoute: typeof LearnLanguageAreaSectionLessonPracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -185,8 +227,12 @@ const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   TabsRoute: TabsRouteWithChildren,
-  LearnLanguageAreaSectionRoute: LearnLanguageAreaSectionRoute,
   LearnLanguageAreaIndexRoute: LearnLanguageAreaIndexRoute,
+  LearnLanguageAreaSectionIndexRoute: LearnLanguageAreaSectionIndexRoute,
+  LearnLanguageAreaSectionLessonPracticeRoute:
+    LearnLanguageAreaSectionLessonPracticeRoute,
+  LearnLanguageAreaSectionLessonIndexRoute:
+    LearnLanguageAreaSectionLessonIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

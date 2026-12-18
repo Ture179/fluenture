@@ -1,11 +1,14 @@
 import { createRouter, type RouterHistory } from '@tanstack/react-router';
 
+import type { Lesson } from '@fluenture/content-schema';
+
 import type { Catalog } from './content/catalog';
 import { routeTree } from './routeTree.gen';
 
 /** Passed to every route. Tests provide their own catalog instead of the real content. */
 export interface RouterContext {
   catalog: Catalog;
+  lessons: ReadonlyMap<string, Lesson>;
 }
 
 export function createAppRouter(context: RouterContext, history?: RouterHistory) {
