@@ -5,7 +5,13 @@ import type { Exercise, Lesson, Phase } from '@fluenture/content-schema';
 import { describe, expect, it } from 'vitest';
 
 import { seededRandom, shuffle } from '../src/random.ts';
-import { composeSession, phaseQuotas, pickReviews, PHASE_ORDER } from '../src/session.ts';
+import {
+  composeReviewSession,
+  composeSession,
+  phaseQuotas,
+  pickReviews,
+  PHASE_ORDER,
+} from '../src/session.ts';
 
 function mc(n: number, phase: Phase, itemId: string): Exercise {
   return {
@@ -166,6 +172,41 @@ describe('composeSession: reviews from other lessons', () => {
 
   it('has no reviews when none are given', () => {
     expect(composeSession(pool, { seed: 4 }).some((s) => s.review)).toBe(false);
+  });
+});
+
+describe('composeReviewSession', () => {
+  const candidates = [
+    typed(1, 'a'),
+    mc(2, 'use', 'b'),
+    mc(3, 'recognize', 'c'),
+    mc(4, 'use', 'a'),
+    mc(5, 'use', 'd'),
+  ];
+
+  it('has one exercise per item, in phase order, all marked as reviews', () => {
+    const session = composeReviewSession(candidates, { seed: 2 });
+    expect(session.map((s) => s.exercise.id).sort()).toEqual(['ex-1', 'ex-2', 'ex-3', 'ex-5']);
+    expect(session.every((s) => s.review)).toBe(true);
+    const order = session.map((s) => PHASE_ORDER.indexOf(s.exercise.phase));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it('keeps the most urgent items when there are more than the length', () => {
+    const many = Array.from({ length: 20 }, (_, n) => mc(n, 'use', `item-${String(n)}`));
+    const ids = composeReviewSession(many, { seed: 2, length: 10 })
+      .map((s) => s.exercise.id)
+      .sort();
+    expect(ids).toEqual(
+      many
+        .slice(0, 10)
+        .map((e) => e.id)
+        .sort(),
+    );
+  });
+
+  it('is empty when nothing is due', () => {
+    expect(composeReviewSession([], { seed: 2 })).toEqual([]);
   });
 });
 
