@@ -8,9 +8,10 @@ import { createRoot } from 'react-dom/client';
 
 import { loadContent } from './content/loadContent';
 import { createAppRouter } from './router';
+import { createIndexedDbEventStore } from './storage/eventStore';
 import { ThemeProvider } from './theme/ThemeProvider';
 
-const router = createAppRouter(loadContent());
+const router = createAppRouter({ ...loadContent(), events: createIndexedDbEventStore() });
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

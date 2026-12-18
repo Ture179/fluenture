@@ -11,6 +11,8 @@ src/
   components/          Base components: Button, AreaTile, AreaHeader, Icon, Mascot, AppShell, ThemeSettings
   content/             Catalog (language > area > section > lesson) built from content/ at build time
   routes/              File-based routes (TanStack Router)
+  practice/            Practice and Situation screens: exercise player, feedback, summary
+  storage/             Local answer event log in IndexedDB (ADR 0009)
   routeTree.gen.ts     Generated from routes/ by the router plugin. Do not edit; it is committed
                        so the type check works before the first build.
   locales/es.json      UI strings

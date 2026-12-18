@@ -10,6 +10,7 @@ import { findSection } from '../content/catalog';
 import { ExercisePlayer } from '../practice/ExercisePlayer';
 import { PracticeHeader } from '../practice/PracticeHeader';
 import { initialPracticeState, practiceReducer } from '../practice/practiceState';
+import { useRecordAnswers } from '../practice/useRecordAnswers';
 import { PracticeSummary } from '../practice/PracticeSummary';
 import { summarize } from '../practice/summary';
 
@@ -58,6 +59,8 @@ function PracticeSession({ lesson, seed, onRepeat }: PracticeSessionProps) {
     [session, lesson],
   );
   const [state, dispatch] = useReducer(reducer, undefined, () => initialPracticeState(Date.now()));
+  const { events } = Route.useRouteContext();
+  useRecordAnswers(state.answers, events);
   const entry = session[state.index];
   const finished = state.index >= session.length;
   const checked = state.evaluation !== null;

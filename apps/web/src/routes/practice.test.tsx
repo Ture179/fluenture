@@ -179,6 +179,27 @@ describe('Practice', () => {
     expect(screen.getByText(es.practice.askClaudeDone)).toBeInTheDocument();
   });
 
+  it('saves every checked answer to the event log', async () => {
+    const user = userEvent.setup();
+    const { events } = renderApp(PRACTICE_PATH);
+
+    await user.click(await screen.findByRole('button', { name: 'since' }));
+    await user.click(check());
+    await screen.findByRole('status');
+
+    const saved = await events.all();
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({
+      lessonId: 'en.test.for-since',
+      language: 'en',
+      exerciseId: 'en.test.for-since.ex-01',
+      itemIds: ['en.test.for'],
+      response: 'since',
+      correct: false,
+      v: 1,
+    });
+  });
+
   it('closes back to the lesson intro', async () => {
     const user = userEvent.setup();
     renderApp(PRACTICE_PATH);
