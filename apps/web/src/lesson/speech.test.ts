@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { baseLanguage, pickVoice, type VoiceLike } from './speech';
+import { baseLanguage, isNoveltyVoice, pickVoice, type VoiceLike } from './speech';
 
 function voice(lang: string, name: string, extra: Partial<VoiceLike> = {}): VoiceLike {
   return { lang, name, default: false, localService: false, ...extra };
@@ -27,6 +27,39 @@ describe('pickVoice', () => {
     expect(pickVoice([voice('es-AR', 'Paulina'), voice('en-GB', 'Daniel')], 'en')?.name).toBe(
       'Daniel',
     );
+  });
+
+  it('never picks a novelty voice, even if it is the only local one', () => {
+    const voices = [
+      voice('en-US', 'Albert', { localService: true }),
+      voice('en-US', 'Bad News', { localService: true }),
+      voice('en-US', 'Google US English'),
+    ];
+    expect(pickVoice(voices, 'en')?.name).toBe('Google US English');
+    expect(pickVoice(voices.slice(0, 2), 'en')).toBeUndefined();
+  });
+
+  it('prefers high-quality voices over standard and local ones', () => {
+    const voices = [
+      voice('en-US', 'Samantha', { localService: true, default: true }),
+      voice('en-US', 'Ava (Premium)', { localService: true }),
+      voice('en-US', 'Google US English'),
+    ];
+    expect(pickVoice(voices, 'en')?.name).toBe('Ava (Premium)');
+  });
+
+  it('prefers a well-known voice over an unknown local one', () => {
+    const voices = [
+      voice('en-US', 'Some Local Voice', { localService: true }),
+      voice('en-US', 'Samantha', { localService: true }),
+    ];
+    expect(pickVoice(voices, 'en')?.name).toBe('Samantha');
+  });
+
+  it('recognizes novelty voices by name, ignoring case and parentheses', () => {
+    expect(isNoveltyVoice({ name: 'Zarvox' })).toBe(true);
+    expect(isNoveltyVoice({ name: 'good news (English (US))' })).toBe(true);
+    expect(isNoveltyVoice({ name: 'Samantha' })).toBe(false);
   });
 
   it('prefers a voice that runs on the device, then the default one', () => {
