@@ -1,0 +1,174 @@
+# Fluenture: Product Specification
+
+Status: v0.1 (draft, source of truth for scope)
+Working name: Fluenture (fluent + adventure)
+
+## 1. Vision
+
+Fluenture is a language-learning app in the spirit of Duolingo, built around three ideas that Duolingo does not offer:
+
+1. **Explain first, then practice.** Every lesson opens with a short explanation (what an article is, when to use present perfect, in/on/at) and only then moves to exercises.
+2. **The learner chooses.** No forced path. The learner picks the language, the area (expressions, verb tenses, sentence structure, pronunciation, reading, listening, writing) and the section, and can jump anywhere at any time.
+3. **Smart, challenging practice.** Every item (expression, rule, word) has its own mastery level. The app does not re-teach what is already mastered, and exercises are designed to be challenging, not obvious.
+
+Primary goal: help one learner move from B2 to fluent spoken English. The first user is the developer himself. The app is built as a complete, production-quality product (login, sync, offline) so it can be launched later and shown as a portfolio project.
+
+## 2. Target user
+
+- Spanish speaker (Rioplatense), current level B2, target level C1.
+- Wants to understand grammar from the ground up (articles, adverbs, word order, prepositions, when to use each tense) and to learn natural expressions, not only isolated words.
+- UI language: Spanish. Learning content: English first. Italian may follow, so the language is always data, never hard-coded.
+
+## 3. Information architecture
+
+```
+Language (English, later Italian)
+  -> Area (Expressions, Verb tenses, Sentence structure, Pronunciation, Reading, Listening, Writing)
+     -> Section (e.g. "Greetings", "Work", "Travel"; "Present perfect"; "in / on / at")
+        -> Lesson (mini-lesson + 10 exercises)
+```
+
+Rules:
+- Sections have a suggested order but nothing is locked.
+- Each section has a placement check ("I already know this") to skip content.
+- Every lesson's explanation stays available later as a note ("Apuntes") for reference.
+
+## 4. Lesson model
+
+A lesson = one mini-lesson (about 30 seconds of reading) + exactly 10 exercises.
+
+**Mini-lesson.** Examples first (2 or 3 sentences), then the rule in one line, then a memory hook if useful. No walls of text.
+
+**Exercise phases:**
+
+| Exercises | Phase | Purpose |
+|---|---|---|
+| 1 to 3 | Recognize | Pick or identify the right answer |
+| 4 to 7 | Use | Build or complete sentences, listen, match |
+| 8 to 10 | Produce | Type, say or correct without options |
+
+**Composition:** most exercises cover the new items of the lesson. 2 or 3 are spaced-repetition reviews of older items that are close to being forgotten. Items already mastered are not shown.
+
+**The same item changes format as mastery grows:** first multiple choice, later fill-in without options, later produce it in speech or writing.
+
+## 5. Exercise types
+
+Core (version 1):
+
+1. Pick the meaning (multiple choice)
+2. Fill in the blank (typed or chosen, e.g. in/on/at)
+3. Order the words (sentence structure)
+4. Match pairs (expression to meaning)
+5. Listen and type (dictation)
+6. Listen and choose (comprehension)
+7. Repeat out loud (pronunciation, speech recognition)
+8. Find the mistake (tenses, prepositions, common errors)
+9. "What would you say?" (situation to the right expression, register: formal or informal)
+10. Classify (drag words into categories: noun, verb, adverb; in, on, at)
+
+With AI, later: 11. Translate Spanish to English. 12. Free writing with correction and explanation.
+
+**Feedback rule:** every answer, right or wrong, shows a one-sentence reason why.
+
+## 6. Difficulty and quality of exercises
+
+Exercises must be challenging, not obvious.
+
+- Wrong options must be **plausible**: real errors Spanish speakers make (for/since, "I am agree", false friends such as actually or assist, "I have 21 years").
+- Position and length of the correct answer are randomized. The correct answer must not systematically be the longest or sit in the same position. This is enforced by an automated test on the content.
+- Exactly one correct answer, unless alternatives are explicitly listed.
+- Example. Bad: "She ___ to school every day: go / goes / banana". Good: "By the time we got there, the movie ___: had already started / has already started / already started / was already starting".
+
+**Adaptive difficulty:** target an accuracy of about 70 to 80 percent. Above 90 percent on a topic, difficulty goes up (fewer options, more production, longer sentences, optional time limit). Below 60 percent, difficulty goes down and the concept is re-explained with a different approach.
+
+Each content item can have several difficulty variants.
+
+## 7. Levels
+
+- **Target level:** chosen by the user (CEFR, for example B2 to C1) plus an intensity mode (Normal or Demanding).
+- **Measured level:** placement test at the start, then continuously updated **per skill** (grammar, expressions, listening, reading, speaking, writing).
+- The UI shows target and current level per skill.
+
+## 8. Mastery and learning data
+
+Every answer is stored as an **append-only event**: item id, exercise type, correct or not, timestamp, response time, difficulty.
+
+Everything else is derived from this log:
+- Mastery state per item: new, learning, known, mastered.
+- Daily review queue (spaced repetition).
+- Error log: patterns such as "confused for and since 5 times this week", which feed targeted practice.
+- Progress per skill and the streak.
+
+Because the log is append-only, offline sync between devices has no edit conflicts.
+
+## 9. Features
+
+**Version 1**
+- Language, area, section and lesson navigation; free choice of what to study.
+- Mini-lesson plus 10-exercise lesson (core exercise types).
+- My expressions: every expression seen is saved automatically with meaning, examples, section and performance; searchable.
+- Notes ("Apuntes"): every mini-lesson stays consultable.
+- Mastery per item and lesson composition engine.
+- Daily review.
+- Error log.
+- Progress per skill and streak (computed by local calendar day).
+- Login and cross-device sync.
+- Offline use (PWA).
+- "Ask Claude" button: copies the exercise, the answer and the explanation to the clipboard and opens Claude for follow-up questions. No AI backend in version 1.
+
+**Version 1.5**
+- Reading: long texts with comprehension questions (multiple choice, true/false/not given, vocabulary in context, short open answer compared with a model answer).
+- Listening and pronunciation areas.
+- Tap-to-save: tap an unknown word or expression in a text to save it to My expressions with its sentence.
+- Roleplay cards: scenarios (interview, restaurant, discussing a plan) that generate a ready-to-use prompt for a conversation with Claude; feedback can be pasted back into the error log.
+
+**Version 2**
+- In-app AI chat and roleplay through the API (rate limits and per-user cost caps required).
+- Writing with AI correction.
+- Italian.
+- Exam mode (for example IELTS) if needed.
+
+## 10. Out of scope (for now)
+
+XP, leagues, hearts or lives, gems, social features, payments.
+
+## 11. Content
+
+- Content lives in the repository as JSON files under `content/`, separated from code.
+- Content is generated with AI, then validated automatically in CI (schema, single correct answer, distractor quality rules, answer position and length distribution) and audited in a second AI pass. Human review samples each pack.
+- Reading texts use timeless or fictional topics, to avoid presenting invented facts as real.
+- Audio: browser speech synthesis at first. Pre-generated audio files can be added to content packs later.
+
+## 12. Non-functional requirements
+
+- **Offline-first PWA:** all lessons, exercises, review, progress and streak work without connection. Only AI features and likely speech recognition need internet (to be verified).
+- **Privacy:** user can export and delete all their data.
+- **Security:** hashed passwords (Argon2id or bcrypt), no secrets in the repo, API keys only on the backend, rate limiting.
+- **Accessibility:** keyboard navigation, screen reader support, sufficient contrast; checked automatically.
+- **Observability:** error tracking and backend health metrics.
+- **Internationalization:** UI strings externalized; language as data.
+- **UX principles:** examples before rules, immediate feedback with the reason, no punishment (no lives), one primary action per screen, a visible "I have a question" action, clear end-of-lesson summary.
+
+## 13. Technical direction (to be confirmed in ADRs)
+
+- Frontend: React + TypeScript (strict) + Vite, as a PWA. Local storage in IndexedDB.
+- Backend: Spring Boot + PostgreSQL, Flyway migrations, OpenAPI contract.
+- Content schema: Zod (or equivalent) validated in CI.
+- Quality: GitHub Actions, Vitest, Testing Library, Playwright, JUnit, Testcontainers, JaCoCo, ESLint, Prettier, Spotless, SonarCloud, CodeQL, Dependabot, gitleaks, Trivy, Lighthouse CI, axe-core.
+- Delivery: trunk-based development, short-lived branches, Pull Requests, squash merge, Conventional Commits.
+
+## 14. Open questions
+
+- Spaced repetition algorithm (SM-2 variant vs alternatives) and how it combines with adaptive difficulty.
+- Speech recognition: does it work offline, and with what accuracy?
+- Text-to-speech quality and whether to pre-generate audio.
+- Hosting for frontend, backend and database.
+- Content volume per area for version 1, and the first areas to produce (suggestion: Expressions and Verb tenses).
+- Exact placement test design.
+
+## 15. Glossary
+
+- **Item:** a unit of knowledge (an expression, a rule, a word) that has its own mastery level.
+- **Area / Section / Lesson:** see section 3.
+- **Event log:** append-only record of every answer.
+- **Mastery:** state of an item: new, learning, known, mastered.
