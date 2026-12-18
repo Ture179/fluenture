@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "id": "en.expressions.small-talk.1",
+  "language": "en",
+  "instructionLanguage": "es",
+  "area": "expressions",
+  "section": "small-talk",
+  "title": "Saludar y arreglar planes",
+  "intro": {
+    "idea": {
+      "text": "En inglés americano casi nadie dice «How are you? I'm fine, thank you» entre amigos. Se usan frases cortas y relajadas. Mirá cómo suenan en una charla:",
+      "dialogue": [
+        {
+          "speaker": "Sam",
+          "text": "Hey! What's up?",
+          "translation": "¡Hola! ¿Qué onda?",
+          "highlights": ["What's up"]
+        },
+        {
+          "speaker": "Lucía",
+          "text": "Not much, just chilling. You?",
+          "translation": "Nada, ahí, relajando. ¿Vos?",
+          "highlights": ["Not much"]
+        },
+        {
+          "speaker": "Sam",
+          "text": "Can't complain. Wanna hang out later?",
+          "translation": "No me quejo. ¿Nos juntamos más tarde?",
+          "highlights": ["Can't complain", "hang out"]
+        },
+        {
+          "speaker": "Lucía",
+          "text": "I'm down. I had a rough day, though.",
+          "translation": "Me prendo. Igual tuve un día pesado.",
+          "highlights": ["I'm down"]
+        },
+        {
+          "speaker": "Sam",
+          "text": "Oh man, that sucks.",
+          "translation": "Uh, qué garrón.",
+          "highlights": ["that sucks"]
+        }
+      ]
+    },
+    "summary": {
+      "keyPoint": {
+        "text": "Son todas informales: perfectas con amigos y compañeros. Con un profesor o en una entrevista, mejor algo neutro como «How are you?».",
+        "itemIds": []
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "en.small-talk.whats-up",
+      "role": "focus",
+      "kind": "expression",
+      "text": "What's up?",
+      "meaning": "¿Qué onda?",
+      "hint": "saludo entre amigos",
+      "pronunciation": "uats ÁP",
+      "explanation": "Saludo informal. No pregunta en serio cómo estás: se contesta corto, con «Not much» o con lo que estás haciendo.",
+      "goesWith": ["Not much", "Nothing much", "Just chilling"],
+      "examples": [
+        {
+          "text": "Hey, what's up? — Not much, just working.",
+          "translation": "Hola, ¿qué onda? — Nada, acá trabajando.",
+          "highlight": "what's up"
+        },
+        {
+          "text": "What's up, man? Long time no see.",
+          "translation": "¿Qué onda, loco? Tanto tiempo.",
+          "highlight": "What's up"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "What's up? — I'm fine, thank you.",
+        "right": "What's up? — Not much. You?",
+        "why": "«What's up?» no pregunta cómo estás: se responde «Not much» o contando qué hacés."
+      }
+    },
+    {
+      "id": "en.small-talk.cant-complain",
+      "role": "focus",
+      "kind": "expression",
+      "text": "Can't complain",
+      "meaning": "No me quejo",
+      "hint": "todo bien, sin detalles",
+      "pronunciation": "kant kom-PLÉIN",
+      "explanation": "Respuesta relajada a «How's it going?» o «How are you?». Significa que todo está bien, sin entrar en detalles.",
+      "goesWith": ["How's it going?", "How are you doing?"],
+      "examples": [
+        {
+          "text": "How's it going? — Can't complain.",
+          "translation": "¿Cómo va? — No me quejo.",
+          "highlight": "Can't complain"
+        },
+        {
+          "text": "Work is busy, but I can't complain.",
+          "translation": "El trabajo está a full, pero no me quejo.",
+          "highlight": "can't complain"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "How's it going? — I don't complain.",
+        "right": "How's it going? — Can't complain.",
+        "why": "La frase fija es «can't complain» (no me puedo quejar), no «I don't complain»."
+      }
+    },
+    {
+      "id": "en.small-talk.im-down",
+      "role": "focus",
+      "kind": "expression",
+      "text": "I'm down",
+      "meaning": "Me prendo",
+      "hint": "aceptar un plan",
+      "pronunciation": "aim DÁUN",
+      "explanation": "Sirve para aceptar un plan con ganas. Es muy informal: con amigos va perfecto, en una entrevista no.",
+      "goesWith": ["I'm down for it", "I'm down to go"],
+      "examples": [
+        {
+          "text": "Pizza tonight? — I'm down!",
+          "translation": "¿Pizza esta noche? — ¡Me prendo!",
+          "highlight": "I'm down"
+        },
+        {
+          "text": "If you're going to the beach, I'm down to go.",
+          "translation": "Si van a la playa, me prendo.",
+          "highlight": "I'm down"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I'm down because I lost my phone.",
+        "right": "I'm feeling down because I lost my phone.",
+        "why": "«I'm down» suele entenderse como «me prendo». Para «estoy bajoneado», es más claro «I'm feeling down»."
+      }
+    },
+    {
+      "id": "en.small-talk.that-sucks",
+      "role": "focus",
+      "kind": "expression",
+      "text": "That sucks",
+      "meaning": "Qué garrón",
+      "hint": "reaccionar a algo malo",
+      "pronunciation": "dat SAKS",
+      "explanation": "Reacción cuando a alguien le pasa algo malo. Es informal, pero no es una grosería fuerte: se usa todo el tiempo entre amigos.",
+      "goesWith": ["Oh man, that sucks", "That really sucks"],
+      "examples": [
+        {
+          "text": "I lost my phone. — Oh no, that sucks.",
+          "translation": "Perdí el celular. — Uh, qué garrón.",
+          "highlight": "that sucks"
+        },
+        {
+          "text": "It sucks that you can't come.",
+          "translation": "Qué garrón que no puedas venir.",
+          "highlight": "sucks"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Thats suck, man.",
+        "right": "That sucks, man.",
+        "why": "«Suck» es el verbo: «that sucks», igual que «that hurts». Sin «'s»."
+      }
+    },
+    {
+      "id": "en.small-talk.hang-out",
+      "role": "focus",
+      "kind": "expression",
+      "text": "Hang out",
+      "meaning": "Juntarse, pasar el rato",
+      "hint": "con amigos, sin plan fijo",
+      "pronunciation": "jang ÁUT",
+      "explanation": "Pasar tiempo con alguien sin un plan fijo. Es el verbo más común para decir «juntarse» con amigos.",
+      "goesWith": ["hang out later", "hang out with friends", "hang out at my place"],
+      "examples": [
+        {
+          "text": "Wanna hang out this weekend?",
+          "translation": "¿Nos juntamos este finde?",
+          "highlight": "hang out"
+        },
+        {
+          "text": "We hung out at Tomi's place all night.",
+          "translation": "Estuvimos en lo de Tomi toda la noche.",
+          "highlight": "hung out"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Do you want to go out with me later?",
+        "right": "Do you want to hang out later?",
+        "why": "Con un amigo, «go out with me» suena a invitar a una cita. Para juntarse, «hang out»."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "en.expressions.small-talk.1.ex-01",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.small-talk.whats-up"],
+      "prompt": "Tu amigo te escribe «What's up?». ¿Qué le contestás?",
+      "answer": "Not much. You?",
+      "distractors": ["I'm fine, thank you.", "Yes, everything's up.", "Up, and you?"],
+      "explanation": "«What's up?» se contesta con algo corto como «Not much»; «I'm fine, thank you» suena a libro."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-02",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.small-talk.im-down"],
+      "prompt": "Te invitan a un plan y respondés «I'm down». ¿Qué significa?",
+      "answer": "Me prendo.",
+      "distractors": ["Estoy bajoneado.", "Estoy abajo.", "No puedo."],
+      "explanation": "Ante una invitación, «I'm down» es aceptar con ganas: «me prendo»."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-03",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.small-talk.that-sucks"],
+      "prompt": "Tu amigo te cuenta que le robaron la bici. ¿Qué le decís?",
+      "answer": "That sucks, man.",
+      "distractors": ["That's suck, man.", "That's so cool, man.", "You suck, man."],
+      "explanation": "«That sucks» es «qué garrón»; «you suck» sería insultarlo a él."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-04",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.small-talk.cant-complain"],
+      "prompt": "Te preguntan «How's it going?» y todo está bien. ¿Qué respondés?",
+      "answer": "Can't complain.",
+      "distractors": ["I don't complain.", "I can't complain you.", "Nothing to complain me."],
+      "explanation": "La frase fija es «Can't complain»: «no me quejo»."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-05",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.small-talk.hang-out"],
+      "instruction": "Elegí la opción para invitar a un amigo, sin que suene a cita.",
+      "sentence": "Wanna ___ at my place tonight?",
+      "answer": "hang out",
+      "distractors": ["go out with me", "hang on", "stay out"],
+      "explanation": "Para juntarse con un amigo se usa «hang out»; «go out with me» suena a cita."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-06",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.small-talk.cant-complain", "en.small-talk.whats-up"],
+      "prompt": "Completá la charla. A: «Hey, what's up?» B: «Not much. How's it going?» A: «...»",
+      "answer": "Can't complain.",
+      "distractors": ["Not much, thanks.", "I'm down.", "That sucks."],
+      "explanation": "A «How's it going?» se responde «Can't complain»: todo bien."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-07",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.small-talk.that-sucks"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "I failed my driving test. — Oh man, that ___.",
+      "answer": "sucks",
+      "distractors": ["suck", "sucked me", "is sucks"],
+      "explanation": "Con «that» el verbo lleva -s: «that sucks»."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-08",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.small-talk.im-down"],
+      "instruction": "Elegí la palabra para aceptar el plan.",
+      "sentence": "Beach on Saturday? Yeah, I'm ___!",
+      "answer": "down",
+      "distractors": ["up", "low", "done"],
+      "explanation": "Para aceptar un plan: «I'm down». «I'm up» significa que estás despierto."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-09",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.small-talk.hang-out"],
+      "prompt": "¿Cuál le dirías a un amigo para juntarse, sin que suene a cita?",
+      "answer": "Wanna hang out later?",
+      "distractors": [
+        "Do you want to go out with me later?",
+        "Wanna hang on later?",
+        "Do you want to hang me out later?"
+      ],
+      "explanation": "«Hang out» es juntarse con amigos; «go out with me» se entiende como invitar a salir en pareja."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-10",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.small-talk.whats-up"],
+      "instruction": "Escribí la palabra que falta en el saludo.",
+      "sentence": "Hey, what's ___? — Not much, you?",
+      "answer": "up",
+      "explanation": "«What's up?» es el saludo informal: «¿qué onda?»."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-11",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.small-talk.cant-complain"],
+      "instruction": "Completá: «no me quejo».",
+      "sentence": "How's it going? — Can't ___.",
+      "answer": "complain",
+      "explanation": "«Can't complain» es responder que todo está bien."
+    },
+    {
+      "id": "en.expressions.small-talk.1.ex-12",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.small-talk.that-sucks"],
+      "instruction": "Completá: «qué garrón».",
+      "sentence": "I lost my wallet. — Oh no, that ___.",
+      "answer": "sucks",
+      "explanation": "«That sucks» es la reacción típica cuando a alguien le pasa algo malo."
+    }
+  ]
+}

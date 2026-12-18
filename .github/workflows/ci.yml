@@ -33,6 +33,8 @@ jobs:
             web:
               - 'apps/web/**'
               - 'packages/**'
+              # The app bundles content/ at build time, so content changes can break it.
+              - 'content/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
