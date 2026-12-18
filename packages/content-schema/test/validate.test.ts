@@ -206,6 +206,16 @@ describe('normalizeAnswer', () => {
     expect(normalizeAnswer('Really?!')).toBe('really');
   });
 
+  it('treats curly and straight apostrophes and quotes the same', () => {
+    expect(normalizeAnswer('I\u2019ve lived')).toBe("i've lived");
+    expect(normalizeAnswer('I\u02BCm down')).toBe("i'm down");
+    expect(normalizeAnswer('\u201CHi\u201D')).toBe('"hi"');
+  });
+
+  it('drops spaces left before the final punctuation', () => {
+    expect(normalizeAnswer('have lived .')).toBe('have lived');
+  });
+
   it('stays fast on long runs of punctuation', () => {
     const tricky = '!'.repeat(100_000) + 'x';
     const start = performance.now();

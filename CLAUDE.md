@@ -15,7 +15,7 @@ Fluenture is a language-learning app (English first) with explained lessons, ada
 ```
 apps/web      React + TypeScript + Vite PWA
 apps/api      Spring Boot + PostgreSQL backend
-packages      Shared code (content-schema: Zod types used by web and the validator)
+packages      Shared code: content-schema (Zod types and validator), lesson-engine (answer evaluation, session composition)
 content       Lessons and exercises as JSON (validated by schema in CI)
 docs          Product spec, ADRs, backlog notes
 .github       Workflows, issue and PR templates, Dependabot config
@@ -114,6 +114,9 @@ pnpm --filter @fluenture/web check:pwa        # after build: manifest, icons, se
 # content (packages/content-schema + content/)
 pnpm content:validate                               # validate every lesson under content/
 pnpm --filter @fluenture/content-schema test        # unit tests of the validator rules
+
+# lesson engine (packages/lesson-engine)
+pnpm --filter @fluenture/lesson-engine test         # answer evaluation and session composition
 # e2e
 ```
 
