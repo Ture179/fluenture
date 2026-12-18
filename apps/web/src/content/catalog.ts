@@ -1,5 +1,5 @@
 import { AREAS, type Area } from '@fluenture/content-schema/areas';
-import type { Lesson, Section } from '@fluenture/content-schema';
+import type { Lesson, Section, Situation } from '@fluenture/content-schema';
 
 /**
  * What the learner can browse: language -> area -> section -> lesson (spec section 3).
@@ -16,6 +16,8 @@ export interface SectionEntry {
   title: string;
   order: number;
   lessons: LessonSummary[];
+  /** Optional Situation that closes the section (ADR 0008). */
+  situation?: LessonSummary;
 }
 
 export interface AreaEntry {
@@ -34,7 +36,17 @@ export interface Catalog {
   languages: LanguageEntry[];
 }
 
-export function buildCatalog(sections: readonly Section[], lessons: readonly Lesson[]): Catalog {
+export function buildCatalog(
+  sections: readonly Section[],
+  lessons: readonly Lesson[],
+  situations: readonly Situation[] = [],
+): Catalog {
+  const situationBySection = new Map(
+    situations.map((situation) => [
+      `${situation.language}/${situation.area}/${situation.section}`,
+      { id: situation.id, title: situation.title },
+    ]),
+  );
   const lessonsBySection = new Map<string, LessonSummary[]>();
   for (const lesson of lessons) {
     const key = `${lesson.language}/${lesson.area}/${lesson.section}`;
@@ -52,14 +64,17 @@ export function buildCatalog(sections: readonly Section[], lessons: readonly Les
         area,
         sections: sections
           .filter((section) => section.language === code && section.area === area)
-          .map((section) => ({
-            id: section.id,
-            title: section.title,
-            order: section.order,
-            lessons: (lessonsBySection.get(`${code}/${area}/${section.id}`) ?? []).sort((a, b) =>
-              a.id.localeCompare(b.id),
-            ),
-          }))
+          .map((section) => {
+            const key = `${code}/${area}/${section.id}`;
+            const situation = situationBySection.get(key);
+            return {
+              id: section.id,
+              title: section.title,
+              order: section.order,
+              lessons: (lessonsBySection.get(key) ?? []).sort((a, b) => a.id.localeCompare(b.id)),
+              ...(situation ? { situation } : {}),
+            };
+          })
           .filter((section) => section.lessons.length > 0)
           .sort((a, b) => a.order - b.order),
       })),

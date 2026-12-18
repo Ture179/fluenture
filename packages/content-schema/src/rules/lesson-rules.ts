@@ -30,10 +30,27 @@ function choiceOptions(exercise: Exercise): { answer: string; distractors: strin
   return undefined;
 }
 
+/** An exercise and where it lives in its file, so rules work for lessons and situations alike. */
+export interface ExerciseAt {
+  exercise: Exercise;
+  path: (string | number)[];
+}
+
+export function lessonExercises(lesson: Lesson): ExerciseAt[] {
+  return lesson.exercises.map((exercise, index) => ({ exercise, path: ['exercises', index] }));
+}
+
 /** Exactly one correct answer: no distractor equals the answer or an accepted alternative, and no duplicates. */
 export function checkSingleCorrectAnswer(lesson: Lesson, file: string): ContentIssue[] {
+  return singleCorrectAnswer(lessonExercises(lesson), file);
+}
+
+export function singleCorrectAnswer(
+  exercises: readonly ExerciseAt[],
+  file: string,
+): ContentIssue[] {
   const issues: ContentIssue[] = [];
-  lesson.exercises.forEach((exercise, index) => {
+  exercises.forEach(({ exercise, path: at }) => {
     const options = choiceOptions(exercise);
     if (!options) return;
     const correct = new Set([normalizeAnswer(options.answer)]);
@@ -43,7 +60,7 @@ export function checkSingleCorrectAnswer(lesson: Lesson, file: string): ContentI
     const seen = new Set<string>();
     options.distractors.forEach((distractor, dIndex) => {
       const normalized = normalizeAnswer(distractor);
-      const path = ['exercises', index, 'distractors', dIndex];
+      const path = [...at, 'distractors', dIndex];
       if (correct.has(normalized)) {
         issues.push(issue(file, path, `distractor "${distractor}" is also a correct answer`));
       } else if (seen.has(normalized)) {
@@ -57,15 +74,19 @@ export function checkSingleCorrectAnswer(lesson: Lesson, file: string): ContentI
 
 /** Fill-blank sentences contain the blank marker exactly once. */
 export function checkBlankMarker(lesson: Lesson, file: string): ContentIssue[] {
+  return blankMarker(lessonExercises(lesson), file);
+}
+
+export function blankMarker(exercises: readonly ExerciseAt[], file: string): ContentIssue[] {
   const issues: ContentIssue[] = [];
-  lesson.exercises.forEach((exercise, index) => {
+  exercises.forEach(({ exercise, path }) => {
     if (exercise.type !== 'fill-blank') return;
     const count = exercise.sentence.split(BLANK).length - 1;
     if (count !== 1) {
       issues.push(
         issue(
           file,
-          ['exercises', index, 'sentence'],
+          [...path, 'sentence'],
           `must contain "${BLANK}" exactly once (found ${String(count)})`,
         ),
       );
@@ -76,13 +97,20 @@ export function checkBlankMarker(lesson: Lesson, file: string): ContentIssue[] {
 
 /** Produce-phase exercises have no options: the learner types or says the answer. */
 export function checkProducePhaseHasNoOptions(lesson: Lesson, file: string): ContentIssue[] {
+  return producePhaseHasNoOptions(lessonExercises(lesson), file);
+}
+
+export function producePhaseHasNoOptions(
+  exercises: readonly ExerciseAt[],
+  file: string,
+): ContentIssue[] {
   const issues: ContentIssue[] = [];
-  lesson.exercises.forEach((exercise, index) => {
+  exercises.forEach(({ exercise, path }) => {
     if (exercise.phase === 'produce' && choiceOptions(exercise)) {
       issues.push(
         issue(
           file,
-          ['exercises', index],
+          path,
           'produce-phase exercises must not offer options (use fill-blank without distractors)',
         ),
       );
@@ -137,9 +165,17 @@ export function checkItemReferences(lesson: Lesson, file: string): ContentIssue[
 
 /** The correct answer must not give itself away by usually being the longest option. */
 export function checkAnswerLengthBias(lesson: Lesson, file: string): ContentIssue[] {
+  return answerLengthBias(lessonExercises(lesson), file, ['exercises']);
+}
+
+export function answerLengthBias(
+  exercises: readonly ExerciseAt[],
+  file: string,
+  path: (string | number)[],
+): ContentIssue[] {
   let choiceCount = 0;
   let longestCount = 0;
-  for (const exercise of lesson.exercises) {
+  for (const { exercise } of exercises) {
     const options = choiceOptions(exercise);
     if (!options) continue;
     choiceCount += 1;
@@ -152,7 +188,7 @@ export function checkAnswerLengthBias(lesson: Lesson, file: string): ContentIssu
   return [
     issue(
       file,
-      ['exercises'],
+      path,
       `the answer is the longest option in ${String(longestCount)} of ${String(choiceCount)} choice exercises (max ${String(MAX_LONGEST_ANSWER_RATIO * 100)}%)`,
     ),
   ];

@@ -1,6 +1,6 @@
 import { createRouter, type RouterHistory } from '@tanstack/react-router';
 
-import type { Lesson } from '@fluenture/content-schema';
+import type { Lesson, Situation } from '@fluenture/content-schema';
 
 import type { Catalog } from './content/catalog';
 import { routeTree } from './routeTree.gen';
@@ -9,6 +9,7 @@ import { routeTree } from './routeTree.gen';
 export interface RouterContext {
   catalog: Catalog;
   lessons: ReadonlyMap<string, Lesson>;
+  situations: ReadonlyMap<string, Situation>;
 }
 
 export function createAppRouter(context: RouterContext, history?: RouterHistory) {

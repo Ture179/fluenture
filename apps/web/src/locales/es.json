@@ -63,7 +63,9 @@
   },
   "section": {
     "back": "Volver al área",
-    "lessonsHeading": "Lecciones"
+    "lessonsHeading": "Lecciones",
+    "situationLabel": "Situación",
+    "situationHint": "Una charla que mezcla toda la sección"
   },
   "lesson": {
     "close": "Salir de la lección",
@@ -123,5 +125,9 @@
       "nothingToReview": "No te equivocaste en ninguna. ¡Seguí así!",
       "repeat": "Repetir"
     }
+  },
+  "situation": {
+    "comingSoon": "La charla de esta sección llega pronto.",
+    "back": "Volver a la sección"
   }
 }

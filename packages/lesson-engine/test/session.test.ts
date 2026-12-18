@@ -126,7 +126,7 @@ describe('composeSession with the real lessons', () => {
   const root = join(import.meta.dirname, '..', '..', '..', 'content');
   const lessons: Lesson[] = readdirSync(root, { recursive: true, withFileTypes: true })
     .filter(
-      (entry) => entry.isFile() && entry.name.endsWith('.json') && entry.name !== '_section.json',
+      (entry) => entry.isFile() && entry.name.endsWith('.json') && !entry.name.startsWith('_'),
     )
     .map((entry) => JSON.parse(readFileSync(join(entry.parentPath, entry.name), 'utf8')) as Lesson);
 

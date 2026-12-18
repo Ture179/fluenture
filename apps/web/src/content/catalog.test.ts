@@ -1,4 +1,4 @@
-import type { Lesson, Section } from '@fluenture/content-schema';
+import type { Lesson, Section, Situation } from '@fluenture/content-schema';
 import { AREAS } from '@fluenture/content-schema/areas';
 import { describe, expect, it } from 'vitest';
 
@@ -51,6 +51,26 @@ describe('buildCatalog', () => {
     expect(findSection(catalog, 'it', 'verb-tenses', 'a')?.lessons.map((l) => l.id)).toEqual([
       'l2',
     ]);
+  });
+
+  it('attaches the Situation to its section', () => {
+    const situation = {
+      id: 'en.a.situation',
+      language: 'en',
+      area: 'verb-tenses',
+      section: 'a',
+      title: 'Charla',
+    } as Situation;
+    const catalog = buildCatalog(
+      [section('a', 1), section('b', 2)],
+      [lesson('l1', 'a'), lesson('l2', 'b')],
+      [situation],
+    );
+    expect(findSection(catalog, 'en', 'verb-tenses', 'a')?.situation).toEqual({
+      id: 'en.a.situation',
+      title: 'Charla',
+    });
+    expect(findSection(catalog, 'en', 'verb-tenses', 'b')).not.toHaveProperty('situation');
   });
 
   it('returns nothing for unknown language, area or section', () => {

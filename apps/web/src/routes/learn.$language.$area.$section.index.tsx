@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { AreaHeader } from '../components/AreaHeader';
+import { areaPalette } from '../components/areaVisuals';
 import { Icon } from '../components/Icon';
 import { findArea } from '../content/catalog';
 
@@ -63,6 +64,36 @@ function SectionPage() {
               </Link>
             </li>
           ))}
+          {section.situation ? (
+            <li className="border-t-2 border-divider">
+              <Link
+                to="/learn/$language/$area/$section/situation"
+                params={{ language, area, section: section.id }}
+                className="flex min-h-[64px] items-center gap-3.5 px-4 py-3 text-text no-underline"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`flex size-8 flex-none items-center justify-center rounded-full ${areaPalette(area).header} text-white`}
+                >
+                  <Icon name="expressions" size={16} />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span
+                    className={`text-xs leading-4 font-black tracking-wide uppercase ${areaPalette(area).text}`}
+                  >
+                    {t('section.situationLabel')}
+                  </span>
+                  <span className="text-base leading-[22px] font-extrabold">
+                    {section.situation.title}
+                  </span>
+                  <span className="text-[13px] leading-[18px] text-muted">
+                    {t('section.situationHint')}
+                  </span>
+                </span>
+                <Icon name="chevron" size={20} className="flex-none text-muted" />
+              </Link>
+            </li>
+          ) : null}
         </ol>
       </main>
     </div>

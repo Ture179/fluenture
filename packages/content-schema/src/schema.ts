@@ -190,3 +190,36 @@ export const sectionSchema = z.strictObject({
 
 export type Section = z.infer<typeof sectionSchema>;
 export type { Area } from './areas.ts';
+
+/** Situation lesson: a longer conversation at the end of a section (ADR 0008). */
+export const SITUATION_SCHEMA_VERSION = 1;
+export const MIN_SITUATION_TURNS = 4;
+export const MAX_SITUATION_TURNS = 10;
+
+export const situationStepSchema = z.discriminatedUnion('kind', [
+  /** The other person speaks. */
+  z.strictObject({
+    kind: z.literal('line'),
+    speaker: nonEmptyText.max(20),
+    text: nonEmptyText,
+    translation: nonEmptyText,
+  }),
+  /** The learner's turn: an ordinary exercise whose answer becomes their line. */
+  z.strictObject({ kind: z.literal('turn'), exercise: exerciseSchema }),
+]);
+
+export const situationSchema = z.strictObject({
+  schemaVersion: z.literal(SITUATION_SCHEMA_VERSION),
+  id: idSchema,
+  language: languageCodeSchema,
+  instructionLanguage: languageCodeSchema,
+  area: areaSchema,
+  section: idSchema,
+  title: nonEmptyText.max(60),
+  /** The scene in one or two sentences, in the instruction language. */
+  setting: nonEmptyText.max(200),
+  steps: z.array(situationStepSchema).min(2),
+});
+
+export type SituationStep = z.infer<typeof situationStepSchema>;
+export type Situation = z.infer<typeof situationSchema>;

@@ -11,3 +11,4 @@ See [0001](0001-record-architecture-decisions.md) for the format and when to wri
 | [0005](0005-lesson-intro-format.md)            | Lesson intro in pages, one per item             | Accepted, amended by 0007              |
 | [0006](0006-section-metadata.md)               | Section metadata file                           | Accepted                               |
 | [0007](0007-curriculum-and-intro-additions.md) | Curriculum structure and lesson intro additions | Accepted                               |
+| [0008](0008-situation-lessons.md)              | Situation lessons                               | Accepted                               |
