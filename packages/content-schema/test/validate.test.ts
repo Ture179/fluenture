@@ -204,4 +204,12 @@ describe('normalizeAnswer', () => {
     expect(normalizeAnswer('  I  have LIVED here. ')).toBe('i have lived here');
     expect(normalizeAnswer('Really?!')).toBe('really');
   });
+
+  it('stays fast on long runs of punctuation', () => {
+    const tricky = '!'.repeat(100_000) + 'x';
+    const start = performance.now();
+    expect(normalizeAnswer(tricky)).toBe(tricky);
+    expect(normalizeAnswer('ok' + '?'.repeat(100_000))).toBe('ok');
+    expect(performance.now() - start).toBeLessThan(200);
+  });
 });
