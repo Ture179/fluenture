@@ -34,17 +34,17 @@ Some of these folders will not exist yet. Create them when the first piece of wo
 
 ### Who commits and merges
 
-Claude runs the git and GitHub commands with the user's own git identity and `gh` account: create the branch, commit, push and open the PR. The user reviews the PR and merges it on GitHub.
+Claude runs the git and GitHub commands with the user's own git identity and `gh` account: create the branch, commit, push, open the PR and **merge it** (`gh pr merge --squash --delete-branch`) once CI is green and nothing is waiting on the user.
 
 - Commits and PRs carry **no AI attribution**: no `Co-Authored-By` lines, no "Generated with" footers.
 - Commit messages are Conventional Commits with a scope, e.g. `feat(web): add lesson screen`. The PR title is the same as the commit title, because squash merge uses the PR title and body as the final commit on `main`.
-- The PR body follows the template, with `Closes #N` for the linked issue.
-- Claude never merges. After the user merges, Claude starts the next task with `git checkout main && git pull`.
-- When handing over a PR, Claude gives the link and a `-` bullet list in plain language of what changed.
+- The PR body follows the template, with `Closes #N` (or `Part of #N`) for the linked issue.
+- Tooling and code decisions: Claude decides. Product decisions: Claude may decide too, but reports the important ones to the user.
+- Stop and ask instead of merging when the user must weigh in: taste, scope, or a review the issue requires (for example, content batches reviewed by the product owner).
 
 ### Planning
 
-- Every task starts with a plan from Claude; work begins after the user approves it.
+- Every task starts with a plan. When the plan only follows decisions already made, Claude proceeds; when it needs a new decision from the user, Claude asks first.
 - Backlog lives in GitHub Issues. Epics (label `epic`) group user stories (label `story`) as sub-issues. Each story has Gherkin acceptance criteria and maps to one or two PRs.
 - Stories are written when their epic starts, not all upfront.
 
