@@ -49,6 +49,8 @@ jobs:
             engine:
               - 'packages/lesson-engine/**'
               - 'packages/content-schema/**'
+              # Tests compose sessions from the real lessons.
+              - 'content/**'
               - 'pnpm-lock.yaml'
               - '.nvmrc'
               - '.github/workflows/ci.yml'
