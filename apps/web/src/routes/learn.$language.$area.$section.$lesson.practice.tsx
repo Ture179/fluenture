@@ -1,9 +1,10 @@
 import { composeSession } from '@fluenture/lesson-engine';
+import type { Lesson } from '@fluenture/content-schema';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { useEffect, useMemo, useReducer, useRef, useState, type SyntheticEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ButtonLink } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { findSection } from '../content/catalog';
 import { ChoiceOptions, type OptionState } from '../practice/ChoiceOptions';
@@ -18,6 +19,8 @@ import {
   OPTION_KEYS,
   practiceReducer,
 } from '../practice/practiceState';
+import { PracticeSummary } from '../practice/PracticeSummary';
+import { summarize } from '../practice/summary';
 
 export const Route = createFileRoute('/learn/$language/$area/$section/$lesson/practice')({
   loader: ({ params, context }) => {
@@ -32,14 +35,37 @@ export const Route = createFileRoute('/learn/$language/$area/$section/$lesson/pr
 });
 
 function PracticePage() {
+  const { lesson } = Route.useLoaderData();
+  // A new seed per session: every practice of the same lesson is different. "Repetir" picks a
+  // new one, and the key starts the session over with fresh state.
+  const [seed, setSeed] = useState(() => Date.now());
+  return (
+    <PracticeSession
+      key={seed}
+      lesson={lesson}
+      seed={seed}
+      onRepeat={() => {
+        setSeed(Date.now());
+      }}
+    />
+  );
+}
+
+interface PracticeSessionProps {
+  lesson: Lesson;
+  seed: number;
+  onRepeat: () => void;
+}
+
+function PracticeSession({ lesson, seed, onRepeat }: PracticeSessionProps) {
   const { t } = useTranslation();
   const params = Route.useParams();
-  const { lesson } = Route.useLoaderData();
 
-  // A new seed per visit: every practice of the same lesson is different.
-  const [seed] = useState(() => Date.now());
   const session = useMemo(() => composeSession(lesson.exercises, { seed }), [lesson, seed]);
-  const reducer = useMemo(() => practiceReducer(session), [session]);
+  const reducer = useMemo(
+    () => practiceReducer(session, { lessonId: lesson.id, language: lesson.language }),
+    [session, lesson],
+  );
   const [state, dispatch] = useReducer(reducer, undefined, () => initialPracticeState(Date.now()));
   const [askedClaude, setAskedClaude] = useState(false);
 
@@ -88,25 +114,40 @@ function PracticePage() {
     };
   }, [entry, checked]);
 
-  if (session.length === 0 || finished) {
-    const correct = state.answers.filter((answer) => answer.correct).length;
+  const sectionParams = { language: params.language, area: params.area, section: params.section };
+
+  if (session.length === 0) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center gap-4 px-5">
-        <h1 className="m-0 text-[28px] leading-tight font-black">
-          {session.length === 0 ? t('practice.title') : t('practice.finishedTitle')}
-        </h1>
-        <p className="m-0 text-base text-muted">
-          {session.length === 0
-            ? t('practice.empty')
-            : t('practice.finishedText', { correct, total: session.length })}
-        </p>
-        <ButtonLink
-          to="/learn/$language/$area/$section"
-          params={{ language: params.language, area: params.area, section: params.section }}
-        >
+        <h1 className="m-0 text-[28px] leading-tight font-black">{t('practice.title')}</h1>
+        <p className="m-0 text-base text-muted">{t('practice.empty')}</p>
+        <ButtonLink to="/learn/$language/$area/$section" params={sectionParams}>
           {t('practice.backToSection')}
         </ButtonLink>
       </main>
+    );
+  }
+
+  if (finished) {
+    return (
+      <PracticeSummary
+        summary={summarize(state.answers, lesson.items)}
+        lang={lesson.language}
+        actions={
+          <>
+            <ButtonLink
+              to="/learn/$language/$area/$section"
+              params={sectionParams}
+              variant="secondary"
+            >
+              {t('practice.backToSection')}
+            </ButtonLink>
+            <Button fullWidth onClick={onRepeat}>
+              {t('practice.summary.repeat')}
+            </Button>
+          </>
+        }
+      />
     );
   }
 

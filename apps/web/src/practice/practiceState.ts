@@ -7,6 +7,9 @@ import { evaluateAnswer, type Evaluation, type SessionExercise } from '@fluentur
  */
 
 export interface AnswerRecord {
+  lessonId: string;
+  /** Language being learned, so events of different languages never mix. */
+  language: string;
   exerciseId: string;
   exerciseType: Exercise['type'];
   phase: Exercise['phase'];
@@ -49,8 +52,14 @@ export function canCheck(state: PracticeState, entry: SessionExercise | undefine
   return isTyped(entry) ? state.text.trim().length > 0 : state.choice !== null;
 }
 
+export interface PracticeContext {
+  lessonId: string;
+  language: string;
+}
+
 export function practiceReducer(
   session: readonly SessionExercise[],
+  context: PracticeContext,
 ): (state: PracticeState, action: PracticeAction) => PracticeState {
   return (state, action) => {
     const entry = session[state.index];
@@ -67,6 +76,8 @@ export function practiceReducer(
           isTyped(entry) ? { kind: 'text', text: response } : { kind: 'choice', option: response },
         );
         const record: AnswerRecord = {
+          lessonId: context.lessonId,
+          language: context.language,
           exerciseId: entry.exercise.id,
           exerciseType: entry.exercise.type,
           phase: entry.exercise.phase,

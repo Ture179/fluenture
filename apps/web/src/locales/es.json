@@ -110,10 +110,18 @@
     "askClaude": "Tengo una duda",
     "askClaudeDone": "Copiamos el ejercicio y abrimos Claude en otra pestaña.",
     "askClaudeQuestion": "Estoy practicando inglés y tengo una duda con este ejercicio.\n\nEjercicio: {{exercise}}\nMi respuesta: {{given}}\nRespuesta correcta: {{expected}}\nExplicación de la app: {{explanation}}\n\n¿Me lo explicás mejor, con otros ejemplos?",
-    "finishedTitle": "¡Terminaste!",
-    "finishedText": "Respondiste bien {{correct}} de {{total}}.",
     "backToSection": "Volver a la sección",
     "empty": "Esta lección todavía no tiene ejercicios.",
-    "back": "Volver a la lección"
+    "back": "Volver a la lección",
+    "summary": {
+      "excellent": "¡Excelente!",
+      "good": "¡Muy bien!",
+      "start": "Buen comienzo",
+      "score": "{{correct}} de {{total}} bien",
+      "scoreLabel": "Respuestas correctas",
+      "toReview": "Para repasar",
+      "nothingToReview": "No te equivocaste en ninguna. ¡Seguí así!",
+      "repeat": "Repetir"
+    }
   }
 }
