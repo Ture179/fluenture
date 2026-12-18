@@ -1,9 +1,20 @@
 import { createRouter, type RouterHistory } from '@tanstack/react-router';
 
+import type { Catalog } from './content/catalog';
 import { routeTree } from './routeTree.gen';
 
-export function createAppRouter(history?: RouterHistory) {
-  return createRouter({ routeTree, scrollRestoration: true, ...(history ? { history } : {}) });
+/** Passed to every route. Tests provide their own catalog instead of the real content. */
+export interface RouterContext {
+  catalog: Catalog;
+}
+
+export function createAppRouter(context: RouterContext, history?: RouterHistory) {
+  return createRouter({
+    routeTree,
+    context,
+    scrollRestoration: true,
+    ...(history ? { history } : {}),
+  });
 }
 
 declare module '@tanstack/react-router' {

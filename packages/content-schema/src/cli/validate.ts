@@ -25,7 +25,7 @@ if (files.length === 0) {
   process.exit(1);
 }
 
-const { lessons, issues } = validateContent(files);
+const { lessons, sections, issues } = validateContent(files);
 
 if (issues.length > 0) {
   console.error(`Content validation failed with ${String(issues.length)} issue(s):\n`);
@@ -37,5 +37,5 @@ if (issues.length > 0) {
 
 const exercises = lessons.reduce((total, lesson) => total + lesson.exercises.length, 0);
 console.log(
-  `Content OK: ${String(lessons.length)} lesson(s), ${String(exercises)} exercise(s) in ${String(files.length)} file(s).`,
+  `Content OK: ${String(sections.length)} section(s), ${String(lessons.length)} lesson(s), ${String(exercises)} exercise(s) in ${String(files.length)} file(s).`,
 );

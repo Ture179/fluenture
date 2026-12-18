@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { AREAS } from './areas.ts';
+
 /**
  * Content schema for lessons. See docs/adr/0003-content-format.md and
  * docs/adr/0005-lesson-intro-format.md.
@@ -25,15 +27,7 @@ export const idSchema = z
 /** ISO 639-1 language code. Language is always data. */
 export const languageCodeSchema = z.string().regex(/^[a-z]{2}$/, 'must be an ISO 639-1 code');
 
-export const areaSchema = z.enum([
-  'expressions',
-  'verb-tenses',
-  'sentence-structure',
-  'pronunciation',
-  'reading',
-  'listening',
-  'writing',
-]);
+export const areaSchema = z.enum(AREAS);
 
 export const phaseSchema = z.enum(['recognize', 'use', 'produce']);
 
@@ -164,5 +158,20 @@ export type MultipleChoiceExercise = z.infer<typeof multipleChoiceSchema>;
 export type FillBlankExercise = z.infer<typeof fillBlankSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
-export type Area = z.infer<typeof areaSchema>;
 export type Phase = z.infer<typeof phaseSchema>;
+
+/** Section metadata, in <language>/<area>/<section>/_section.json (ADR 0006). */
+export const SECTION_SCHEMA_VERSION = 1;
+
+export const sectionSchema = z.strictObject({
+  schemaVersion: z.literal(SECTION_SCHEMA_VERSION),
+  id: idSchema,
+  language: languageCodeSchema,
+  area: areaSchema,
+  title: nonEmptyText.max(60),
+  /** Suggested order inside the area, starting at 1. Nothing is locked by it. */
+  order: z.number().int().min(1),
+});
+
+export type Section = z.infer<typeof sectionSchema>;
+export type { Area } from './areas.ts';

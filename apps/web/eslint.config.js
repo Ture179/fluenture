@@ -37,7 +37,14 @@ export default tseslint.config(
     // Route files export `Route` next to their components by design; the router plugin
     // splits each component into its own chunk (autoCodeSplitting), so fast refresh is unaffected.
     files: ['src/routes/**/*.tsx'],
-    rules: { 'react-refresh/only-export-components': 'off' },
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      // Loaders signal a missing page with `throw notFound()`, the router's own error object.
+      '@typescript-eslint/only-throw-error': [
+        'error',
+        { allow: [{ from: 'package', package: '@tanstack/router-core', name: 'NotFoundError' }] },
+      ],
+    },
   },
   {
     files: ['**/*.{js,mjs}'],

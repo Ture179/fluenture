@@ -6,10 +6,11 @@ import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { loadCatalog } from './content/loadCatalog';
 import { createAppRouter } from './router';
 import { ThemeProvider } from './theme/ThemeProvider';
 
-const router = createAppRouter();
+const router = createAppRouter({ catalog: loadCatalog() });
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
