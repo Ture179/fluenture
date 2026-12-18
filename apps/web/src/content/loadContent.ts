@@ -13,12 +13,21 @@ const files = import.meta.glob<unknown>('../../../../content/**/*.json', {
   import: 'default',
 });
 
-export function loadCatalog(): Catalog {
+export interface Content {
+  catalog: Catalog;
+  /** Full lessons by id, for the lesson screens. */
+  lessons: ReadonlyMap<string, Lesson>;
+}
+
+export function loadContent(): Content {
   const sections: Section[] = [];
   const lessons: Lesson[] = [];
   for (const [path, data] of Object.entries(files)) {
     if (path.endsWith(`/${SECTION_FILE}`)) sections.push(data as Section);
     else lessons.push(data as Lesson);
   }
-  return buildCatalog(sections, lessons);
+  return {
+    catalog: buildCatalog(sections, lessons),
+    lessons: new Map(lessons.map((lesson) => [lesson.id, lesson])),
+  };
 }

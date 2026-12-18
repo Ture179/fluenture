@@ -37,7 +37,7 @@ describe('Area screen', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Past simple' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(es.section.comingSoon)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: es.section.lessonsHeading })).toBeInTheDocument();
   });
 
   it('goes back home', async () => {

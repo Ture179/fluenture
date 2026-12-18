@@ -11,6 +11,10 @@ export interface AreaPalette {
   tile: string;
   /** Full-width header of the area and lesson screens. */
   header: string;
+  /** Area color for text on the page background (keywords, labels). */
+  text: string;
+  /** Background behind highlighted keywords. */
+  highlight: string;
   shape: string;
   meta: string;
 }
@@ -19,12 +23,16 @@ const PALETTES = {
   expressions: {
     tile: 'border-area-expressions border-b-area-expressions-strong bg-area-expressions text-white',
     header: 'bg-area-expressions',
+    text: 'text-area-expressions-text',
+    highlight: 'bg-area-expressions-highlight text-area-expressions-text',
     shape: 'bg-area-expressions-shape',
     meta: 'text-area-expressions-soft',
   },
   'verb-tenses': {
     tile: 'border-area-verb-tenses border-b-area-verb-tenses-strong bg-area-verb-tenses text-white',
     header: 'bg-area-verb-tenses',
+    text: 'text-area-verb-tenses-text',
+    highlight: 'bg-area-verb-tenses-highlight text-area-verb-tenses-text',
     shape: 'bg-area-verb-tenses-shape',
     meta: 'text-area-verb-tenses-soft',
   },
@@ -33,6 +41,8 @@ const PALETTES = {
 export const SOON_PALETTE: AreaPalette = {
   tile: 'border-soon-border border-b-soon-strong bg-soon text-text',
   header: 'bg-primary',
+  text: 'text-nav-active',
+  highlight: 'bg-subtle text-nav-active',
   shape: 'bg-soon-shape',
   meta: 'text-muted',
 };

@@ -32,6 +32,18 @@
 
   --streak-bg: #fff1ec;
   --streak-text: #b4380f;
+
+  /* Area color for text and highlights on the page background. */
+  --area-expressions-text: #5b3df5;
+  --area-expressions-highlight: #ede9ff;
+  --area-verb-tenses-text: #b4380f;
+  --area-verb-tenses-highlight: #ffede6;
+
+  /* Answer feedback and typical mistakes. */
+  --wrong-text: #b4380f;
+  --wrong-icon: #c2410c;
+  --right-text: #0b6b4b;
+  --right-icon: #15803d;
 }
 
 .dark {
@@ -59,6 +71,16 @@
 
   --streak-bg: #2c1e1a;
   --streak-text: #ffb59e;
+
+  --area-expressions-text: #b3a6ff;
+  --area-expressions-highlight: #2a2150;
+  --area-verb-tenses-text: #ff9a6b;
+  --area-verb-tenses-highlight: #3d2216;
+
+  --wrong-text: #ffc2a6;
+  --wrong-icon: #f97316;
+  --right-text: #9be3c4;
+  --right-icon: #22a05a;
 }
 
 @theme inline {
@@ -86,6 +108,16 @@
 
   --color-streak: var(--streak-bg);
   --color-streak-text: var(--streak-text);
+
+  --color-area-expressions-text: var(--area-expressions-text);
+  --color-area-expressions-highlight: var(--area-expressions-highlight);
+  --color-area-verb-tenses-text: var(--area-verb-tenses-text);
+  --color-area-verb-tenses-highlight: var(--area-verb-tenses-highlight);
+
+  --color-incorrect: var(--wrong-text);
+  --color-incorrect-icon: var(--wrong-icon);
+  --color-correct: var(--right-text);
+  --color-correct-icon: var(--right-icon);
 }
 
 /* Area colors are the same in both modes and pass AA with white text. */
