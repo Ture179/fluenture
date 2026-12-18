@@ -15,6 +15,7 @@ Fluenture is a language-learning app (English first) with explained lessons, ada
 ```
 apps/web      React + TypeScript + Vite PWA
 apps/api      Spring Boot + PostgreSQL backend
+packages      Shared code (content-schema: Zod types used by web and the validator)
 content       Lessons and exercises as JSON (validated by schema in CI)
 docs          Product spec, ADRs, backlog notes
 .github       Workflows, issue and PR templates, Dependabot config
@@ -27,9 +28,22 @@ Some of these folders will not exist yet. Create them when the first piece of wo
 - Never commit directly to `main`. It is protected and requires a Pull Request.
 - One branch per change: `feat/<short-name>`, `fix/<short-name>`, `docs/<short-name>`, `chore/<short-name>`.
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, `ci:`.
-- Keep PRs small and focused on one issue. Open them with `gh pr create`. The description must include: what changed, why, how it was tested, and the linked issue.
+- Keep PRs small and focused on one issue. The description must include: what changed, why, how it was tested, and the linked issue (`.github/pull_request_template.md`).
 - Squash merge only. The branch is deleted after merging.
 - Do not merge a PR with failing checks.
+
+### Who commits
+
+The user commits, pushes and opens PRs by hand. Claude creates the branch and writes the code, but never runs `git commit`, `git push` or `gh pr create`. When a task is done, Claude hands over:
+
+1. A suggested Conventional Commit message with scope, e.g. `feat(web): add lesson screen`. No `Co-Authored-By` or AI attribution lines.
+2. A `-` bullet list in plain language of everything that changed, ready to paste into the PR description.
+
+### Planning
+
+- Every task starts with a plan from Claude; work begins after the user approves it.
+- Backlog lives in GitHub Issues. Epics (label `epic`) group user stories (label `story`) as sub-issues. Each story has Gherkin acceptance criteria and maps to one or two PRs.
+- Stories are written when their epic starts, not all upfront.
 
 ## Definition of done
 
