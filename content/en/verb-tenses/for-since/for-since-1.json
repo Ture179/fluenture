@@ -1,44 +1,101 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "en.verb-tenses.for-since.1",
   "language": "en",
   "instructionLanguage": "es",
   "area": "verb-tenses",
   "section": "for-since",
   "title": "For y since: cuánto hace que pasa algo",
-  "miniLesson": {
-    "examples": [
-      {
-        "text": "I've lived in Rosario for three years.",
-        "translation": "Vivo en Rosario hace tres años."
+  "intro": {
+    "idea": {
+      "text": "En español decimos «vivo acá hace tres años» o «vivo acá desde 2021». En inglés, cada idea tiene su palabra:"
+    },
+    "summary": {
+      "table": {
+        "rows": [
+          {
+            "label": "Responde",
+            "values": ["¿cuánto tiempo?", "¿desde cuándo?"]
+          },
+          {
+            "label": "Va con",
+            "values": ["un período", "un momento"]
+          },
+          {
+            "label": "Ejemplo",
+            "values": ["three years", "2021"]
+          }
+        ]
       },
-      {
-        "text": "I've lived in Rosario since 2021.",
-        "translation": "Vivo en Rosario desde 2021."
+      "keyPoint": {
+        "text": "Los dos van con present perfect (have/has + participio), porque algo empezó antes y sigue ahora.",
+        "itemIds": ["en.for-since.present-perfect-duration"]
       },
-      {
-        "text": "How long have you known her?",
-        "translation": "¿Hace cuánto que la conocés?"
+      "commonMistake": {
+        "wrong": "I live here since 2021.",
+        "right": "I've lived here since 2021.",
+        "why": "En español usamos presente («vivo acá desde…»); en inglés va present perfect."
       }
-    ],
-    "rule": "For va con un período (three years); since, con el momento en que empezó (2021). Los dos piden present perfect, no presente.",
-    "memoryHook": "For = cuánto dura. Since = desde cuándo."
+    }
   },
   "items": [
     {
       "id": "en.for-since.for-period",
-      "kind": "rule",
-      "text": "for + period of time",
-      "meaning": "for con una duración: for three years, for ages, for a week."
+      "role": "focus",
+      "kind": "word",
+      "text": "for",
+      "meaning": "cuánto dura",
+      "hint": "un período: three years",
+      "explanation": "Marca un período: cuánto tiempo dura algo que empezó antes y sigue ahora.",
+      "goesWith": ["three years", "two weeks", "ages", "a long time"],
+      "examples": [
+        {
+          "text": "I've lived in Rosario for three years.",
+          "translation": "Vivo en Rosario hace tres años.",
+          "highlight": "for"
+        },
+        {
+          "text": "I've been waiting for twenty minutes.",
+          "translation": "Hace veinte minutos que espero.",
+          "highlight": "for"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I've lived here since three years.",
+        "right": "I've lived here for three years.",
+        "why": "Three years es un período, no un momento: va for."
+      }
     },
     {
       "id": "en.for-since.since-point",
-      "kind": "rule",
-      "text": "since + starting point",
-      "meaning": "since con el momento de inicio: since 2021, since Monday, since I was a kid."
+      "role": "focus",
+      "kind": "word",
+      "text": "since",
+      "meaning": "desde cuándo",
+      "hint": "un momento de inicio: 2021",
+      "explanation": "Marca el momento en que algo empezó, y que sigue hasta ahora.",
+      "goesWith": ["2021", "Monday", "last summer", "I was a kid"],
+      "examples": [
+        {
+          "text": "I've lived in Rosario since 2021.",
+          "translation": "Vivo en Rosario desde 2021.",
+          "highlight": "since"
+        },
+        {
+          "text": "We've known each other since we were kids.",
+          "translation": "Nos conocemos desde chicos.",
+          "highlight": "since"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I've lived here for 2021.",
+        "right": "I've lived here since 2021.",
+        "why": "2021 es un momento, no un período: va since."
+      }
     },
     {
       "id": "en.for-since.present-perfect-duration",
+      "role": "supporting",
       "kind": "rule",
       "text": "present perfect for something that started in the past and continues",
       "meaning": "Para algo que empezó antes y sigue: I have lived here (no «I live here») since 2021."

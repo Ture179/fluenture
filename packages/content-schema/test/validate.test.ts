@@ -134,7 +134,14 @@ describe('validateLessonFile', () => {
 
     it('fails when an item is never practiced', () => {
       const lesson = validLesson();
-      lesson.items.push({ id: 'en.test.unused', kind: 'word', text: 'x', meaning: 'y' });
+      lesson.items.push({
+        id: 'en.test.unused',
+        role: 'supporting',
+        kind: 'word',
+        text: 'x',
+        meaning: 'y',
+      });
+      lesson.intro.summary.keyPoint.itemIds.push('en.test.unused');
       expect(messages(lesson).join()).toMatch(/"en.test.unused" is not practiced/);
     });
   });
@@ -196,5 +203,13 @@ describe('normalizeAnswer', () => {
   it('ignores case, surrounding and repeated spaces, and final punctuation', () => {
     expect(normalizeAnswer('  I  have LIVED here. ')).toBe('i have lived here');
     expect(normalizeAnswer('Really?!')).toBe('really');
+  });
+
+  it('stays fast on long runs of punctuation', () => {
+    const tricky = '!'.repeat(100_000) + 'x';
+    const start = performance.now();
+    expect(normalizeAnswer(tricky)).toBe(tricky);
+    expect(normalizeAnswer('ok' + '?'.repeat(100_000))).toBe('ok');
+    expect(performance.now() - start).toBeLessThan(200);
   });
 });
