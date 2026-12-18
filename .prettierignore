@@ -4,3 +4,4 @@ coverage
 dev-dist
 build
 .gradle
+apps/web/src/routeTree.gen.ts

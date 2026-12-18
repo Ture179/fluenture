@@ -1,0 +1,58 @@
+import type { Area } from '@fluenture/content-schema';
+
+import type { IconName } from './Icon';
+
+/**
+ * Visual identity of each area (ADR 0004). Class strings are literal so Tailwind
+ * can find them. Areas without a palette yet render as neutral "coming soon" tiles.
+ */
+
+export interface AreaPalette {
+  tile: string;
+  shape: string;
+  meta: string;
+}
+
+const PALETTES = {
+  expressions: {
+    tile: 'border-area-expressions border-b-area-expressions-strong bg-area-expressions text-white',
+    shape: 'bg-area-expressions-shape',
+    meta: 'text-area-expressions-soft',
+  },
+  'verb-tenses': {
+    tile: 'border-area-verb-tenses border-b-area-verb-tenses-strong bg-area-verb-tenses text-white',
+    shape: 'bg-area-verb-tenses-shape',
+    meta: 'text-area-verb-tenses-soft',
+  },
+} as const satisfies Partial<Record<Area, AreaPalette>>;
+
+export const SOON_PALETTE: AreaPalette = {
+  tile: 'border-soon-border border-b-soon-strong bg-soon text-text',
+  shape: 'bg-soon-shape',
+  meta: 'text-muted',
+};
+
+export const AREA_ICONS: Record<Area, IconName> = {
+  expressions: 'expressions',
+  'verb-tenses': 'verb-tenses',
+  'sentence-structure': 'sentence-structure',
+  pronunciation: 'pronunciation',
+  reading: 'reading',
+  listening: 'listening',
+  writing: 'writing',
+};
+
+/** Shape of the decorative figure on each tile, so tiles are told apart beyond color. */
+export const AREA_SHAPES: Record<Area, string> = {
+  expressions: 'rounded-full',
+  'verb-tenses': 'rounded-[14px]',
+  'sentence-structure': 'rounded-lg',
+  pronunciation: 'rounded-full',
+  reading: 'rounded-[20px]',
+  listening: 'rounded-t-full rounded-b-lg',
+  writing: 'rounded-[8px_30px]',
+};
+
+export function areaPalette(area: Area): AreaPalette {
+  return area in PALETTES ? PALETTES[area as keyof typeof PALETTES] : SOON_PALETTE;
+}

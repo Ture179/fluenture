@@ -1,9 +1,15 @@
+import '@fontsource-variable/nunito';
+import './styles/theme.css';
+import './i18n';
+
+import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import './i18n';
-import './index.css';
-import { App } from './App';
+import { createAppRouter } from './router';
+import { ThemeProvider } from './theme/ThemeProvider';
+
+const router = createAppRouter();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -12,6 +18,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
   </StrictMode>,
 );

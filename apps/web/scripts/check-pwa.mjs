@@ -23,7 +23,13 @@ if (!existsSync(manifestPath)) {
   }
 }
 
-if (!existsSync(join(dist, 'sw.js'))) errors.push('dist/sw.js (service worker) is missing');
+const swPath = join(dist, 'sw.js');
+if (!existsSync(swPath)) {
+  errors.push('dist/sw.js (service worker) is missing');
+} else if (!/\.woff2/.test(readFileSync(swPath, 'utf8'))) {
+  // Fonts are self-hosted (ADR 0004) and must be precached so text renders offline.
+  errors.push('the service worker does not precache any .woff2 font');
+}
 
 const html = existsSync(join(dist, 'index.html'))
   ? readFileSync(join(dist, 'index.html'), 'utf8')
@@ -35,4 +41,4 @@ if (errors.length > 0) {
   console.error('PWA check failed:\n' + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);
 }
-console.log('PWA check passed: manifest, icons and service worker are present.');
+console.log('PWA check passed: manifest, icons, service worker and offline fonts are present.');

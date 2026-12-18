@@ -10,6 +10,23 @@
     <meta name="theme-color" content="#1f6feb" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Fluenture</title>
+    <script>
+      // Applies the saved theme before the first paint (same rules as src/theme/theme.ts).
+      (function () {
+        try {
+          var preference = localStorage.getItem('fluenture.theme');
+          var dark =
+            preference === 'dark' ||
+            (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (error) {
+          // Storage unavailable: keep the light palette.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
