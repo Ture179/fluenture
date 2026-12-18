@@ -41,7 +41,18 @@
     "sessionTitle": "Repaso de hoy"
   },
   "progress": {
-    "title": "Progreso"
+    "title": "Progreso",
+    "errorsHeading": "Tus errores frecuentes",
+    "rangeLabel": "Período",
+    "range7": "7 días",
+    "range30": "30 días",
+    "chose": "Elegiste «{{given}}» cuando era «{{expected}}»",
+    "typed": "Escribiste «{{given}}» en vez de «{{expected}}»",
+    "times_one": "{{count}} vez",
+    "times_other": "{{count}} veces",
+    "noErrors": "No tenés errores en este período.",
+    "practice": "Practicar",
+    "practiceItem": "Practicar {{item}}"
   },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."

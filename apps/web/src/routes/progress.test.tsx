@@ -1,0 +1,65 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+
+import es from '../locales/es.json';
+import type { AnswerRecord } from '../practice/practiceState';
+import { createMemoryEventStore } from '../storage/eventStore';
+import { testCatalog, testLessons, testSituations } from '../test/catalogFixture';
+import { renderApp } from '../test/renderApp';
+
+const DAY = 86_400_000;
+
+function wrong(response: string, daysAgo: number): AnswerRecord {
+  return {
+    lessonId: 'en.test.for-since',
+    language: 'en',
+    exerciseId: 'en.test.for-since.ex-01',
+    exerciseType: 'multiple-choice',
+    phase: 'recognize',
+    itemIds: ['en.test.for'],
+    response,
+    correct: false,
+    nearMiss: false,
+    answeredAt: Date.now() - daysAgo * DAY,
+    responseTimeMs: 1000,
+  };
+}
+
+async function renderWith(records: AnswerRecord[]) {
+  const events = createMemoryEventStore();
+  for (const record of records) await events.append(record);
+  return renderApp('/progress', testCatalog, testLessons, testSituations, events);
+}
+
+describe('Error log in the Progress tab', () => {
+  it('says there are no errors before any mistake', async () => {
+    await renderWith([]);
+    expect(await screen.findByText(es.progress.noErrors)).toBeInTheDocument();
+  });
+
+  it('shows recurring confusions with their count and a link to practice them', async () => {
+    await renderWith([wrong('since', 1), wrong('since', 2), wrong('since', 3), wrong('during', 1)]);
+
+    const list = await screen.findByRole('list');
+    const rows = within(list).getAllByRole('listitem');
+    const [first] = rows;
+    if (!first) throw new Error('no rows');
+    expect(first).toHaveTextContent('Elegiste «since» cuando era «for»');
+    expect(first).toHaveTextContent('for · 3 veces');
+    expect(rows[1]).toHaveTextContent('for · 1 vez');
+    expect(within(first).getByRole('link', { name: 'Practicar for' })).toHaveAttribute(
+      'href',
+      '/learn/en/verb-tenses/for-since/en.test.for-since/practice',
+    );
+  });
+
+  it('switches between the last 7 and 30 days', async () => {
+    const user = userEvent.setup();
+    await renderWith([wrong('since', 10)]);
+
+    expect(await screen.findByText(es.progress.noErrors)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: es.progress.range30 }));
+    expect(screen.getByText('Elegiste «since» cuando era «for»')).toBeInTheDocument();
+  });
+});
