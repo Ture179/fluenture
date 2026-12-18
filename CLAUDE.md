@@ -32,12 +32,15 @@ Some of these folders will not exist yet. Create them when the first piece of wo
 - Squash merge only. The branch is deleted after merging.
 - Do not merge a PR with failing checks.
 
-### Who commits
+### Who commits and merges
 
-The user commits, pushes and opens PRs by hand. Claude creates the branch and writes the code, but never runs `git commit`, `git push` or `gh pr create`. When a task is done, Claude hands over:
+Claude runs the git and GitHub commands with the user's own git identity and `gh` account: create the branch, commit, push and open the PR. The user reviews the PR and merges it on GitHub.
 
-1. A suggested Conventional Commit message with scope, e.g. `feat(web): add lesson screen`. No `Co-Authored-By` or AI attribution lines.
-2. A `-` bullet list in plain language of everything that changed, ready to paste into the PR description.
+- Commits and PRs carry **no AI attribution**: no `Co-Authored-By` lines, no "Generated with" footers.
+- Commit messages are Conventional Commits with a scope, e.g. `feat(web): add lesson screen`. The PR title is the same as the commit title, because squash merge uses the PR title and body as the final commit on `main`.
+- The PR body follows the template, with `Closes #N` for the linked issue.
+- Claude never merges. After the user merges, Claude starts the next task with `git checkout main && git pull`.
+- When handing over a PR, Claude gives the link and a `-` bullet list in plain language of what changed.
 
 ### Planning
 
@@ -73,14 +76,30 @@ A change is done when:
 
 ## Commands
 
-To be filled in as the project is scaffolded. Keep this section updated:
+Requirements: Node.js 24 (see `.nvmrc`, at least 24.15) and pnpm (version in `packageManager` of the root `package.json`). Run from the repo root.
 
 ```
-# web
+# setup
+pnpm install
+
+# repo-wide
+pnpm format          # prettier --write
+pnpm format:check    # what CI runs
+
+# web (apps/web)
+pnpm web:dev                                  # dev server
+pnpm --filter @fluenture/web lint
+pnpm --filter @fluenture/web typecheck
+pnpm --filter @fluenture/web test             # vitest run
+pnpm --filter @fluenture/web build
+pnpm --filter @fluenture/web check:pwa        # after build: manifest, icons, service worker
+
 # api
 # content validation
 # e2e
 ```
+
+CI: `.github/workflows/ci.yml`. The only required check on `main` is `ci-ok`, which aggregates every job. When adding a new area, add a paths filter and a job, and list the job in `ci-ok.needs`.
 
 ## Roadmap pointers
 

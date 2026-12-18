@@ -1,6 +1,6 @@
 name: Bug
 description: Something does not work as expected.
-labels: ["bug"]
+labels: ['bug']
 body:
   - type: textarea
     id: what
@@ -27,4 +27,4 @@ body:
     id: environment
     attributes:
       label: Environment
-      placeholder: "Browser / OS / online or offline"
+      placeholder: 'Browser / OS / online or offline'
