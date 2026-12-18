@@ -67,11 +67,50 @@ describe('Practice', () => {
     expect(results['We ']).toContain(es.practice.correct);
     expect(results["I'm "]).toContain('Casi: se escribe swamped');
 
-    // End.
+    // Summary: 2 of 4 is "Buen comienzo", and the missed items are listed once.
     expect(
-      await screen.findByRole('heading', { name: es.practice.finishedTitle }),
+      await screen.findByRole('heading', { name: es.practice.summary.start }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Respondiste bien 2 de 4.')).toBeInTheDocument();
+    expect(screen.getByText('2 de 4 bien')).toBeInTheDocument();
+    const review = screen.getByRole('heading', {
+      name: es.practice.summary.toReview,
+    }).parentElement;
+    if (!review) throw new Error('review section not found');
+    expect(
+      within(review)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['sincedesde cuándo', 'forcuánto dura']);
+
+    // Repeat starts a new session from the first exercise.
+    await user.click(screen.getByRole('button', { name: es.practice.summary.repeat }));
+    expect(await screen.findByText('1/4')).toBeInTheDocument();
+    expect(check()).toBeDisabled();
+  });
+
+  it('says there is nothing to review after a perfect practice', async () => {
+    const user = userEvent.setup();
+    renderApp(PRACTICE_PATH);
+
+    await user.click(await screen.findByRole('button', { name: 'for' }));
+    await user.click(check());
+    await user.click(await screen.findByRole('button', { name: es.practice.continue }));
+    await user.click(await screen.findByRole('button', { name: 'since' }));
+    await user.click(check());
+    await user.click(await screen.findByRole('button', { name: es.practice.continue }));
+    for (let i = 0; i < 2; i += 1) {
+      await answerTyped(user, { 'We ': 'have lived', "I'm ": 'swamped' });
+      await user.click(await screen.findByRole('button', { name: es.practice.continue }));
+    }
+
+    expect(
+      await screen.findByRole('heading', { name: es.practice.summary.excellent }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(es.practice.summary.nothingToReview)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: es.practice.backToSection })).toHaveAttribute(
+      'href',
+      '/learn/en/verb-tenses/for-since',
+    );
   });
 
   it('turns off autocorrect and autocapitalize in typed answers', async () => {

@@ -5,7 +5,7 @@ import { testLesson } from '../test/lessonFixture';
 import { askClaudeUrl, canCheck, initialPracticeState, practiceReducer } from './practiceState';
 
 const session = composeSession(testLesson.exercises, { seed: 1 });
-const reduce = practiceReducer(session);
+const reduce = practiceReducer(session, { lessonId: testLesson.id, language: 'en' });
 const start = initialPracticeState(1000);
 
 describe('practiceReducer', () => {
@@ -28,6 +28,8 @@ describe('practiceReducer', () => {
     expect(checked.evaluation).toEqual({ correct: true, expected: 'for', nearMiss: false });
     expect(checked.answers).toEqual([
       {
+        lessonId: 'en.test.for-since',
+        language: 'en',
         exerciseId: 'en.test.for-since.ex-01',
         exerciseType: 'multiple-choice',
         phase: 'recognize',
