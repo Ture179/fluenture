@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "id": "en.verb-tenses.present-simple-continuous.1",
+  "language": "en",
+  "instructionLanguage": "es",
+  "area": "verb-tenses",
+  "section": "present-simple-continuous",
+  "title": "Lo de siempre o lo de ahora",
+  "intro": {
+    "idea": {
+      "text": "En español decimos «trabajo» o «estoy trabajando» casi sin pensar. En inglés cada forma tiene su uso y cambiar una por otra suena raro. Y hay verbos que casi nunca van con -ing.",
+      "dialogue": [
+        {
+          "speaker": "Mica",
+          "text": "What do you do?",
+          "translation": "¿A qué te dedicás?",
+          "highlights": ["do you do"]
+        },
+        {
+          "speaker": "Juan",
+          "text": "I work in a bank. But right now I'm studying for an exam.",
+          "translation": "Trabajo en un banco. Pero ahora estoy estudiando para un examen.",
+          "highlights": ["I work", "I'm studying"]
+        },
+        {
+          "speaker": "Mica",
+          "text": "Do you like it?",
+          "translation": "¿Te gusta?",
+          "highlights": ["Do you like"]
+        },
+        {
+          "speaker": "Juan",
+          "text": "I love it, but today I'm working from home.",
+          "translation": "Me encanta, pero hoy estoy trabajando desde casa.",
+          "highlights": ["I love", "I'm working"]
+        }
+      ]
+    },
+    "summary": {
+      "table": {
+        "rows": [
+          {
+            "label": "Para",
+            "values": ["hábitos y datos", "lo que pasa ahora", "pensar, sentir, tener"]
+          },
+          {
+            "label": "Con",
+            "values": ["every day, usually", "now, this week", "know, like, want"]
+          },
+          {
+            "label": "Ejemplo",
+            "values": ["I work", "I'm working", "I know"]
+          }
+        ]
+      },
+      "keyPoint": {
+        "text": "Preguntate si es algo de siempre o de ahora. De siempre: presente simple. Está pasando o es temporal: presente continuo. Y los verbos de estado, en simple.",
+        "itemIds": []
+      },
+      "commonMistake": {
+        "wrong": "Every day I'm going to the gym.",
+        "right": "Every day I go to the gym.",
+        "why": "Con «every day» es un hábito: va presente simple."
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "en.tenses.present-simple",
+      "role": "focus",
+      "kind": "rule",
+      "text": "present simple",
+      "meaning": "lo de siempre",
+      "hint": "I work: hábitos y datos",
+      "explanation": "Para hábitos, rutinas y cosas que son verdad en general. Con he, she o it, el verbo lleva -s: she works.",
+      "goesWith": ["every day", "usually", "always", "on Mondays"],
+      "examples": [
+        {
+          "text": "I work in a bank.",
+          "translation": "Trabajo en un banco.",
+          "highlight": "work"
+        },
+        {
+          "text": "She usually takes the bus.",
+          "translation": "Ella suele tomar el colectivo.",
+          "highlight": "takes"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "She work in a bank.",
+        "right": "She works in a bank.",
+        "why": "Con he, she o it, el presente simple lleva -s."
+      }
+    },
+    {
+      "id": "en.tenses.present-continuous",
+      "role": "focus",
+      "kind": "rule",
+      "text": "present continuous",
+      "meaning": "lo de ahora",
+      "hint": "I'm working: pasa ahora",
+      "explanation": "Para algo que está pasando ahora o en esta etapa, y que no es permanente. Se arma con am, is o are más el verbo con -ing.",
+      "goesWith": ["now", "right now", "at the moment", "this week"],
+      "examples": [
+        {
+          "text": "I'm working from home today.",
+          "translation": "Hoy estoy trabajando desde casa.",
+          "highlight": "I'm working"
+        },
+        {
+          "text": "They're watching a movie right now.",
+          "translation": "Están viendo una peli ahora.",
+          "highlight": "They're watching"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Look! It rains.",
+        "right": "Look! It's raining.",
+        "why": "Si está pasando en este momento, va presente continuo."
+      }
+    },
+    {
+      "id": "en.tenses.stative-verbs",
+      "role": "focus",
+      "kind": "rule",
+      "text": "know, like, want",
+      "meaning": "verbos de estado",
+      "hint": "casi nunca van con -ing",
+      "explanation": "Los verbos que expresan lo que pensás, sentís o tenés (know, like, want, need, believe) van en presente simple aunque hables de ahora.",
+      "goesWith": ["know", "like", "want", "need", "believe"],
+      "examples": [
+        {
+          "text": "I know the answer.",
+          "translation": "Sé la respuesta.",
+          "highlight": "know"
+        },
+        {
+          "text": "She wants a coffee right now.",
+          "translation": "Ella quiere un café ahora.",
+          "highlight": "wants"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I'm knowing the answer.",
+        "right": "I know the answer.",
+        "why": "«Know» es un verbo de estado: no se usa con -ing."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-01",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.present-simple"],
+      "prompt": "¿Cuál habla de un hábito?",
+      "answer": "I go to the gym every day.",
+      "distractors": [
+        "I'm going to the gym every day.",
+        "I goes to the gym every day.",
+        "I going to the gym every day."
+      ],
+      "explanation": "Un hábito va en presente simple: «I go… every day»."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-02",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.present-continuous"],
+      "prompt": "¿Cuál describe algo que está pasando ahora?",
+      "answer": "She's cooking dinner.",
+      "distractors": ["She cooks dinner.", "She cooking dinner.", "She is cook dinner."],
+      "explanation": "Lo que pasa ahora va con is más el verbo con -ing: «she's cooking»."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-03",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "prompt": "¿Cuál es correcta?",
+      "answer": "I want a coffee.",
+      "distractors": ["I'm wanting a coffee.", "I wanting a coffee.", "I wants a coffee."],
+      "explanation": "«Want» es un verbo de estado: va en presente simple aunque sea ahora."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-04",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "My brother ___ in a bank.",
+      "answer": "works",
+      "distractors": ["work", "is work", "working"],
+      "explanation": "Con he, she o it (my brother), el presente simple lleva -s."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-05",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-continuous"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "Shh! The baby ___.",
+      "answer": "is sleeping",
+      "distractors": ["sleeps", "are sleeping", "is sleep"],
+      "explanation": "Está pasando ahora y el sujeto es uno solo: «is sleeping»."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-06",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "prompt": "Completá: «I ___ what you mean.»",
+      "answer": "know",
+      "distractors": ["am knowing", "knowing", "knows"],
+      "explanation": "«Know» no va con -ing y con «I» no lleva -s: «I know»."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-07",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-continuous", "en.tenses.present-simple"],
+      "instruction": "Elegí la forma correcta para algo temporal.",
+      "sentence": "I usually take the bus, but this week ___ my bike.",
+      "answer": "I'm riding",
+      "distractors": ["I ride", "I riding", "I'm ride"],
+      "explanation": "«Usually» es el hábito; «this week» es temporal y va en continuo."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-08",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-simple"],
+      "prompt": "¿Cuál es la pregunta correcta?",
+      "answer": "Where do you work?",
+      "distractors": ["Where you work?", "Where are you work?", "Where does you work?"],
+      "explanation": "En presente simple se pregunta con do: «Where do you work?»."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-09",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Escribí «live» en la forma correcta.",
+      "sentence": "She ___ in Córdoba.",
+      "answer": "lives",
+      "explanation": "Con «she» el presente simple lleva -s: «lives»."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-10",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-continuous"],
+      "instruction": "Escribí «watch» en presente continuo.",
+      "sentence": "They ___ a movie right now.",
+      "answer": "are watching",
+      "explanation": "Ahora mismo: are más el verbo con -ing."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-11",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "instruction": "Escribí «need» en la forma correcta.",
+      "sentence": "I ___ some help with this.",
+      "answer": "need",
+      "explanation": "«Need» es de estado: va en simple, aunque hables de ahora."
+    }
+  ]
+}

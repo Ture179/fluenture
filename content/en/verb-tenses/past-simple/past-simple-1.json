@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "en.verb-tenses.past-simple.1",
+  "language": "en",
+  "instructionLanguage": "es",
+  "area": "verb-tenses",
+  "section": "past-simple",
+  "title": "Contar lo que pasó",
+  "intro": {
+    "idea": {
+      "text": "El pasado simple es el que más vas a usar para contar algo: qué hiciste ayer, el finde o en las vacaciones. Tiene tres partes: los verbos regulares, los irregulares y cómo preguntar y negar con «did».",
+      "dialogue": [
+        {
+          "speaker": "Sol",
+          "text": "What did you do last weekend?",
+          "translation": "¿Qué hiciste el finde pasado?",
+          "highlights": ["did you do"]
+        },
+        {
+          "speaker": "Nico",
+          "text": "I visited my parents and we went to the beach.",
+          "translation": "Visité a mis viejos y fuimos a la playa.",
+          "highlights": ["visited", "went"]
+        },
+        {
+          "speaker": "Sol",
+          "text": "Did you swim?",
+          "translation": "¿Nadaste?",
+          "highlights": ["Did you swim"]
+        },
+        {
+          "speaker": "Nico",
+          "text": "No, I didn't. The water was freezing!",
+          "translation": "No. ¡El agua estaba helada!",
+          "highlights": ["didn't"]
+        }
+      ]
+    },
+    "summary": {
+      "table": {
+        "rows": [
+          {
+            "label": "Cómo",
+            "values": ["agrega -ed", "de memoria", "did + verbo base"]
+          },
+          {
+            "label": "Ejemplo",
+            "values": ["worked", "went", "didn't go"]
+          }
+        ]
+      },
+      "keyPoint": {
+        "text": "El pasado se marca una sola vez: en el verbo (worked, went) o en did. Nunca en los dos.",
+        "itemIds": []
+      },
+      "commonMistake": {
+        "wrong": "Did you went to the party?",
+        "right": "Did you go to the party?",
+        "why": "Con «did» el verbo vuelve a la forma base."
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "en.past.regular",
+      "role": "focus",
+      "kind": "rule",
+      "text": "-ed",
+      "meaning": "verbos regulares",
+      "hint": "work → worked",
+      "explanation": "La mayoría de los verbos arma el pasado agregando -ed: work → worked, play → played. Es igual para todas las personas.",
+      "goesWith": ["yesterday", "last week", "in 2020", "two days ago"],
+      "examples": [
+        {
+          "text": "I worked late yesterday.",
+          "translation": "Ayer trabajé hasta tarde.",
+          "highlight": "worked"
+        },
+        {
+          "text": "We played football last Sunday.",
+          "translation": "Jugamos al fútbol el domingo pasado.",
+          "highlight": "played"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Yesterday I work late.",
+        "right": "Yesterday I worked late.",
+        "why": "Si ya pasó, el verbo va en pasado aunque «yesterday» ya lo diga."
+      }
+    },
+    {
+      "id": "en.past.irregular",
+      "role": "focus",
+      "kind": "rule",
+      "text": "went, had, saw",
+      "meaning": "verbos irregulares",
+      "hint": "go → went",
+      "explanation": "Los verbos más comunes son irregulares y se aprenden de memoria: go → went, have → had, see → saw, get → got.",
+      "goesWith": ["go → went", "have → had", "see → saw", "get → got"],
+      "examples": [
+        {
+          "text": "We went to the beach.",
+          "translation": "Fuimos a la playa.",
+          "highlight": "went"
+        },
+        {
+          "text": "I saw her at the party.",
+          "translation": "La vi en la fiesta.",
+          "highlight": "saw"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "We goed to the beach.",
+        "right": "We went to the beach.",
+        "why": "«Go» es irregular: su pasado es «went», no «goed»."
+      }
+    },
+    {
+      "id": "en.past.did",
+      "role": "focus",
+      "kind": "rule",
+      "text": "did / didn't",
+      "meaning": "preguntar y negar",
+      "hint": "Did you go? I didn't go.",
+      "explanation": "Para preguntar o negar se usa did o didn't, y el verbo vuelve a su forma base: did you go, I didn't see.",
+      "goesWith": ["Did you…?", "I didn't…", "What did you…?"],
+      "examples": [
+        {
+          "text": "Did you swim? — No, I didn't.",
+          "translation": "¿Nadaste? — No.",
+          "highlight": "Did"
+        },
+        {
+          "text": "I didn't see the message.",
+          "translation": "No vi el mensaje.",
+          "highlight": "didn't"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I didn't went to class.",
+        "right": "I didn't go to class.",
+        "why": "Después de «didn't» el verbo va en forma base: el pasado ya lo marca «did»."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-01",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.irregular"],
+      "prompt": "¿Cuál es el pasado de «go»?",
+      "answer": "went",
+      "distractors": ["goed", "gone", "goes"],
+      "explanation": "«Go» es irregular: «went». «Gone» es el participio (have gone)."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-02",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.regular"],
+      "prompt": "¿Cuál habla del pasado?",
+      "answer": "I played tennis yesterday.",
+      "distractors": [
+        "I play tennis yesterday.",
+        "I playing tennis yesterday.",
+        "I was play tennis yesterday."
+      ],
+      "explanation": "Con «yesterday» el verbo va en pasado: «played»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-03",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.did"],
+      "prompt": "¿Cuál es la pregunta correcta?",
+      "answer": "Did you see the game?",
+      "distractors": ["Did you saw the game?", "Saw you the game?", "Do you saw the game?"],
+      "explanation": "Se pregunta con «did» y el verbo en forma base: «did you see»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-04",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Elegí el pasado correcto.",
+      "sentence": "We ___ a great time at the party.",
+      "answer": "had",
+      "distractors": ["haved", "have", "hadded"],
+      "explanation": "«Have» es irregular: su pasado es «had»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-05",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.did"],
+      "instruction": "Elegí la forma correcta para negar.",
+      "sentence": "I ___ the message, sorry.",
+      "answer": "didn't see",
+      "distractors": ["didn't saw", "don't saw", "not saw"],
+      "explanation": "Después de «didn't» va la forma base: «didn't see»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-06",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.past.regular"],
+      "prompt": "Completá: «Last summer we ___ in Bariloche for a week.»",
+      "answer": "stayed",
+      "distractors": ["stay", "staied", "were stay"],
+      "explanation": "«Stay» es regular: «stayed», con -ed y sin cambiar la y."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-07",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.past.did", "en.past.irregular"],
+      "prompt": "Completá: «What ___ you do on Saturday? — I ___ to a concert.»",
+      "answer": "did / went",
+      "distractors": ["did / go", "do / went", "did / goed"],
+      "explanation": "La pregunta va con «did»; la respuesta afirmativa, con el pasado del verbo: «went»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-08",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.did"],
+      "instruction": "Elegí la palabra que falta.",
+      "sentence": "___ you call your mom yesterday?",
+      "answer": "Did",
+      "distractors": ["Do", "Are", "Were"],
+      "explanation": "Para preguntar en pasado se usa «did»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-09",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.regular"],
+      "instruction": "Escribí «watch» en pasado.",
+      "sentence": "Yesterday I ___ a great series.",
+      "answer": "watched",
+      "explanation": "«Watch» es regular: «watched»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-10",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Escribí «see» en pasado.",
+      "sentence": "I ___ Lucas at the supermarket.",
+      "answer": "saw",
+      "explanation": "«See» es irregular: su pasado es «saw»."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-11",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.did"],
+      "instruction": "Completá la negación.",
+      "sentence": "She ___ come to class yesterday.",
+      "answer": "didn't",
+      "acceptedAlternatives": ["did not"],
+      "explanation": "Para negar en pasado: «didn't» más el verbo en forma base."
+    }
+  ]
+}

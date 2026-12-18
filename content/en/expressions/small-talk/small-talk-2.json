@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "id": "en.expressions.small-talk.2",
+  "language": "en",
+  "instructionLanguage": "es",
+  "area": "expressions",
+  "section": "small-talk",
+  "title": "Reaccionar y opinar",
+  "intro": {
+    "idea": {
+      "text": "Para sonar natural no alcanza con saludar: también hay que reaccionar rápido a lo que te cuentan. Estas cinco frases aparecen todo el tiempo:",
+      "dialogue": [
+        {
+          "speaker": "Tomi",
+          "text": "I totally forgot to text you back. My bad.",
+          "translation": "Me olvidé por completo de contestarte. Fue culpa mía.",
+          "highlights": ["My bad"]
+        },
+        {
+          "speaker": "Sofi",
+          "text": "No worries! Are you coming tonight?",
+          "translation": "¡Tranqui! ¿Venís esta noche?"
+        },
+        {
+          "speaker": "Tomi",
+          "text": "Honestly, I'm beat. I worked all day.",
+          "translation": "La verdad, estoy muerto. Trabajé todo el día.",
+          "highlights": ["Honestly", "I'm beat"]
+        },
+        {
+          "speaker": "Sofi",
+          "text": "No way! You promised!",
+          "translation": "¡No puede ser! ¡Lo prometiste!",
+          "highlights": ["No way"]
+        },
+        {
+          "speaker": "Tomi",
+          "text": "Okay, okay. I'll go for an hour.",
+          "translation": "Bueno, bueno. Voy una hora."
+        },
+        {
+          "speaker": "Sofi",
+          "text": "Sounds good.",
+          "translation": "Dale, me parece bien.",
+          "highlights": ["Sounds good"]
+        }
+      ]
+    },
+    "summary": {
+      "keyPoint": {
+        "text": "«Sounds good» y «Honestly» sirven con cualquiera, también en el trabajo. «My bad», «I'm beat» y «No way» son para gente de confianza.",
+        "itemIds": []
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "en.reactions.no-way",
+      "role": "focus",
+      "kind": "expression",
+      "text": "No way!",
+      "meaning": "¡No puede ser!",
+      "hint": "sorpresa",
+      "pronunciation": "nou UÉI",
+      "explanation": "Expresa sorpresa, buena o mala. Con otro tono también es negarse con fuerza: «¿Prestarte el auto? No way!», «ni loco».",
+      "goesWith": ["No way, really?", "No way! That's awesome!"],
+      "examples": [
+        {
+          "text": "I got the internship. — No way! Congrats!",
+          "translation": "Me dieron la pasantía. — ¡No puede ser! ¡Felicitaciones!",
+          "highlight": "No way"
+        },
+        {
+          "text": "Lend you my car? No way.",
+          "translation": "¿Prestarte el auto? Ni loco.",
+          "highlight": "No way"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Is not possible!",
+        "right": "No way!",
+        "why": "«Is not possible» es traducción literal y suena forzada; para la sorpresa se dice «No way!»."
+      }
+    },
+    {
+      "id": "en.reactions.im-beat",
+      "role": "focus",
+      "kind": "expression",
+      "text": "I'm beat",
+      "meaning": "Estoy muerto de cansancio",
+      "hint": "cansancio",
+      "pronunciation": "aim BÍIT",
+      "explanation": "Significa que estás agotado después de un día largo. «Beat» también es «ganarle» a alguien, pero con «I'm» siempre es cansancio.",
+      "goesWith": ["I'm so beat", "You look beat", "I'm wiped"],
+      "examples": [
+        {
+          "text": "I had class and then practice. I'm beat.",
+          "translation": "Tuve clase y después entrenamiento. Estoy muerto.",
+          "highlight": "I'm beat"
+        },
+        {
+          "text": "You look beat. Go get some sleep.",
+          "translation": "Parecés destruido. Andá a dormir.",
+          "highlight": "beat"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I'm beaten, I worked all day.",
+        "right": "I'm beat, I worked all day.",
+        "why": "«I'm beaten» es «me ganaron» o «me pegaron». Para el cansancio, «I'm beat»."
+      }
+    },
+    {
+      "id": "en.reactions.my-bad",
+      "role": "focus",
+      "kind": "expression",
+      "text": "My bad",
+      "meaning": "Fue culpa mía, perdón",
+      "hint": "disculpa informal",
+      "pronunciation": "mai BAD",
+      "explanation": "Una disculpa rápida para errores chicos, como llegar tarde u olvidarte de algo. Para algo serio, mejor «I'm really sorry».",
+      "goesWith": ["My bad, sorry", "That's my bad"],
+      "examples": [
+        {
+          "text": "Oops, I took your seat. My bad!",
+          "translation": "Uy, me senté en tu lugar. ¡Perdón!",
+          "highlight": "My bad"
+        },
+        {
+          "text": "That's my bad, I sent the wrong file.",
+          "translation": "Fue culpa mía, mandé el archivo equivocado.",
+          "highlight": "my bad"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "My bad, I'm sorry for your loss.",
+        "right": "I'm really sorry for your loss.",
+        "why": "«My bad» es para errores chiquitos; en algo serio suena frívolo."
+      }
+    },
+    {
+      "id": "en.reactions.sounds-good",
+      "role": "focus",
+      "kind": "expression",
+      "text": "Sounds good",
+      "meaning": "Dale, me parece bien",
+      "hint": "aceptar",
+      "pronunciation": "saunds GUD",
+      "explanation": "Para aceptar un plan o una propuesta. Es neutro: sirve con amigos y también en el trabajo.",
+      "goesWith": ["Sounds good to me", "Sounds great"],
+      "examples": [
+        {
+          "text": "Let's meet at eight. — Sounds good.",
+          "translation": "Nos vemos a las ocho. — Dale.",
+          "highlight": "Sounds good"
+        },
+        {
+          "text": "Pizza and a movie? That sounds good.",
+          "translation": "¿Pizza y una peli? Me parece bien.",
+          "highlight": "sounds good"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "That's sounds good.",
+        "right": "That sounds good.",
+        "why": "«That's» es «that is», y «that is sounds» no va. Es «that sounds» o solo «sounds good»."
+      }
+    },
+    {
+      "id": "en.reactions.honestly",
+      "role": "focus",
+      "kind": "expression",
+      "text": "Honestly",
+      "meaning": "La verdad es que…",
+      "hint": "dar una opinión sincera",
+      "pronunciation": "ÁN-ist-li",
+      "explanation": "Introduce una opinión sincera, a veces algo que el otro no espera. La h no se pronuncia.",
+      "goesWith": ["Honestly, I don't know", "To be honest"],
+      "examples": [
+        {
+          "text": "Honestly, I didn't like the movie.",
+          "translation": "La verdad, no me gustó la película.",
+          "highlight": "Honestly"
+        },
+        {
+          "text": "Honestly, I'm too tired to go out.",
+          "translation": "La verdad, estoy demasiado cansado para salir.",
+          "highlight": "Honestly"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Sincerely, I didn't like it.",
+        "right": "Honestly, I didn't like it.",
+        "why": "«Sincerely» se usa para cerrar cartas formales. Para «la verdad», «honestly»."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "en.expressions.small-talk.2.ex-01",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.no-way"],
+      "prompt": "Tu amigo te cuenta que se ganó un viaje a Nueva York. ¿Qué le decís?",
+      "answer": "No way!",
+      "distractors": ["Is not possible!", "No way to go!", "Not a way!"],
+      "explanation": "Para la sorpresa se dice «No way!»; «Is not possible» es traducción literal."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-02",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.im-beat"],
+      "prompt": "Después de un día larguísimo decís «I'm beat». ¿Qué significa?",
+      "answer": "Estoy agotado.",
+      "distractors": ["Me ganaron.", "Estoy aburrido.", "Estoy apurado."],
+      "explanation": "Con «I'm», «beat» siempre es cansancio: «estoy muerto»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-03",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.my-bad"],
+      "prompt": "Llegaste cinco minutos tarde a la juntada. ¿Qué decís?",
+      "answer": "Sorry, my bad!",
+      "distractors": ["My bad, sorry for your loss.", "It's my bad luck!", "Sorry, my wrong!"],
+      "explanation": "«My bad» es la disculpa rápida para errores chicos como llegar tarde."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-04",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.honestly"],
+      "prompt": "¿Cuál es la forma natural de decir «la verdad, no me gustó»?",
+      "answer": "Honestly, I didn't like it.",
+      "distractors": [
+        "Sincerely, I didn't like it.",
+        "The true is, I didn't like it.",
+        "Honest, I don't liked it."
+      ],
+      "explanation": "«Honestly» introduce una opinión sincera; «sincerely» es para cerrar cartas."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-05",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.reactions.sounds-good"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "Let's meet at the café at six. — That ___ good.",
+      "answer": "sounds",
+      "distractors": ["'s sounds", "sound", "is sound"],
+      "explanation": "Es «that sounds good»: «that's sounds» tendría dos verbos."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-06",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.im-beat"],
+      "prompt": "Completá: «I can't go out tonight, I'm ___. I've been working since 7 a.m.»",
+      "answer": "beat",
+      "distractors": ["beaten", "boring", "tiring"],
+      "explanation": "«I'm beat» es estar agotado; «I'm boring» significa «soy aburrido»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-07",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.reactions.no-way"],
+      "instruction": "Elegí la reacción para negarte con fuerza.",
+      "sentence": "Can I borrow your new car? — ___!",
+      "answer": "No way",
+      "distractors": ["Sounds good", "My bad", "No worries"],
+      "explanation": "Con este tono, «No way!» es «ni loco»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-08",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.honestly"],
+      "prompt": "Querés dar tu opinión sincera sobre una serie. ¿Cómo empezás?",
+      "answer": "Honestly, it was a bit boring.",
+      "distractors": [
+        "Sincerely, it was a bit boring.",
+        "Honestly, it was a bit bored.",
+        "In true, it was a bit boring."
+      ],
+      "explanation": "«Honestly» para opinar, y «boring» para algo que aburre («bored» es cómo te sentís vos)."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-09",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.my-bad"],
+      "prompt": "¿En cuál situación queda bien decir «My bad»?",
+      "answer": "Te olvidaste de mandarle un archivo a un compañero.",
+      "distractors": [
+        "Un amigo te cuenta que murió su abuelo.",
+        "Chocaste el auto de tu jefe.",
+        "Tu amigo te invita a comer."
+      ],
+      "explanation": "«My bad» es para errores chicos; en algo grave suena frívolo."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-10",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.sounds-good"],
+      "instruction": "Escribí la palabra que falta para aceptar el plan.",
+      "sentence": "Movie at nine? — Sounds ___.",
+      "answer": "good",
+      "acceptedAlternatives": ["great"],
+      "explanation": "«Sounds good» (o «sounds great») es aceptar: «dale»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-11",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.im-beat"],
+      "instruction": "Completá: «estoy muerto de cansancio».",
+      "sentence": "I need to sleep. I'm ___.",
+      "answer": "beat",
+      "acceptedAlternatives": ["exhausted", "wiped", "tired"],
+      "explanation": "«I'm beat» es estar agotado; también sirven «exhausted» y «wiped»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-12",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.my-bad"],
+      "instruction": "Completá la disculpa informal.",
+      "sentence": "I forgot to text you back. My ___!",
+      "answer": "bad",
+      "explanation": "«My bad» es «fue culpa mía» para errores chicos."
+    }
+  ]
+}
