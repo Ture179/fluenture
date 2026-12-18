@@ -13,3 +13,4 @@ See [0001](0001-record-architecture-decisions.md) for the format and when to wri
 | [0007](0007-curriculum-and-intro-additions.md) | Curriculum structure and lesson intro additions | Accepted                               |
 | [0008](0008-situation-lessons.md)              | Situation lessons                               | Accepted                               |
 | [0009](0009-local-answer-event-log.md)         | Local answer event log                          | Accepted                               |
+| [0010](0010-mastery-and-spaced-repetition.md)  | Mastery levels and spaced repetition            | Accepted                               |

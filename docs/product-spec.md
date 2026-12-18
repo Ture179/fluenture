@@ -205,7 +205,7 @@ XP, leagues, hearts or lives, gems, social features, payments.
 
 ## 14. Open questions
 
-- Spaced repetition algorithm (SM-2 variant vs alternatives) and how it combines with adaptive difficulty.
+- ~~Spaced repetition algorithm~~: decided in ADR 0010 (Leitner-style intervals over calendar days). Still open: how it combines with adaptive difficulty.
 - Speech recognition: does it work offline, and with what accuracy?
 - Text-to-speech quality and whether to pre-generate audio.
 - Hosting for frontend, backend and database.
