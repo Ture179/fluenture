@@ -127,7 +127,9 @@
     }
   },
   "situation": {
-    "comingSoon": "La charla de esta sección llega pronto.",
+    "conversation": "Conversación",
+    "you": "Vos",
+    "close": "Salir de la situación",
     "back": "Volver a la sección"
   }
 }
