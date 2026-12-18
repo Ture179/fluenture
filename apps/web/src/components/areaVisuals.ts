@@ -1,4 +1,4 @@
-import type { Area } from '@fluenture/content-schema';
+import type { Area } from '@fluenture/content-schema/areas';
 
 import type { IconName } from './Icon';
 
@@ -9,6 +9,8 @@ import type { IconName } from './Icon';
 
 export interface AreaPalette {
   tile: string;
+  /** Full-width header of the area and lesson screens. */
+  header: string;
   shape: string;
   meta: string;
 }
@@ -16,11 +18,13 @@ export interface AreaPalette {
 const PALETTES = {
   expressions: {
     tile: 'border-area-expressions border-b-area-expressions-strong bg-area-expressions text-white',
+    header: 'bg-area-expressions',
     shape: 'bg-area-expressions-shape',
     meta: 'text-area-expressions-soft',
   },
   'verb-tenses': {
     tile: 'border-area-verb-tenses border-b-area-verb-tenses-strong bg-area-verb-tenses text-white',
+    header: 'bg-area-verb-tenses',
     shape: 'bg-area-verb-tenses-shape',
     meta: 'text-area-verb-tenses-soft',
   },
@@ -28,6 +32,7 @@ const PALETTES = {
 
 export const SOON_PALETTE: AreaPalette = {
   tile: 'border-soon-border border-b-soon-strong bg-soon text-text',
+  header: 'bg-primary',
   shape: 'bg-soon-shape',
   meta: 'text-muted',
 };

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { normalizeAnswer } from '../src/rules/lesson-rules.ts';
 import type { Exercise, Lesson } from '../src/schema.ts';
 import { validateContent, validateLessonFile, type ContentFile } from '../src/validate.ts';
-import { LESSON_FILE, toFile, validLesson } from './fixtures.ts';
+import { LESSON_FILE, SECTION_PATH, toFile, validLesson, validSection } from './fixtures.ts';
 
 function issuesOf(lesson: unknown, file = LESSON_FILE) {
   return validateLessonFile(toFile(lesson, file)).issues;
@@ -173,6 +173,7 @@ describe('validateContent', () => {
     const first = validLesson();
     const second = { ...validLesson(), id: 'en.test.lesson-2' };
     const { issues } = validateContent([
+      toFile(validSection(), SECTION_PATH),
       toFile(first),
       toFile(second, 'en/verb-tenses/test-section/lesson-2.json'),
     ]);

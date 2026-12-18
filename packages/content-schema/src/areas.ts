@@ -1,0 +1,18 @@
+/**
+ * Areas of the app (spec section 3), in display order. Plain data without Zod, so the
+ * web app can import it (`@fluenture/content-schema/areas`) without bundling the validator.
+ */
+export const AREAS = [
+  'expressions',
+  'verb-tenses',
+  'sentence-structure',
+  'pronunciation',
+  'reading',
+  'listening',
+  'writing',
+] as const;
+
+export type Area = (typeof AREAS)[number];
+
+/** File name of the section metadata inside each section folder. */
+export const SECTION_FILE = '_section.json';

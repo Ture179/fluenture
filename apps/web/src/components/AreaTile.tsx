@@ -1,4 +1,4 @@
-import type { Area } from '@fluenture/content-schema';
+import type { Area } from '@fluenture/content-schema/areas';
 import { createLink } from '@tanstack/react-router';
 import type { AnchorHTMLAttributes, Ref } from 'react';
 

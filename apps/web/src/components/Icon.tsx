@@ -17,6 +17,7 @@ const ICON_PATHS = {
   progress: 'M5 20V11M12 20V5M19 20v-6',
   profile: 'M12 4a4 4 0 1 0 0.01 0zM4 21c1-4 4-6 8-6s7 2 8 6',
   back: 'M15 5l-7 7 7 7',
+  chevron: 'M9 6l6 6-6 6',
   next: 'M5 12h14M13 6l6 6-6 6',
   close: 'M6 6l12 12M18 6L6 18',
   // Feedback and lesson

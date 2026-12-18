@@ -104,6 +104,20 @@ export function validLesson(): Lesson {
   };
 }
 
+export const SECTION_PATH = 'en/verb-tenses/test-section/_section.json';
+
+export function validSection(overrides: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    id: 'test-section',
+    language: 'en',
+    area: 'verb-tenses',
+    title: 'Test section',
+    order: 1,
+    ...overrides,
+  };
+}
+
 export function toFile(lesson: unknown, file = LESSON_FILE): ContentFile {
   return { file, text: JSON.stringify(lesson) };
 }

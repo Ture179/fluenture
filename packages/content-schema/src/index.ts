@@ -1,3 +1,4 @@
+export * from './areas.ts';
 export * from './schema.ts';
 export * from './validate.ts';
 export * from './rules/lesson-rules.ts';

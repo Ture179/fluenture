@@ -1,7 +1,8 @@
 import { introRules } from './rules/intro-rules.ts';
 import { lessonRules } from './rules/lesson-rules.ts';
 import { issue, type ContentIssue } from './rules/types.ts';
-import { lessonSchema, type Lesson } from './schema.ts';
+import { SECTION_FILE } from './areas.ts';
+import { lessonSchema, sectionSchema, type Lesson, type Section } from './schema.ts';
 
 /** A content file already read from disk. `file` is relative to the content root, with "/" separators. */
 export interface ContentFile {
@@ -11,7 +12,20 @@ export interface ContentFile {
 
 export interface ValidationResult {
   lessons: Lesson[];
+  sections: Section[];
   issues: ContentIssue[];
+}
+
+function parseJson(file: string, text: string): { json?: unknown; issues: ContentIssue[] } {
+  try {
+    return { json: JSON.parse(text) as unknown, issues: [] };
+  } catch (error) {
+    return { issues: [issue(file, [], `invalid JSON: ${(error as Error).message}`)] };
+  }
+}
+
+export function isSectionFile(file: string): boolean {
+  return file.split('/').at(-1) === SECTION_FILE;
 }
 
 /**
@@ -45,12 +59,8 @@ export function validateLessonFile({ file, text }: ContentFile): {
   lesson?: Lesson;
   issues: ContentIssue[];
 } {
-  let json: unknown;
-  try {
-    json = JSON.parse(text);
-  } catch (error) {
-    return { issues: [issue(file, [], `invalid JSON: ${(error as Error).message}`)] };
-  }
+  const { json, issues: jsonIssues } = parseJson(file, text);
+  if (jsonIssues.length > 0) return { issues: jsonIssues };
 
   const parsed = lessonSchema.safeParse(json);
   if (!parsed.success) {
@@ -68,6 +78,48 @@ export function validateLessonFile({ file, text }: ContentFile): {
     ...introRules.flatMap((rule) => rule(lesson, file)),
   ];
   return { lesson, issues };
+}
+
+/** Parses and validates one section file (ADR 0006). Its folder must match its fields. */
+export function validateSectionFile({ file, text }: ContentFile): {
+  section?: Section;
+  issues: ContentIssue[];
+} {
+  const { json, issues: jsonIssues } = parseJson(file, text);
+  if (jsonIssues.length > 0) return { issues: jsonIssues };
+
+  const parsed = sectionSchema.safeParse(json);
+  if (!parsed.success) {
+    return {
+      issues: parsed.error.issues.map((zodIssue) =>
+        issue(file, zodIssue.path.map(String), zodIssue.message),
+      ),
+    };
+  }
+
+  const section = parsed.data;
+  const parts = file.split('/');
+  if (parts.length !== 4) {
+    return {
+      issues: [
+        issue(file, [], `section files must live at <language>/<area>/<section>/${SECTION_FILE}`),
+      ],
+    };
+  }
+  const [language, area, folder] = parts;
+  const issues: ContentIssue[] = [];
+  if (language !== section.language) {
+    issues.push(
+      issue(file, ['language'], `is "${section.language}" but the folder is "${String(language)}"`),
+    );
+  }
+  if (area !== section.area) {
+    issues.push(issue(file, ['area'], `is "${section.area}" but the folder is "${String(area)}"`));
+  }
+  if (folder !== section.id) {
+    issues.push(issue(file, ['id'], `is "${section.id}" but the folder is "${String(folder)}"`));
+  }
+  return { section, issues };
 }
 
 /** Ids are referenced by the answer event log, so they must be unique across all content. */
@@ -94,15 +146,75 @@ function checkUniqueIds(lessons: { lesson: Lesson; file: string }[]): ContentIss
   return issues;
 }
 
+const sectionKey = (language: string, area: string, section: string) =>
+  `${language}/${area}/${section}`;
+
+/**
+ * Sections and lessons fit together: every lesson's folder has a section file, every
+ * section has lessons, and sections of the same area have different orders.
+ */
+function checkSections(
+  sections: { section: Section; file: string }[],
+  lessons: { lesson: Lesson; file: string }[],
+): ContentIssue[] {
+  const issues: ContentIssue[] = [];
+  const known = new Set(
+    sections.map(({ section }) => sectionKey(section.language, section.area, section.id)),
+  );
+  const withLessons = new Set<string>();
+
+  for (const { lesson, file } of lessons) {
+    const key = sectionKey(lesson.language, lesson.area, lesson.section);
+    withLessons.add(key);
+    if (!known.has(key)) {
+      issues.push(
+        issue(
+          file,
+          ['section'],
+          `section "${lesson.section}" has no ${SECTION_FILE} in its folder`,
+        ),
+      );
+    }
+  }
+
+  const orders = new Map<string, string>();
+  for (const { section, file } of sections) {
+    if (!withLessons.has(sectionKey(section.language, section.area, section.id))) {
+      issues.push(issue(file, [], `section "${section.id}" has no lessons`));
+    }
+    const orderKey = `${section.language}/${section.area}#${String(section.order)}`;
+    const previous = orders.get(orderKey);
+    if (previous === undefined) {
+      orders.set(orderKey, file);
+    } else {
+      issues.push(
+        issue(file, ['order'], `order ${String(section.order)} is already used in ${previous}`),
+      );
+    }
+  }
+  return issues;
+}
+
 /** Validates a whole content tree: every file on its own, then rules across files. */
 export function validateContent(files: ContentFile[]): ValidationResult {
-  const valid: { lesson: Lesson; file: string }[] = [];
+  const lessons: { lesson: Lesson; file: string }[] = [];
+  const sections: { section: Section; file: string }[] = [];
   const issues: ContentIssue[] = [];
   for (const contentFile of files) {
-    const result = validateLessonFile(contentFile);
-    issues.push(...result.issues);
-    if (result.lesson) valid.push({ lesson: result.lesson, file: contentFile.file });
+    if (isSectionFile(contentFile.file)) {
+      const result = validateSectionFile(contentFile);
+      issues.push(...result.issues);
+      if (result.section) sections.push({ section: result.section, file: contentFile.file });
+    } else {
+      const result = validateLessonFile(contentFile);
+      issues.push(...result.issues);
+      if (result.lesson) lessons.push({ lesson: result.lesson, file: contentFile.file });
+    }
   }
-  issues.push(...checkUniqueIds(valid));
-  return { lessons: valid.map((v) => v.lesson), issues };
+  issues.push(...checkUniqueIds(lessons), ...checkSections(sections, lessons));
+  return {
+    lessons: lessons.map((v) => v.lesson),
+    sections: sections.map((v) => v.section),
+    issues,
+  };
 }

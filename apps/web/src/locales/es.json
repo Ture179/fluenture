@@ -4,7 +4,13 @@
   },
   "home": {
     "title": "Hola de nuevo",
-    "tagline": "Primero entendés, después practicás."
+    "tagline": "Primero entendés, después practicás.",
+    "welcomeTitle": "Elegí un área para empezar",
+    "welcomeText": "Cada lección te explica todo antes de practicar.",
+    "areasHeading": "Áreas",
+    "sectionCount_one": "{{count}} sección",
+    "sectionCount_other": "{{count}} secciones",
+    "empty": "Todavía no hay contenido para estudiar."
   },
   "nav": {
     "label": "Principal",
@@ -14,7 +20,8 @@
     "profile": "Perfil"
   },
   "common": {
-    "soon": "Próximamente"
+    "soon": "Próximamente",
+    "back": "Volver"
   },
   "review": {
     "title": "Repaso"
@@ -37,5 +44,24 @@
   "notFound": {
     "title": "No encontramos esta página",
     "back": "Volver al inicio"
+  },
+  "areas": {
+    "expressions": "Expresiones",
+    "verb-tenses": "Tiempos verbales",
+    "sentence-structure": "Oraciones",
+    "pronunciation": "Pronunciación",
+    "reading": "Lectura",
+    "listening": "Escucha",
+    "writing": "Escritura"
+  },
+  "area": {
+    "back": "Volver al inicio",
+    "sectionsHeading": "Secciones",
+    "lessonCount_one": "{{count}} lección",
+    "lessonCount_other": "{{count}} lecciones"
+  },
+  "section": {
+    "back": "Volver al área",
+    "comingSoon": "La intro y la práctica de esta sección llegan pronto."
   }
 }
