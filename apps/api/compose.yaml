@@ -1,0 +1,13 @@
+# Local development database. Started automatically by `./gradlew bootRun`
+# through spring-boot-docker-compose. These credentials are for local use only.
+services:
+  postgres:
+    image: 'postgres:18-alpine'
+    environment:
+      - 'POSTGRES_DB=fluenture'
+      - 'POSTGRES_USER=fluenture'
+      - 'POSTGRES_PASSWORD=fluenture'
+    ports:
+      # Random host port: avoids clashing with a local PostgreSQL on 5432.
+      # Spring Boot discovers the mapped port. To find it: docker compose port postgres 5432
+      - '5432'

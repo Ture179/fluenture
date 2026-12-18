@@ -76,7 +76,7 @@ A change is done when:
 
 ## Commands
 
-Requirements: Node.js 24 (see `.nvmrc`, at least 24.15) and pnpm (version in `packageManager` of the root `package.json`). Run from the repo root.
+Requirements: Node.js 24 (see `.nvmrc`, at least 24.15), pnpm (version in `packageManager` of the root `package.json`) and Docker running (API dev database and tests). JS commands run from the repo root; API commands from `apps/api`.
 
 ```
 # setup
@@ -94,7 +94,12 @@ pnpm --filter @fluenture/web test             # vitest run
 pnpm --filter @fluenture/web build
 pnpm --filter @fluenture/web check:pwa        # after build: manifest, icons, service worker
 
-# api
+# api (apps/api)
+./gradlew bootRun          # starts PostgreSQL via compose.yaml, runs migrations, serves :8080
+./gradlew test             # integration tests against PostgreSQL in Testcontainers
+./gradlew spotlessApply    # format Java and Gradle files
+./gradlew build            # what CI runs: compile, format check, tests
+
 # content validation
 # e2e
 ```
