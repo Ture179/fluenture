@@ -52,7 +52,14 @@
     "times_other": "{{count}} veces",
     "noErrors": "No tenés errores en este período.",
     "practice": "Practicar",
-    "practiceItem": "Practicar {{item}}"
+    "practiceItem": "Practicar {{item}}",
+    "areasHeading": "Por área",
+    "mastered_one": "{{count}} de {{total}} dominada",
+    "mastered_other": "{{count}} de {{total}} dominadas",
+    "known_one": "{{count}} conocida",
+    "known_other": "{{count}} conocidas",
+    "learning": "{{count}} aprendiendo",
+    "notStarted": "{{count}} sin empezar"
   },
   "streak": {
     "label_one": "Racha: {{count}} día seguido",

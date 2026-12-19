@@ -41,7 +41,8 @@ describe('Error log in the Progress tab', () => {
   it('shows recurring confusions with their count and a link to practice them', async () => {
     await renderWith([wrong('since', 1), wrong('since', 2), wrong('since', 3), wrong('during', 1)]);
 
-    const list = await screen.findByRole('list');
+    const errors = await screen.findByRole('region', { name: es.progress.errorsHeading });
+    const list = within(errors).getByRole('list');
     const rows = within(list).getAllByRole('listitem');
     const [first] = rows;
     if (!first) throw new Error('no rows');
@@ -77,5 +78,18 @@ describe('Streak in the Progress tab', () => {
 
     expect(await screen.findByRole('heading', { name: '1 día seguido' })).toBeInTheDocument();
     expect(screen.getByText(es.streak.keepItUp)).toBeInTheDocument();
+  });
+});
+
+describe('Progress per area', () => {
+  it('shows how many items of each area are mastered, in progress and not started', async () => {
+    await renderWith([wrong('since', 1)]);
+
+    const row = (await screen.findByRole('heading', { name: es.areas['verb-tenses'] })).closest(
+      'li',
+    );
+    if (!row) throw new Error('area row not found');
+    expect(row).toHaveTextContent('0 de 4 dominadas');
+    expect(row).toHaveTextContent('0 conocidas · 1 aprendiendo · 3 sin empezar');
   });
 });
