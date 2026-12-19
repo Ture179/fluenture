@@ -33,10 +33,20 @@ function watchContent(): Plugin {
   };
 }
 
+/** The API runs on :8080 (apps/api); the app calls it on its own origin (ADR 0011). */
+const API_PROXY = { '/api': 'http://localhost:8080' };
+
 export default defineConfig({
+  server: { proxy: API_PROXY },
+  preview: { proxy: API_PROXY },
   plugins: [
     // Generates src/routeTree.gen.ts from src/routes. Must run before the React plugin.
-    tanstackRouter({ target: 'react', autoCodeSplitting: true }),
+    tanstackRouter({
+      target: 'react',
+      autoCodeSplitting: true,
+      // Component tests live next to the routes they test.
+      routeFileIgnorePattern: '\\.test\\.tsx?$',
+    }),
     react(),
     tailwindcss(),
     watchContent(),
@@ -65,6 +75,8 @@ export default defineConfig({
         // Precache the app shell so it opens without connection.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: '/index.html',
+        // API calls must reach the network, never the app shell.
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

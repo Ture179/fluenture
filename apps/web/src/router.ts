@@ -2,6 +2,7 @@ import { createRouter, type RouterHistory } from '@tanstack/react-router';
 
 import type { Lesson, Situation } from '@fluenture/content-schema';
 
+import type { AuthClient } from './account/auth';
 import type { Catalog } from './content/catalog';
 import type { EventStore } from './storage/eventStore';
 import { routeTree } from './routeTree.gen';
@@ -13,6 +14,8 @@ export interface RouterContext {
   situations: ReadonlyMap<string, Situation>;
   /** Where answer events are saved (IndexedDB in the app, in memory in tests). */
   events: EventStore;
+  /** The account on this device and the API calls to change it. */
+  auth: AuthClient;
 }
 
 export function createAppRouter(context: RouterContext, history?: RouterHistory) {
