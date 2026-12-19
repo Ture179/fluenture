@@ -5,6 +5,7 @@ import type { Lesson, Situation } from '@fluenture/content-schema';
 import type { AuthClient } from './account/auth';
 import type { Catalog } from './content/catalog';
 import type { EventStore } from './storage/eventStore';
+import type { SyncClient } from './sync/syncer';
 import { routeTree } from './routeTree.gen';
 
 /** Passed to every route. Tests provide their own catalog instead of the real content. */
@@ -16,6 +17,8 @@ export interface RouterContext {
   events: EventStore;
   /** The account on this device and the API calls to change it. */
   auth: AuthClient;
+  /** Sync state of the answer log with the account. */
+  sync: SyncClient;
 }
 
 export function createAppRouter(context: RouterContext, history?: RouterHistory) {

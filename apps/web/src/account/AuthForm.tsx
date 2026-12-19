@@ -32,7 +32,7 @@ function validate(email: string, password: string, mode: Mode): FieldErrors {
 /** Sign up and log in share one form; only texts and the API call change. */
 export function AuthForm({ mode }: { mode: Mode }) {
   const { t } = useTranslation();
-  const { auth } = useRouteContext({ from: '__root__' });
+  const { auth, sync } = useRouteContext({ from: '__root__' });
   const navigate = useNavigate();
   const id = useId();
   const [email, setEmail] = useState('');
@@ -58,6 +58,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
     setSending(true);
     try {
       await (mode === 'signup' ? auth.register(email, password) : auth.logIn(email, password));
+      // Upload what is on this device and bring what the account has elsewhere.
+      void sync.run();
       await navigate({ to: '/' });
     } catch (error) {
       const code = error instanceof ApiError ? error.code : 'unknown';

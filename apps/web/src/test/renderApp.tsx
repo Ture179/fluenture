@@ -7,6 +7,7 @@ import { createMemoryAuthClient, type AuthClient } from '../account/auth';
 import type { Catalog } from '../content/catalog';
 import { createAppRouter } from '../router';
 import { createMemoryEventStore, type EventStore } from '../storage/eventStore';
+import { createIdleSyncClient, type SyncClient } from '../sync/syncer';
 import { ThemeProvider } from '../theme/ThemeProvider';
 import { testCatalog, testLessons, testSituations } from './catalogFixture';
 
@@ -21,9 +22,10 @@ export function renderApp(
   events: EventStore = createMemoryEventStore(),
   // Screens are tested signed in unless a test passes its own client.
   auth: AuthClient = createMemoryAuthClient(TEST_ACCOUNT),
+  sync: SyncClient = createIdleSyncClient(),
 ) {
   const router = createAppRouter(
-    { catalog, lessons, situations, events, auth },
+    { catalog, lessons, situations, events, auth, sync },
     createMemoryHistory({ initialEntries: [path] }),
   );
   const result = render(
