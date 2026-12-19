@@ -61,7 +61,7 @@ export default defineConfig({
       },
       workbox: {
         // Precache the app shell so it opens without connection.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: '/index.html',
       },
     }),

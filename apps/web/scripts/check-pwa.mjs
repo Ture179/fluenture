@@ -31,6 +31,20 @@ if (!existsSync(swPath)) {
   errors.push('the service worker does not precache any .woff2 font');
 }
 
+if (existsSync(swPath)) {
+  // Workbox refuses to install when one URL is listed twice with different revisions,
+  // which silently breaks offline use.
+  const urls = [...readFileSync(swPath, 'utf8').matchAll(/\{url:"([^"]+)",revision:/g)].map(
+    (match) => match[1],
+  );
+  const duplicates = urls.filter((url, index) => urls.indexOf(url) !== index);
+  if (duplicates.length > 0) {
+    errors.push(
+      `the service worker precaches some URLs twice: ${[...new Set(duplicates)].join(', ')}`,
+    );
+  }
+}
+
 const html = existsSync(join(dist, 'index.html'))
   ? readFileSync(join(dist, 'index.html'), 'utf8')
   : '';

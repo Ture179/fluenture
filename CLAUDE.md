@@ -117,7 +117,9 @@ pnpm --filter @fluenture/content-schema test        # unit tests of the validato
 
 # lesson engine (packages/lesson-engine)
 pnpm --filter @fluenture/lesson-engine test         # answer evaluation and session composition
-# e2e
+
+# e2e (Playwright, against the production build; locally it uses the installed Chrome)
+pnpm --filter @fluenture/web build && pnpm --filter @fluenture/web e2e
 ```
 
 CI: `.github/workflows/ci.yml`. The only required check on `main` is `ci-ok`, which aggregates every job. When adding a new area, add a paths filter and a job, and list the job in `ci-ok.needs`.

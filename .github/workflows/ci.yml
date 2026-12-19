@@ -84,6 +84,10 @@ jobs:
         run: pnpm --filter @fluenture/web build
       - name: PWA check
         run: pnpm --filter @fluenture/web check:pwa
+      - name: Install browser for end-to-end tests
+        run: pnpm --filter @fluenture/web exec playwright install --with-deps chromium
+      - name: End-to-end tests (offline flow)
+        run: pnpm --filter @fluenture/web e2e
 
   api:
     needs: changes
