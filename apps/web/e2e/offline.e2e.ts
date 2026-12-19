@@ -32,6 +32,11 @@ async function answerUntilSummary(page: Page) {
       await page.getByRole('group', { name: 'Opciones' }).getByRole('button').first().click();
     }
     await check.click();
+    if (step === 0) {
+      // Claude needs internet: the question is copied for later instead.
+      await page.getByRole('button', { name: 'Tengo una duda' }).click();
+      await expect(page.getByText(/Sin conexión no podemos abrir Claude/)).toBeVisible();
+    }
     await page.getByRole('button', { name: 'Continuar' }).click();
   }
   await expect(summary).toBeVisible();

@@ -181,6 +181,7 @@
     "nearMiss": "Casi: se escribe {{answer}}",
     "askClaude": "Tengo una duda",
     "askClaudeDone": "Copiamos el ejercicio y abrimos Claude en otra pestaña.",
+    "askClaudeOffline": "Sin conexión no podemos abrir Claude. Copiamos tu duda: pegala en Claude cuando vuelvas a tener internet.",
     "askClaudeQuestion": "Estoy practicando inglés y tengo una duda con este ejercicio.\n\nEjercicio: {{exercise}}\nMi respuesta: {{given}}\nRespuesta correcta: {{expected}}\nExplicación de la app: {{explanation}}\n\n¿Me lo explicás mejor, con otros ejemplos?",
     "backToSection": "Volver a la sección",
     "empty": "Esta lección todavía no tiene ejercicios.",

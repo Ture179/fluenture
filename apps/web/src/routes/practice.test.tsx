@@ -181,6 +181,24 @@ describe('Practice', () => {
     expect(screen.getByText(es.practice.askClaudeDone)).toBeInTheDocument();
   });
 
+  it('only copies the question when there is no connection', async () => {
+    const user = userEvent.setup();
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    renderApp(PRACTICE_PATH);
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+
+    await screen.findByText("I've lived here ___ three years.");
+    await user.click(options().getByRole('button', { name: 'since' }));
+    await user.click(check());
+    await user.click(await screen.findByRole('button', { name: es.practice.askClaude }));
+
+    expect(writeText).toHaveBeenCalledOnce();
+    expect(open).not.toHaveBeenCalled();
+    expect(screen.getByText(es.practice.askClaudeOffline)).toBeInTheDocument();
+  });
+
   it('saves every checked answer to the event log', async () => {
     const user = userEvent.setup();
     const { events } = renderApp(PRACTICE_PATH);

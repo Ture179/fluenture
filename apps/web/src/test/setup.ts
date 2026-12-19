@@ -30,4 +30,5 @@ afterEach(() => {
   document.documentElement.className = '';
   document.documentElement.removeAttribute('style');
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
