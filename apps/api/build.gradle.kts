@@ -46,6 +46,11 @@ tasks.withType<JavaCompile> {
     options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror", "-parameters"))
 }
 
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+    // Local development: emails (password reset links) are written to build/dev-emails.
+    environment("FLUENTURE_EMAIL_PROVIDER", "file")
+}
+
 tasks.withType<Test> {
     useJUnitPlatform()
 }
