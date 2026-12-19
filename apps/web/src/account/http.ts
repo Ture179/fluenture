@@ -77,6 +77,26 @@ export async function apiGet<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+/** GET a file to download, such as the data export. */
+export async function apiDownload(path: string): Promise<Blob> {
+  const response = await send(path, { method: 'GET' });
+  if (!response.ok) throw await toError(response);
+  return response.blob();
+}
+
+export async function apiDelete(path: string, body: unknown): Promise<void> {
+  const response = await send(path, {
+    method: 'DELETE',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      'X-XSRF-TOKEN': await csrfToken(),
+    },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw await toError(response);
+}
+
 /** POST with a JSON body. Returns the parsed body, or undefined for an empty response. */
 export async function apiPost<T>(path: string, body?: unknown): Promise<T | undefined> {
   const response = await send(path, {

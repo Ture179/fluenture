@@ -29,6 +29,26 @@ public class UserRepository {
                 .optional();
     }
 
+    public Optional<StoredUser> findById(UUID id) {
+        return jdbc.sql("SELECT id, email, password_hash FROM users WHERE id = :id")
+                .param("id", id)
+                .query(StoredUser.class)
+                .optional();
+    }
+
+    /** Deletes the user; sessions and answer events go with it (ON DELETE CASCADE). */
+    public void delete(UUID id) {
+        jdbc.sql("DELETE FROM users WHERE id = :id").param("id", id).update();
+    }
+
+    public java.time.Instant createdAt(UUID id) {
+        return jdbc.sql("SELECT created_at FROM users WHERE id = :id")
+                .param("id", id)
+                .query(java.time.OffsetDateTime.class)
+                .single()
+                .toInstant();
+    }
+
     /** Inserts a user, or returns empty when the email is already registered. */
     public Optional<Account> insert(String email, String passwordHash) {
         try {

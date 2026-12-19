@@ -148,6 +148,17 @@
     "stay": "Seguir conectado",
     "logOutAnyway": "Cerrar sesión igual"
   },
+  "myData": {
+    "title": "Tus datos",
+    "download": "Descargar mis datos",
+    "delete": "Eliminar mi cuenta",
+    "deleteWarning": "Se borran tu cuenta y todas tus respuestas, en el servidor y en este dispositivo. No se puede deshacer.",
+    "confirmPassword": "Escribí tu contraseña para confirmar",
+    "deleteForever": "Eliminar para siempre",
+    "cancel": "Cancelar",
+    "wrongPassword": "La contraseña no es correcta.",
+    "offline": "Necesitás conexión para esto."
+  },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."
   },
