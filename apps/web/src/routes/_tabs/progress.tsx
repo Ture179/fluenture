@@ -1,20 +1,26 @@
+import { computeStreak, localDayOf } from '@fluenture/lesson-engine';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ButtonLink } from '../../components/Button';
+import { Icon } from '../../components/Icon';
 import { findConfusions } from '../../practice/errorLog';
 
 const RANGES = [7, 30] as const;
 
 export const Route = createFileRoute('/_tabs/progress')({
-  loader: async ({ context }) => ({ answers: await context.events.all(), now: Date.now() }),
+  loader: async ({ context }) => {
+    const answers = await context.events.all();
+    const now = Date.now();
+    return { answers, now, streak: computeStreak(answers, localDayOf(now)) };
+  },
   component: ProgressPage,
 });
 
 function ProgressPage() {
   const { t } = useTranslation();
-  const { answers, now } = Route.useLoaderData();
+  const { answers, now, streak } = Route.useLoaderData();
   const { lessons } = Route.useRouteContext();
   const [days, setDays] = useState<(typeof RANGES)[number]>(7);
 
@@ -26,6 +32,25 @@ function ProgressPage() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="m-0 text-[26px] leading-tight font-black">{t('progress.title')}</h1>
+
+      <section
+        aria-labelledby="streak-heading"
+        className="flex items-center gap-4 rounded-3xl bg-streak p-5 text-streak-text"
+      >
+        <span className="flex size-12 flex-none items-center justify-center rounded-full bg-bg">
+          <Icon name="streak" />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <h2 id="streak-heading" className="m-0 text-xl leading-tight font-black">
+            {t('streak.days', { count: streak.current })}
+          </h2>
+          <p className="m-0 text-sm leading-5 font-bold">
+            {streak.current > 0 && !streak.studiedToday
+              ? t('streak.keepItUp')
+              : t('streak.best', { count: streak.best })}
+          </p>
+        </div>
+      </section>
 
       <section aria-labelledby="errors-heading" className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">

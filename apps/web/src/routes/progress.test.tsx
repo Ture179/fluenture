@@ -63,3 +63,19 @@ describe('Error log in the Progress tab', () => {
     expect(screen.getByText('Elegiste «since» cuando era «for»')).toBeInTheDocument();
   });
 });
+
+describe('Streak in the Progress tab', () => {
+  it('shows a broken streak as 0 and keeps the best one', async () => {
+    await renderWith([wrong('since', 7), wrong('since', 6), wrong('since', 5), wrong('since', 3)]);
+
+    expect(await screen.findByRole('heading', { name: '0 días seguidos' })).toBeInTheDocument();
+    expect(screen.getByText('Tu mejor racha: 3 días')).toBeInTheDocument();
+  });
+
+  it('asks to practice today when the streak is still alive', async () => {
+    await renderWith([wrong('since', 1)]);
+
+    expect(await screen.findByRole('heading', { name: '1 día seguido' })).toBeInTheDocument();
+    expect(screen.getByText(es.streak.keepItUp)).toBeInTheDocument();
+  });
+});
