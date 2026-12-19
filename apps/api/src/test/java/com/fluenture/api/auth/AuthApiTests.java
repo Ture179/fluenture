@@ -86,6 +86,17 @@ class AuthApiTests {
     }
 
     @Test
+    void handsOutACsrfTokenWithoutASession() throws Exception {
+        HttpResponse<String> response = http.send(
+                HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/csrf"))
+                        .build(),
+                HttpResponse.BodyHandlers.ofString());
+
+        assertThat(response.statusCode()).isEqualTo(204);
+        assertThat(response.headers().allValues("Set-Cookie")).anyMatch(value -> value.startsWith("XSRF-TOKEN="));
+    }
+
+    @Test
     void rejectsAPostWithoutTheCsrfToken() throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/login"))
                 .header("Content-Type", "application/json")

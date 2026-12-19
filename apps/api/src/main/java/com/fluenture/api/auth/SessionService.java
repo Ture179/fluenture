@@ -35,9 +35,7 @@ public class SessionService {
 
     /** Starts a session and returns the cookie that carries its token. */
     public ResponseCookie start(UUID userId) {
-        byte[] bytes = new byte[TOKEN_BYTES];
-        random.nextBytes(bytes);
-        String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        String token = newToken();
         Instant now = clock.instant();
         sessions.create(userId, hash(token), now, now.plus(properties.timeToLive()));
         return cookie(token, properties.timeToLive());
@@ -71,6 +69,13 @@ public class SessionService {
                 .path("/api")
                 .maxAge(maxAge)
                 .build();
+    }
+
+    /** A new random token, URL-safe: used for sessions and reset links. */
+    String newToken() {
+        byte[] bytes = new byte[TOKEN_BYTES];
+        random.nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
     static byte[] hash(String token) {

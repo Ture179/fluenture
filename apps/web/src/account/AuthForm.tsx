@@ -148,6 +148,15 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </p>
         </div>
 
+        {mode === 'login' ? (
+          <Link
+            to="/forgot-password"
+            className="-mt-2 w-fit text-sm font-extrabold text-nav-active no-underline"
+          >
+            {t('auth.forgot.link')}
+          </Link>
+        ) : null}
+
         {formError ? (
           <p
             role="alert"
