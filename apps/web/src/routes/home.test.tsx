@@ -2,7 +2,28 @@ import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import es from '../locales/es.json';
+import type { AnswerRecord } from '../practice/practiceState';
+import { createMemoryEventStore } from '../storage/eventStore';
+import { testCatalog, testLessons, testSituations } from '../test/catalogFixture';
 import { renderApp } from '../test/renderApp';
+
+const DAY = 86_400_000;
+
+function answeredDaysAgo(daysAgo: number): AnswerRecord {
+  return {
+    lessonId: 'en.test.for-since',
+    language: 'en',
+    exerciseId: 'en.test.for-since.ex-01',
+    exerciseType: 'multiple-choice',
+    phase: 'recognize',
+    itemIds: ['en.test.for'],
+    response: 'for',
+    correct: true,
+    nearMiss: false,
+    answeredAt: Date.now() - daysAgo * DAY,
+    responseTimeMs: 1000,
+  };
+}
 
 describe('Home screen', () => {
   it('shows areas with content as links with their number of sections', async () => {
@@ -29,5 +50,13 @@ describe('Home screen', () => {
     await screen.findByRole('heading', { name: es.home.areasHeading });
     const names = Object.values(es.areas);
     for (const name of names) expect(screen.getByText(name)).toBeInTheDocument();
+  });
+
+  it('shows the streak, alive today when yesterday counted', async () => {
+    const events = createMemoryEventStore();
+    for (const daysAgo of [1, 2]) await events.append(answeredDaysAgo(daysAgo));
+    renderApp('/', testCatalog, testLessons, testSituations, events);
+
+    expect(await screen.findByRole('img', { name: 'Racha: 2 días seguidos' })).toBeInTheDocument();
   });
 });
