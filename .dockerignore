@@ -1,0 +1,13 @@
+# Only sources go into the image build; dependencies and outputs are rebuilt inside.
+**/node_modules
+**/dist
+**/dev-dist
+**/build
+**/.gradle
+**/test-results
+**/playwright-report
+.git
+.github
+docs
+**/.env
+**/*.log

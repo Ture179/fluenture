@@ -25,6 +25,7 @@ jobs:
       api: ${{ steps.filter.outputs.api }}
       content: ${{ steps.filter.outputs.content }}
       engine: ${{ steps.filter.outputs.engine }}
+      image: ${{ steps.filter.outputs.image }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -45,6 +46,16 @@ jobs:
               - '.github/workflows/ci.yml'
             api:
               - 'apps/api/**'
+              - '.github/workflows/ci.yml'
+            # The production image bundles the web app, its content and the API (ADR 0012).
+            image:
+              - 'Dockerfile'
+              - '.dockerignore'
+              - 'render.yaml'
+              - 'apps/**'
+              - 'packages/**'
+              - 'content/**'
+              - 'pnpm-lock.yaml'
               - '.github/workflows/ci.yml'
             engine:
               - 'packages/lesson-engine/**'
@@ -149,6 +160,31 @@ jobs:
       - name: Test
         run: pnpm --filter @fluenture/lesson-engine test
 
+  # The image Render deploys must keep building and starting (ADR 0012).
+  image:
+    needs: changes
+    if: needs.changes.outputs.image == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the production image
+        run: docker build -t fluenture:ci .
+      - name: Start it against PostgreSQL and check health
+        run: |
+          docker network create ci-net
+          docker run -d --name db --network ci-net -e POSTGRES_DB=fluenture -e POSTGRES_USER=fluenture \
+            -e POSTGRES_PASSWORD=ci-only postgres:18-alpine
+          docker run -d --name app --network ci-net -p 8080:10000 --memory=512m -e PORT=10000 \
+            -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/fluenture \
+            -e SPRING_DATASOURCE_USERNAME=fluenture -e SPRING_DATASOURCE_PASSWORD=ci-only fluenture:ci
+          for i in $(seq 1 60); do
+            curl -fs localhost:8080/actuator/health | grep -q UP && break
+            sleep 2
+          done
+          curl -fs localhost:8080/actuator/health | grep -q UP || { docker logs app; exit 1; }
+          curl -fs localhost:8080/ | grep -q '<div id="root">'
+
   # Formatting covers every file (docs included), so it runs on every change.
   format:
     runs-on: ubuntu-latest
@@ -188,7 +224,7 @@ jobs:
   # Single required check for branch protection. Passes when every job that ran succeeded.
   ci-ok:
     if: always()
-    needs: [changes, format, web, api, content, engine, secrets]
+    needs: [changes, format, web, api, content, engine, image, secrets]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job failed or was cancelled

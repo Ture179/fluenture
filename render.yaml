@@ -1,0 +1,24 @@
+# Render Blueprint (ADR 0012): one free web service with the API and the web app.
+# The database is on Neon; its connection settings are entered in Render's dashboard.
+services:
+  - type: web
+    name: fluenture
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    # Deploy main only after GitHub checks (CI) pass.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: FLUENTURE_APP_URL
+        sync: false
+      - key: FLUENTURE_EMAIL_PROVIDER
+        value: none
