@@ -12,6 +12,8 @@ import { loadContent } from './content/loadContent';
 import { requestPersistentStorage } from './pwa/persistStorage';
 import { announceUpdate } from './pwa/updates';
 import { createAppRouter } from './router';
+import { httpSyncApi } from './sync/httpSyncApi';
+import { createSyncer } from './sync/syncer';
 import { createIndexedDbEventStore } from './storage/eventStore';
 import { ThemeProvider } from './theme/ThemeProvider';
 
@@ -24,11 +26,27 @@ const updateServiceWorker = registerSW({
 
 void requestPersistentStorage();
 
+const auth = createHttpAuthClient();
+const syncer = createSyncer({
+  store: createIndexedDbEventStore(),
+  api: httpSyncApi,
+  auth,
+  // Answers from other devices change mastery, reviews and progress: recompute the screens.
+  onNewEvents: () => void router.invalidate(),
+  onSignedOut: () => {
+    void auth.verify().then((valid) => {
+      if (!valid) void router.navigate({ to: '/login' });
+    });
+  },
+});
+
 const router = createAppRouter({
   ...loadContent(),
-  events: createIndexedDbEventStore(),
-  auth: createHttpAuthClient(),
+  events: syncer.trackedStore,
+  auth,
+  sync: syncer,
 });
+syncer.start();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

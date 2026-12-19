@@ -133,6 +133,21 @@
       "unknown": "Algo salió mal. Probá de nuevo."
     }
   },
+  "sync": {
+    "syncing": "Sincronizando…",
+    "upToDate": "Todo sincronizado con tu cuenta.",
+    "pending_one": "{{count}} respuesta sin sincronizar.",
+    "pending_other": "{{count}} respuestas sin sincronizar.",
+    "offline_one": "Sin conexión: {{count}} respuesta se va a sincronizar cuando vuelva internet.",
+    "offline_other": "Sin conexión: {{count}} respuestas se van a sincronizar cuando vuelva internet.",
+    "error_one": "No pudimos sincronizar {{count}} respuesta. Lo volvemos a intentar en un rato.",
+    "error_other": "No pudimos sincronizar {{count}} respuestas. Lo volvemos a intentar en un rato.",
+    "now": "Sincronizar",
+    "logOutWarning_one": "Tenés {{count}} respuesta sin sincronizar. Si cerrás sesión ahora, se pierde.",
+    "logOutWarning_other": "Tenés {{count}} respuestas sin sincronizar. Si cerrás sesión ahora, se pierden.",
+    "stay": "Seguir conectado",
+    "logOutAnyway": "Cerrar sesión igual"
+  },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."
   },
