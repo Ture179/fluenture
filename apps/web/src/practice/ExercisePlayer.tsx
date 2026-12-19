@@ -11,8 +11,9 @@ import { useTranslation } from 'react-i18next';
 import type { SessionExercise } from '@fluenture/lesson-engine';
 
 import { ChoiceOptions, type OptionState } from './ChoiceOptions';
+import { useOnline } from '../pwa/useOnline';
 import { exerciseText } from './exerciseText';
-import { FeedbackPanel } from './FeedbackPanel';
+import { FeedbackPanel, type AskedClaude } from './FeedbackPanel';
 import { FillBlankSentence } from './FillBlankSentence';
 import {
   askClaudeUrl,
@@ -48,7 +49,8 @@ export function ExercisePlayer({
   before,
 }: ExercisePlayerProps) {
   const { t } = useTranslation();
-  const [askedClaude, setAskedClaude] = useState(false);
+  const online = useOnline();
+  const [askedClaude, setAskedClaude] = useState<AskedClaude>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
 
@@ -103,7 +105,7 @@ export function ExercisePlayer({
   const onSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (canCheck(state, entry)) {
-      setAskedClaude(false);
+      setAskedClaude(null);
       dispatch({ type: 'check', now: Date.now() });
     }
   };
@@ -118,8 +120,9 @@ export function ExercisePlayer({
     // Missing outside secure contexts (plain http), even though the DOM types say otherwise.
     const clipboard = navigator.clipboard as Clipboard | undefined;
     void clipboard?.writeText(question).catch(() => undefined);
-    window.open(askClaudeUrl(question), '_blank', 'noopener,noreferrer');
-    setAskedClaude(true);
+    // Offline, the question stays in the clipboard for later instead of opening a dead page.
+    if (online) window.open(askClaudeUrl(question), '_blank', 'noopener,noreferrer');
+    setAskedClaude(online ? 'opened' : 'copied');
   };
 
   const Heading = headingLevel;
@@ -180,7 +183,7 @@ export function ExercisePlayer({
             evaluation={state.evaluation}
             explanation={exercise.explanation}
             onContinue={() => {
-              setAskedClaude(false);
+              setAskedClaude(null);
               dispatch({ type: 'next', now: Date.now() });
             }}
             onAskClaude={onAskClaude}

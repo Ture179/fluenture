@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { useOnline } from '../pwa/useOnline';
 import { pickVoice } from './speech';
 
 function synthesis(): SpeechSynthesis | undefined {
@@ -13,8 +14,9 @@ function synthesis(): SpeechSynthesis | undefined {
  * no voice for it, so callers hide the audio buttons instead of offering a broken action.
  */
 export function useSpeech(language: string): { available: boolean; speak: (text: string) => void } {
+  const online = useOnline();
   const [voice, setVoice] = useState<SpeechSynthesisVoice | undefined>(() =>
-    pickVoice(synthesis()?.getVoices() ?? [], language),
+    pickVoice(synthesis()?.getVoices() ?? [], language, { onDeviceOnly: !online }),
   );
 
   useEffect(() => {
@@ -22,14 +24,14 @@ export function useSpeech(language: string): { available: boolean; speak: (text:
     if (!speech) return;
     // Voices often load asynchronously; pick again when the list changes.
     const update = () => {
-      setVoice(pickVoice(speech.getVoices(), language));
+      setVoice(pickVoice(speech.getVoices(), language, { onDeviceOnly: !online }));
     };
     update();
     speech.addEventListener('voiceschanged', update);
     return () => {
       speech.removeEventListener('voiceschanged', update);
     };
-  }, [language]);
+  }, [language, online]);
 
   const speak = useCallback(
     (text: string) => {

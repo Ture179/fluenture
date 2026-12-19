@@ -92,14 +92,20 @@ function quality(voice: VoiceLike): number {
 /**
  * Best voice for a language, or undefined when the browser has none.
  * Never picks a novelty voice; prefers high-quality, well-known and on-device voices.
+ * Offline, pass `onDeviceOnly` so only voices installed on the device are considered.
  */
 export function pickVoice<T extends VoiceLike>(
   voices: readonly T[],
   language: string,
+  { onDeviceOnly = false }: { onDeviceOnly?: boolean } = {},
 ): T | undefined {
   const wanted = baseLanguage(language);
   const candidates = voices.filter(
-    (voice) => baseLanguage(voice.lang) === wanted && !isNoveltyVoice(voice),
+    (voice) =>
+      baseLanguage(voice.lang) === wanted &&
+      !isNoveltyVoice(voice) &&
+      // Without connection, online voices fail silently.
+      (!onDeviceOnly || voice.localService),
   );
   return [...candidates].sort((a, b) => quality(b) - quality(a))[0];
 }

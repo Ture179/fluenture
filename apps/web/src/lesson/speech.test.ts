@@ -18,6 +18,18 @@ describe('baseLanguage', () => {
 });
 
 describe('pickVoice', () => {
+  it('only considers voices installed on the device when offline', () => {
+    const voices = [
+      voice('en-US', 'Google US English'),
+      voice('en-US', 'Eddy', { localService: true }),
+    ];
+    expect(pickVoice(voices, 'en')?.name).toBe('Google US English');
+    expect(pickVoice(voices, 'en', { onDeviceOnly: true })?.name).toBe('Eddy');
+    expect(
+      pickVoice([voice('en-US', 'Google US English')], 'en', { onDeviceOnly: true }),
+    ).toBeUndefined();
+  });
+
   it('returns undefined when there is no voice for the language', () => {
     expect(pickVoice([voice('es-AR', 'Paulina'), voice('it-IT', 'Alice')], 'en')).toBeUndefined();
     expect(pickVoice<VoiceLike>([], 'en')).toBeUndefined();

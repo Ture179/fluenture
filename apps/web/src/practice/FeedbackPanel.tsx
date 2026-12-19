@@ -4,12 +4,15 @@ import { useTranslation } from 'react-i18next';
 
 import { Icon } from '../components/Icon';
 
+/** What happened after "Tengo una duda": Claude opened, or (offline) the question was copied. */
+export type AskedClaude = 'opened' | 'copied' | null;
+
 interface FeedbackPanelProps {
   evaluation: Evaluation;
   explanation: string;
   onContinue: () => void;
   onAskClaude: () => void;
-  askedClaude: boolean;
+  askedClaude: AskedClaude;
   continueRef?: Ref<HTMLButtonElement>;
 }
 
@@ -52,7 +55,11 @@ export function FeedbackPanel({
           <p className="m-0 text-[15px] leading-[21px] font-semibold text-text">{explanation}</p>
         </div>
       </div>
-      {askedClaude ? <p className="m-0 text-sm text-muted">{t('practice.askClaudeDone')}</p> : null}
+      {askedClaude ? (
+        <p className="m-0 text-sm text-muted">
+          {t(askedClaude === 'opened' ? 'practice.askClaudeDone' : 'practice.askClaudeOffline')}
+        </p>
+      ) : null}
       <div className="flex gap-2.5">
         <button
           type="button"

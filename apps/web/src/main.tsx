@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 
 import { loadContent } from './content/loadContent';
+import { requestPersistentStorage } from './pwa/persistStorage';
 import { announceUpdate } from './pwa/updates';
 import { createAppRouter } from './router';
 import { createIndexedDbEventStore } from './storage/eventStore';
@@ -19,6 +20,8 @@ const updateServiceWorker = registerSW({
     announceUpdate(() => updateServiceWorker(true));
   },
 });
+
+void requestPersistentStorage();
 
 const router = createAppRouter({ ...loadContent(), events: createIndexedDbEventStore() });
 
