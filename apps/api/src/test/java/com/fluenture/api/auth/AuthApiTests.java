@@ -32,11 +32,26 @@ class AuthApiTests {
 
     private final HttpClient http = HttpClient.newHttpClient();
 
+    /** Gets a CSRF token the way the app does: from the XSRF-TOKEN cookie. */
+    private String csrfToken() throws Exception {
+        HttpResponse<String> response = http.send(
+                HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/csrf"))
+                        .build(),
+                HttpResponse.BodyHandlers.ofString());
+        String header = response.headers().allValues("Set-Cookie").stream()
+                .filter(value -> value.startsWith("XSRF-TOKEN="))
+                .findFirst()
+                .orElseThrow();
+        return header.substring("XSRF-TOKEN=".length(), header.indexOf(';'));
+    }
+
     private HttpResponse<String> post(String path, String json, String cookie) throws Exception {
+        String csrf = csrfToken();
         HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
                 .header("Content-Type", "application/json")
+                .header("X-XSRF-TOKEN", csrf)
+                .header("Cookie", "XSRF-TOKEN=" + csrf + (cookie == null ? "" : "; " + cookie))
                 .POST(HttpRequest.BodyPublishers.ofString(json));
-        if (cookie != null) request.header("Cookie", cookie);
         return http.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
@@ -56,8 +71,30 @@ class AuthApiTests {
 
     /** "fluenture_session=abc" from the Set-Cookie header. */
     private static String sessionCookie(HttpResponse<String> response) {
-        String header = response.headers().firstValue("Set-Cookie").orElseThrow();
+        String header = response.headers().allValues("Set-Cookie").stream()
+                .filter(value -> value.startsWith(SessionService.COOKIE + "="))
+                .findFirst()
+                .orElseThrow();
         return header.substring(0, header.indexOf(';'));
+    }
+
+    private static String sessionSetCookie(HttpResponse<String> response) {
+        return response.headers().allValues("Set-Cookie").stream()
+                .filter(value -> value.startsWith(SessionService.COOKIE + "="))
+                .findFirst()
+                .orElseThrow();
+    }
+
+    @Test
+    void rejectsAPostWithoutTheCsrfToken() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/login"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(credentials(uniqueEmail(), PASSWORD)))
+                .build();
+        HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(response.statusCode()).isEqualTo(403);
+        assertThat(response.body()).isEqualTo("{\"error\":\"forbidden\"}");
     }
 
     @Test
@@ -67,7 +104,7 @@ class AuthApiTests {
 
         assertThat(registered.statusCode()).isEqualTo(201);
         assertThat(registered.body()).contains("\"email\":\"" + email + "\"").doesNotContain("password");
-        String setCookie = registered.headers().firstValue("Set-Cookie").orElseThrow();
+        String setCookie = sessionSetCookie(registered);
         assertThat(setCookie)
                 .startsWith("fluenture_session=")
                 .contains("HttpOnly", "Secure", "SameSite=Strict", "Path=/api");
@@ -118,8 +155,11 @@ class AuthApiTests {
 
     @Test
     void rejectsFormBodies() throws Exception {
+        String csrf = csrfToken();
         HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/login"))
                 .header("Content-Type", "application/x-www-form-urlencoded")
+                .header("X-XSRF-TOKEN", csrf)
+                .header("Cookie", "XSRF-TOKEN=" + csrf)
                 .POST(HttpRequest.BodyPublishers.ofString("email=a@b.com&password=1234567890"))
                 .build();
 
@@ -138,7 +178,8 @@ class AuthApiTests {
         for (HttpResponse<String> response : java.util.List.of(wrongPassword, unknownEmail)) {
             assertThat(response.statusCode()).isEqualTo(401);
             assertThat(response.body()).isEqualTo("{\"error\":\"invalid_credentials\"}");
-            assertThat(response.headers().firstValue("Set-Cookie")).isEmpty();
+            assertThat(response.headers().allValues("Set-Cookie"))
+                    .noneMatch(value -> value.startsWith(SessionService.COOKIE + "="));
         }
     }
 
@@ -177,7 +218,7 @@ class AuthApiTests {
         HttpResponse<String> logout = post("/api/auth/logout", "", cookie);
 
         assertThat(logout.statusCode()).isEqualTo(204);
-        assertThat(logout.headers().firstValue("Set-Cookie").orElseThrow()).contains("Max-Age=0");
+        assertThat(sessionSetCookie(logout)).contains("Max-Age=0");
         assertThat(me(cookie).statusCode()).isEqualTo(401);
     }
 

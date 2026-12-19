@@ -40,8 +40,9 @@ class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, SessionService sessions) throws Exception {
         return http
-                // SameSite=Strict cookies, JSON-only bodies and no CORS block cross-site requests.
-                .csrf(AbstractHttpConfigurer::disable)
+                // Defense in depth next to SameSite=Strict, JSON-only bodies and no CORS: the app
+                // reads the XSRF-TOKEN cookie and echoes it in the X-XSRF-TOKEN header.
+                .csrf(csrf -> csrf.spa())
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
@@ -57,10 +58,16 @@ class SecurityConfig {
                         .anyRequest()
                         .authenticated())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, e) -> {
-                    response.setStatus(HttpStatus.UNAUTHORIZED.value());
-                    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-                    response.getWriter().write("{\"error\":\"unauthenticated\"}");
-                }))
+                            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                            response.getWriter().write("{\"error\":\"unauthenticated\"}");
+                        })
+                        // A missing or wrong CSRF token.
+                        .accessDeniedHandler((request, response, e) -> {
+                            response.setStatus(HttpStatus.FORBIDDEN.value());
+                            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                            response.getWriter().write("{\"error\":\"forbidden\"}");
+                        }))
                 .addFilterBefore(new SessionAuthenticationFilter(sessions), UsernamePasswordAuthenticationFilter.class)
                 .build();
     }

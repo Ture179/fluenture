@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,6 +42,13 @@ class AuthController {
     AuthController(AccountService accounts, SessionService sessions) {
         this.accounts = accounts;
         this.sessions = sessions;
+    }
+
+    /** Sets the XSRF-TOKEN cookie, so the app can send its first POST (ADR 0011). */
+    @GetMapping("/api/auth/csrf")
+    ResponseEntity<Void> csrf(CsrfToken token) {
+        token.getToken();
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping(path = "/api/auth/register", consumes = MediaType.APPLICATION_JSON_VALUE)

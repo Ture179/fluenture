@@ -21,7 +21,7 @@ Spec section 9 (v1) asks for login and cross-device sync; section 12 for hashed 
 - Logging in creates a **server-side session**: a random 256-bit token sent in a cookie `fluenture_session` (`HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/api`). Only the SHA-256 hash of the token is stored, with the user, creation, last use and expiry.
 - Sessions last 90 days and slide with use (an offline-first app must not log people out while they study offline). Logging out deletes the session; a password change deletes all of them.
 - The web app and the API are served from the **same site** (in development Vite proxies `/api`; in production the same domain or a subdomain, decided with hosting). No CORS is enabled.
-- CSRF: `SameSite=Strict`, JSON-only request bodies and no CORS together block cross-site requests, so Spring Security's CSRF token is not used.
+- CSRF: `SameSite=Strict`, JSON-only request bodies and no CORS already block cross-site requests. As a second layer, Spring Security's CSRF protection runs in SPA mode: the API sets an `XSRF-TOKEN` cookie (`GET /api/auth/csrf` gets the first one) and every unsafe request echoes it in the `X-XSRF-TOKEN` header.
 
 ### Required account, offline-first
 
