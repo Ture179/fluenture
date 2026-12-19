@@ -16,6 +16,7 @@
     "label": "Principal",
     "home": "Inicio",
     "review": "Repaso",
+    "notes": "Apuntes",
     "progress": "Progreso",
     "profile": "Perfil"
   },
@@ -69,6 +70,14 @@
     "best_one": "Tu mejor racha: {{count}} día",
     "best_other": "Tu mejor racha: {{count}} días",
     "keepItUp": "Practicá hoy para no cortarla."
+  },
+  "notes": {
+    "title": "Apuntes",
+    "intro": "Las explicaciones de cada lección, para leerlas cuando quieras.",
+    "back": "Volver a Apuntes",
+    "eyebrow": "Apuntes · {{area}}",
+    "practice": "Practicar esta lección",
+    "open": "Apuntes de {{lesson}}"
   },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."

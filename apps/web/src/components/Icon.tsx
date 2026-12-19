@@ -16,6 +16,7 @@ const ICON_PATHS = {
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   review: 'M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4',
   progress: 'M5 20V11M12 20V5M19 20v-6',
+  notes: 'M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3',
   profile: 'M12 4a4 4 0 1 0 0.01 0zM4 21c1-4 4-6 8-6s7 2 8 6',
   back: 'M15 5l-7 7 7 7',
   chevron: 'M9 6l6 6-6 6',

@@ -5,15 +5,16 @@ import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from './Icon';
 
 interface Tab {
-  to: '/' | '/review' | '/progress' | '/profile';
+  to: '/' | '/review' | '/notes' | '/progress' | '/profile';
   icon: IconName;
-  labelKey: 'nav.home' | 'nav.review' | 'nav.progress' | 'nav.profile';
+  labelKey: 'nav.home' | 'nav.review' | 'nav.notes' | 'nav.progress' | 'nav.profile';
   exact: boolean;
 }
 
 const TABS: readonly Tab[] = [
   { to: '/', icon: 'home', labelKey: 'nav.home', exact: true },
   { to: '/review', icon: 'review', labelKey: 'nav.review', exact: false },
+  { to: '/notes', icon: 'notes', labelKey: 'nav.notes', exact: false },
   { to: '/progress', icon: 'progress', labelKey: 'nav.progress', exact: false },
   { to: '/profile', icon: 'profile', labelKey: 'nav.profile', exact: false },
 ];
@@ -27,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="flex-1 px-5 pt-5 pb-6">{children}</main>
       <nav
         aria-label={t('nav.label')}
-        className="sticky bottom-0 grid h-[76px] grid-cols-4 border-t-2 border-divider bg-bg"
+        className="sticky bottom-0 grid h-[76px] grid-cols-5 border-t-2 border-divider bg-bg"
       >
         {TABS.map((tab) => (
           <Link

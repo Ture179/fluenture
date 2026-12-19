@@ -6,12 +6,18 @@ import es from '../locales/es.json';
 import { renderApp } from '../test/renderApp';
 
 describe('App shell navigation', () => {
-  it('shows the four sections with the current one marked', async () => {
+  it('shows the five sections with the current one marked', async () => {
     renderApp('/');
 
     const nav = await screen.findByRole('navigation', { name: es.nav.label });
     const links = Array.from(nav.querySelectorAll('a')).map((a) => a.textContent);
-    expect(links).toEqual([es.nav.home, es.nav.review, es.nav.progress, es.nav.profile]);
+    expect(links).toEqual([
+      es.nav.home,
+      es.nav.review,
+      es.nav.notes,
+      es.nav.progress,
+      es.nav.profile,
+    ]);
     expect(screen.getByRole('link', { name: es.nav.home })).toHaveAttribute('aria-current', 'page');
   });
 
