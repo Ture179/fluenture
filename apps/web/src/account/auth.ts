@@ -1,4 +1,4 @@
-import { ApiError, apiGet, apiPost } from './http';
+import { ApiError, apiDelete, apiDownload, apiGet, apiPost } from './http';
 
 /** The logged-in user. The device remembers it to open offline (ADR 0011). */
 export interface Account {
@@ -17,6 +17,10 @@ export interface AuthClient {
    * returns false; keeps it when offline or on other errors.
    */
   verify(): Promise<boolean>;
+  /** Everything the server has about the account, as a JSON file (spec section 12). */
+  exportData(): Promise<Blob>;
+  /** Deletes the account and its answers on the server, then forgets it on the device. */
+  deleteAccount(password: string): Promise<void>;
 }
 
 const STORAGE_KEY = 'fluenture.account';
@@ -65,6 +69,11 @@ export function createHttpAuthClient(storage: Storage = window.localStorage): Au
       }
       forget();
     },
+    exportData: () => apiDownload('/api/me/export'),
+    async deleteAccount(password) {
+      await apiDelete('/api/me', { password });
+      forget();
+    },
     async verify() {
       try {
         const account = await apiGet<Account>('/api/me');
@@ -105,5 +114,15 @@ export function createMemoryAuthClient(
       return Promise.resolve();
     },
     verify: () => Promise.resolve(account !== null),
+    exportData() {
+      calls.push('export');
+      return Promise.resolve(new Blob(['{}'], { type: 'application/json' }));
+    },
+    deleteAccount(password) {
+      calls.push(`delete:${password}`);
+      if (options.failWith) return Promise.reject(options.failWith);
+      account = null;
+      return Promise.resolve();
+    },
   };
 }

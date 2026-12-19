@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MyDataSection } from '../../account/MyDataSection';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { ThemeSettings } from '../../components/ThemeSettings';
@@ -111,6 +112,8 @@ function ProfilePage() {
       </section>
 
       <ThemeSettings />
+
+      <MyDataSection />
     </div>
   );
 }

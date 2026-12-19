@@ -55,6 +55,25 @@ public class AccountService {
         return users.insert(normalize(email), encoder.encode(password)).orElseThrow(EmailTakenException::new);
     }
 
+    /** Checks the password of a logged-in account, with the same limit as failed logins. */
+    public void confirmPassword(Account account, String password) {
+        String key = "confirm-user:" + account.id();
+        limiter.retryAfter(key, limits.loginFailuresPerEmail()).ifPresent(wait -> {
+            throw new TooManyRequestsException(wait);
+        });
+        boolean matches = users.findById(account.id())
+                .map(user -> encoder.matches(password, user.passwordHash()))
+                .orElse(false);
+        if (!matches) {
+            limiter.record(key, limits.window());
+            throw new InvalidCredentialsException();
+        }
+    }
+
+    public void delete(Account account) {
+        users.delete(account.id());
+    }
+
     public Account logIn(String email, String password, String clientAddress) {
         String normalized = normalize(email);
         String emailKey = "login-email:" + normalized;
