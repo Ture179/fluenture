@@ -35,6 +35,8 @@ Rules:
 - Every lesson's intro stays available later as a note ("Apuntes") for reference.
 - Every section ends with a "Situation" lesson that mixes everything in the section in a longer dialogue.
 - The Review tab mixes items from all lessons, prioritising what is about to be forgotten.
+- The Apuntes tab holds the notes of every lesson and My expressions.
+- Bottom navigation: Home, Review, Apuntes, Progress, Profile.
 
 ### Curriculum plan (version 1)
 
@@ -129,6 +131,7 @@ Each content item can have several difficulty variants.
 - **Target level:** chosen by the user (CEFR, for example B2 to C1) plus an intensity mode (Normal or Demanding).
 - **Measured level:** placement test at the start, then continuously updated **per skill** (grammar, expressions, listening, reading, speaking, writing).
 - The UI shows target and current level per skill.
+- Until the placement test exists, the Progress tab shows progress per area (items mastered, known, learning and not started) instead of a level per skill.
 
 ## 8. Mastery and learning data
 
