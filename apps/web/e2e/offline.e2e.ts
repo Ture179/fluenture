@@ -8,14 +8,13 @@ import { expect, test, type Page } from '@playwright/test';
 async function installOffline(page: Page) {
   await page.goto('/');
   // The service worker is active once the app shell and every route chunk are precached.
-  // Wait until it also controls the page, so the reload below is served from the cache.
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
-    if (navigator.serviceWorker.controller) return;
-    await new Promise((resolve) => {
-      navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
-    });
   });
+  // A first visit is not controlled yet (new versions wait for the learner); reload once.
+  if (!(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)))) {
+    await page.reload();
+  }
   await page.context().setOffline(true);
   await page.reload();
 }

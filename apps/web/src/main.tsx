@@ -5,11 +5,20 @@ import './i18n';
 import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 
 import { loadContent } from './content/loadContent';
+import { announceUpdate } from './pwa/updates';
 import { createAppRouter } from './router';
 import { createIndexedDbEventStore } from './storage/eventStore';
 import { ThemeProvider } from './theme/ThemeProvider';
+
+// A new version waits until the learner taps "Actualizar" (no reload in the middle of a lesson).
+const updateServiceWorker = registerSW({
+  onNeedRefresh() {
+    announceUpdate(() => updateServiceWorker(true));
+  },
+});
 
 const router = createAppRouter({ ...loadContent(), events: createIndexedDbEventStore() });
 

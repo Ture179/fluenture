@@ -1,6 +1,6 @@
 // Verifies that the production build is an installable PWA:
 // a valid web manifest with the required icons and a generated service worker.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(import.meta.dirname, '..', 'dist');
@@ -49,7 +49,14 @@ const html = existsSync(join(dist, 'index.html'))
   ? readFileSync(join(dist, 'index.html'), 'utf8')
   : '';
 if (!html.includes('manifest.webmanifest')) errors.push('index.html does not link the manifest');
-if (!html.includes('registerSW')) errors.push('index.html does not register the service worker');
+// The service worker is registered from the app bundle (src/main.tsx, registerType "prompt").
+const assets = join(dist, 'assets');
+const registers = existsSync(assets)
+  ? readdirSync(assets)
+      .filter((file) => file.endsWith('.js'))
+      .some((file) => readFileSync(join(assets, file), 'utf8').includes('serviceWorker.register'))
+  : false;
+if (!registers) errors.push('no script registers the service worker');
 
 if (errors.length > 0) {
   console.error('PWA check failed:\n' + errors.map((e) => `  - ${e}`).join('\n'));

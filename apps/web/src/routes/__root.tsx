@@ -2,12 +2,22 @@ import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { ButtonLink } from '../components/Button';
+import { UpdateBanner } from '../pwa/UpdateBanner';
 import type { RouterContext } from '../router';
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  component: Outlet,
+  component: RootLayout,
   notFoundComponent: NotFound,
 });
+
+function RootLayout() {
+  return (
+    <>
+      <UpdateBanner />
+      <Outlet />
+    </>
+  );
+}
 
 function NotFound() {
   const { t } = useTranslation();
