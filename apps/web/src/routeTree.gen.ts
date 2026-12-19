@@ -12,10 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TabsRouteImport } from './routes/_tabs'
 import { Route as ReviewSessionRouteImport } from './routes/review-session'
 import { Route as TabsIndexRouteImport } from './routes/_tabs/index'
-import { Route as TabsNotesRouteImport } from './routes/_tabs/notes'
 import { Route as TabsProfileRouteImport } from './routes/_tabs/profile'
 import { Route as TabsProgressRouteImport } from './routes/_tabs/progress'
 import { Route as TabsReviewRouteImport } from './routes/_tabs/review'
+import { Route as TabsNotesIndexRouteImport } from './routes/_tabs/notes.index'
+import { Route as TabsNotesExpressionsRouteImport } from './routes/_tabs/notes.expressions'
 import { Route as LearnLanguageAreaIndexRouteImport } from './routes/learn.$language.$area.index'
 import { Route as LearnLanguageAreaSectionIndexRouteImport } from './routes/learn.$language.$area.$section.index'
 import { Route as LearnLanguageAreaSectionSituationRouteImport } from './routes/learn.$language.$area.$section.situation'
@@ -37,11 +38,6 @@ const TabsIndexRoute = TabsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => TabsRoute,
 } as any)
-const TabsNotesRoute = TabsNotesRouteImport.update({
-  id: '/notes',
-  path: '/notes',
-  getParentRoute: () => TabsRoute,
-} as any)
 const TabsProfileRoute = TabsProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -55,6 +51,16 @@ const TabsProgressRoute = TabsProgressRouteImport.update({
 const TabsReviewRoute = TabsReviewRouteImport.update({
   id: '/review',
   path: '/review',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsNotesIndexRoute = TabsNotesIndexRouteImport.update({
+  id: '/notes/',
+  path: '/notes/',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsNotesExpressionsRoute = TabsNotesExpressionsRouteImport.update({
+  id: '/notes/expressions',
+  path: '/notes/expressions',
   getParentRoute: () => TabsRoute,
 } as any)
 const LearnLanguageAreaIndexRoute = LearnLanguageAreaIndexRouteImport.update({
@@ -96,10 +102,11 @@ const LearnLanguageAreaSectionLessonPracticeRoute =
 export interface FileRoutesByFullPath {
   '/': typeof TabsIndexRoute
   '/review-session': typeof ReviewSessionRoute
-  '/notes': typeof TabsNotesRoute
   '/profile': typeof TabsProfileRoute
   '/progress': typeof TabsProgressRoute
   '/review': typeof TabsReviewRoute
+  '/notes/expressions': typeof TabsNotesExpressionsRoute
+  '/notes/': typeof TabsNotesIndexRoute
   '/learn/$language/$area/': typeof LearnLanguageAreaIndexRoute
   '/learn/$language/$area/$section/situation': typeof LearnLanguageAreaSectionSituationRoute
   '/learn/$language/$area/$section/': typeof LearnLanguageAreaSectionIndexRoute
@@ -109,11 +116,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/review-session': typeof ReviewSessionRoute
-  '/notes': typeof TabsNotesRoute
   '/profile': typeof TabsProfileRoute
   '/progress': typeof TabsProgressRoute
   '/review': typeof TabsReviewRoute
   '/': typeof TabsIndexRoute
+  '/notes/expressions': typeof TabsNotesExpressionsRoute
+  '/notes': typeof TabsNotesIndexRoute
   '/learn/$language/$area': typeof LearnLanguageAreaIndexRoute
   '/learn/$language/$area/$section/situation': typeof LearnLanguageAreaSectionSituationRoute
   '/learn/$language/$area/$section': typeof LearnLanguageAreaSectionIndexRoute
@@ -125,11 +133,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_tabs': typeof TabsRouteWithChildren
   '/review-session': typeof ReviewSessionRoute
-  '/_tabs/notes': typeof TabsNotesRoute
   '/_tabs/profile': typeof TabsProfileRoute
   '/_tabs/progress': typeof TabsProgressRoute
   '/_tabs/review': typeof TabsReviewRoute
   '/_tabs/': typeof TabsIndexRoute
+  '/_tabs/notes/expressions': typeof TabsNotesExpressionsRoute
+  '/_tabs/notes/': typeof TabsNotesIndexRoute
   '/learn/$language/$area/': typeof LearnLanguageAreaIndexRoute
   '/learn/$language/$area/$section/situation': typeof LearnLanguageAreaSectionSituationRoute
   '/learn/$language/$area/$section/': typeof LearnLanguageAreaSectionIndexRoute
@@ -142,10 +151,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/review-session'
-    | '/notes'
     | '/profile'
     | '/progress'
     | '/review'
+    | '/notes/expressions'
+    | '/notes/'
     | '/learn/$language/$area/'
     | '/learn/$language/$area/$section/situation'
     | '/learn/$language/$area/$section/'
@@ -155,11 +165,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/review-session'
-    | '/notes'
     | '/profile'
     | '/progress'
     | '/review'
     | '/'
+    | '/notes/expressions'
+    | '/notes'
     | '/learn/$language/$area'
     | '/learn/$language/$area/$section/situation'
     | '/learn/$language/$area/$section'
@@ -170,11 +181,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_tabs'
     | '/review-session'
-    | '/_tabs/notes'
     | '/_tabs/profile'
     | '/_tabs/progress'
     | '/_tabs/review'
     | '/_tabs/'
+    | '/_tabs/notes/expressions'
+    | '/_tabs/notes/'
     | '/learn/$language/$area/'
     | '/learn/$language/$area/$section/situation'
     | '/learn/$language/$area/$section/'
@@ -217,13 +229,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsIndexRouteImport
       parentRoute: typeof TabsRoute
     }
-    '/_tabs/notes': {
-      id: '/_tabs/notes'
-      path: '/notes'
-      fullPath: '/notes'
-      preLoaderRoute: typeof TabsNotesRouteImport
-      parentRoute: typeof TabsRoute
-    }
     '/_tabs/profile': {
       id: '/_tabs/profile'
       path: '/profile'
@@ -243,6 +248,20 @@ declare module '@tanstack/react-router' {
       path: '/review'
       fullPath: '/review'
       preLoaderRoute: typeof TabsReviewRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/notes/': {
+      id: '/_tabs/notes/'
+      path: '/notes'
+      fullPath: '/notes/'
+      preLoaderRoute: typeof TabsNotesIndexRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/notes/expressions': {
+      id: '/_tabs/notes/expressions'
+      path: '/notes/expressions'
+      fullPath: '/notes/expressions'
+      preLoaderRoute: typeof TabsNotesExpressionsRouteImport
       parentRoute: typeof TabsRoute
     }
     '/learn/$language/$area/': {
@@ -291,19 +310,21 @@ declare module '@tanstack/react-router' {
 }
 
 interface TabsRouteChildren {
-  TabsNotesRoute: typeof TabsNotesRoute
   TabsProfileRoute: typeof TabsProfileRoute
   TabsProgressRoute: typeof TabsProgressRoute
   TabsReviewRoute: typeof TabsReviewRoute
   TabsIndexRoute: typeof TabsIndexRoute
+  TabsNotesExpressionsRoute: typeof TabsNotesExpressionsRoute
+  TabsNotesIndexRoute: typeof TabsNotesIndexRoute
 }
 
 const TabsRouteChildren: TabsRouteChildren = {
-  TabsNotesRoute: TabsNotesRoute,
   TabsProfileRoute: TabsProfileRoute,
   TabsProgressRoute: TabsProgressRoute,
   TabsReviewRoute: TabsReviewRoute,
   TabsIndexRoute: TabsIndexRoute,
+  TabsNotesExpressionsRoute: TabsNotesExpressionsRoute,
+  TabsNotesIndexRoute: TabsNotesIndexRoute,
 }
 
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)

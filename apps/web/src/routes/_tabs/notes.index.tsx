@@ -1,17 +1,28 @@
+import { computeItemStates } from '@fluenture/lesson-engine';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '../../components/Icon';
 import { AREA_ICONS, areaPalette } from '../../components/areaVisuals';
+import { savedExpressions } from '../../progress/myExpressions';
 
 /** "Apuntes" tab: every lesson intro, by area and section, to read without practicing. */
-export const Route = createFileRoute('/_tabs/notes')({
+export const Route = createFileRoute('/_tabs/notes/')({
+  loader: async ({ context }) => {
+    const language = context.catalog.languages[0]?.code ?? 'en';
+    const states = computeItemStates(await context.events.all());
+    return {
+      savedCount: savedExpressions(context.lessons.values(), context.catalog, states, language)
+        .length,
+    };
+  },
   component: NotesPage,
 });
 
 function NotesPage() {
   const { t } = useTranslation();
   const { catalog } = Route.useRouteContext();
+  const { savedCount } = Route.useLoaderData();
   // One learning language for now; it stays data, never hard-coded.
   const language = catalog.languages[0];
   const areas = language?.areas.filter((entry) => entry.sections.length > 0) ?? [];
@@ -22,6 +33,22 @@ function NotesPage() {
         <h1 className="m-0 text-[26px] leading-tight font-black">{t('notes.title')}</h1>
         <p className="m-0 text-[15px] text-muted">{t('notes.intro')}</p>
       </div>
+
+      <Link
+        to="/notes/expressions"
+        className="flex items-center gap-3.5 rounded-[20px] border-2 border-b-4 border-border bg-surface px-4 py-3.5 text-text no-underline"
+      >
+        <span className="flex size-11 flex-none items-center justify-center rounded-[14px] bg-subtle text-nav-active">
+          <Icon name="expressions" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-base leading-[22px] font-extrabold">{t('expressions.title')}</span>
+          <span className="text-[13px] leading-[18px] text-muted">
+            {t('expressions.saved', { count: savedCount })}
+          </span>
+        </span>
+        <Icon name="chevron" size={18} className="text-muted" />
+      </Link>
 
       {language
         ? areas.map(({ area, sections }) => (

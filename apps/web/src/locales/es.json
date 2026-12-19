@@ -79,6 +79,22 @@
     "practice": "Practicar esta lección",
     "open": "Apuntes de {{lesson}}"
   },
+  "expressions": {
+    "title": "Mis expresiones",
+    "intro": "Todo lo que practicaste se guarda acá solo, con su significado y un ejemplo.",
+    "empty": "Cuando practiques una lección, sus expresiones van a aparecer acá.",
+    "searchLabel": "Buscar en tus expresiones",
+    "searchPlaceholder": "Buscar en inglés o en español",
+    "count_one": "{{count}} expresión",
+    "count_other": "{{count}} expresiones",
+    "saved_one": "{{count}} guardada",
+    "saved_other": "{{count}} guardadas",
+    "mastery": {
+      "learning": "Aprendiendo",
+      "known": "Conocida",
+      "mastered": "Dominada"
+    }
+  },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."
   },
