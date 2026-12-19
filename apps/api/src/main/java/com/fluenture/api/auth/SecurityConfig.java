@@ -49,9 +49,12 @@ class SecurityConfig {
                 .requestCache(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth.requestMatchers(
+                                "/api/auth/csrf",
                                 "/api/auth/register",
                                 "/api/auth/login",
                                 "/api/auth/logout",
+                                "/api/auth/password-reset",
+                                "/api/auth/password-reset/confirm",
                                 "/actuator/health",
                                 "/error")
                         .permitAll()

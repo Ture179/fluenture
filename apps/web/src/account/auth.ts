@@ -17,6 +17,10 @@ export interface AuthClient {
    * returns false; keeps it when offline or on other errors.
    */
   verify(): Promise<boolean>;
+  /** Emails a reset link when the account exists; the answer is the same either way. */
+  requestPasswordReset(email: string): Promise<void>;
+  /** Sets a new password from an emailed link and logs in. */
+  resetPassword(token: string, password: string): Promise<Account>;
   /** Everything the server has about the account, as a JSON file (spec section 12). */
   exportData(): Promise<Blob>;
   /** Deletes the account and its answers on the server, then forgets it on the device. */
@@ -51,11 +55,13 @@ export function createHttpAuthClient(storage: Storage = window.localStorage): Au
     storage.removeItem(STORAGE_KEY);
   };
 
-  const signIn = async (path: string, email: string, password: string) => {
-    const account = await apiPost<Account>(path, { email: email.trim(), password });
+  const signInWith = async (path: string, body: unknown) => {
+    const account = await apiPost<Account>(path, body);
     if (!isAccount(account)) throw new ApiError('unknown');
     return remember(account);
   };
+  const signIn = (path: string, email: string, password: string) =>
+    signInWith(path, { email: email.trim(), password });
 
   return {
     current: read,
@@ -69,6 +75,11 @@ export function createHttpAuthClient(storage: Storage = window.localStorage): Au
       }
       forget();
     },
+    async requestPasswordReset(email) {
+      await apiPost('/api/auth/password-reset', { email: email.trim() });
+    },
+    resetPassword: (token, password) =>
+      signInWith('/api/auth/password-reset/confirm', { token, password }),
     exportData: () => apiDownload('/api/me/export'),
     async deleteAccount(password) {
       await apiDelete('/api/me', { password });
@@ -114,6 +125,16 @@ export function createMemoryAuthClient(
       return Promise.resolve();
     },
     verify: () => Promise.resolve(account !== null),
+    requestPasswordReset(email) {
+      calls.push(`reset-request:${email}`);
+      return options.failWith ? Promise.reject(options.failWith) : Promise.resolve();
+    },
+    resetPassword(token) {
+      calls.push(`reset:${token}`);
+      if (options.failWith) return Promise.reject(options.failWith);
+      account = { id: 'test-user', email: 'ana@example.com' };
+      return Promise.resolve(account);
+    },
     exportData() {
       calls.push('export');
       return Promise.resolve(new Blob(['{}'], { type: 'application/json' }));

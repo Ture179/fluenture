@@ -11,6 +11,7 @@ export type ApiErrorCode =
   | 'too_many_requests'
   | 'unauthenticated'
   | 'forbidden'
+  | 'invalid_link'
   | 'unknown';
 
 export class ApiError extends Error {
@@ -32,6 +33,7 @@ const KNOWN_CODES = new Set<string>([
   'too_many_requests',
   'unauthenticated',
   'forbidden',
+  'invalid_link',
 ]);
 
 function readCookie(name: string): string | undefined {

@@ -11,7 +11,7 @@ public class UserRepository {
 
     /** A user row with its password hash, only for checking credentials. */
     public record StoredUser(UUID id, String email, String passwordHash) {
-        Account account() {
+        public Account account() {
             return new Account(id, email);
         }
     }
@@ -34,6 +34,13 @@ public class UserRepository {
                 .param("id", id)
                 .query(StoredUser.class)
                 .optional();
+    }
+
+    public void updatePassword(UUID id, String passwordHash) {
+        jdbc.sql("UPDATE users SET password_hash = :hash WHERE id = :id")
+                .param("hash", passwordHash)
+                .param("id", id)
+                .update();
     }
 
     /** Deletes the user; sessions and answer events go with it (ON DELETE CASCADE). */

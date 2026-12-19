@@ -118,6 +118,20 @@
       "switchQuestion": "¿No tenés cuenta?",
       "switchAction": "Creala"
     },
+    "forgot": {
+      "link": "Olvidé mi contraseña",
+      "title": "Elegí una contraseña nueva",
+      "text": "Escribí el email de tu cuenta y te mandamos un link para elegir una contraseña nueva.",
+      "submit": "Mandarme el link",
+      "sent": "Si hay una cuenta con ese email, te mandamos un link. Vence en 30 minutos; si no lo ves, fijate en spam."
+    },
+    "reset": {
+      "title": "Elegí una contraseña nueva",
+      "newPassword": "Contraseña nueva",
+      "submit": "Guardar y entrar",
+      "invalidLink": "Este link ya se usó o venció.",
+      "askAgain": "Pedir otro link"
+    },
     "email": "Email",
     "password": "Contraseña",
     "passwordHint": "Al menos 10 caracteres. Una frase es más fácil de recordar.",

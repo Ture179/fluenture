@@ -13,7 +13,13 @@ import { UpdateBanner } from '../pwa/UpdateBanner';
 import type { RouterContext } from '../router';
 
 /** Screens reachable without an account (ADR 0011: the account is required). */
-const PUBLIC_PATHS = new Set(['/welcome', '/signup', '/login']);
+const PUBLIC_PATHS = new Set([
+  '/welcome',
+  '/signup',
+  '/login',
+  '/forgot-password',
+  '/reset-password',
+]);
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   beforeLoad: ({ context, location }) => {
