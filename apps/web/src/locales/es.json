@@ -95,6 +95,10 @@
       "mastered": "Dominada"
     }
   },
+  "update": {
+    "ready": "Hay una versión nueva de Fluenture.",
+    "apply": "Actualizar"
+  },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."
   },

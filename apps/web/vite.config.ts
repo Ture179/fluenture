@@ -41,7 +41,9 @@ export default defineConfig({
     tailwindcss(),
     watchContent(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // New versions wait for the learner (src/pwa/updates.ts); registered in main.tsx.
+      registerType: 'prompt',
+      injectRegister: false,
       // Icons are generated at build time from the source SVG.
       pwaAssets: {
         image: 'public/favicon.svg',
