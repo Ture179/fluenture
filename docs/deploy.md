@@ -1,11 +1,11 @@
 # Deploying Fluenture
 
-Production runs on Render (one free web service with the API and the web app) and Neon (free PostgreSQL). Why: ADR 0012. After the first setup, every merge to `main` deploys by itself once CI passes.
+Production runs on Render (one free web service with the API and the web app) and Neon (free PostgreSQL). Why: ADR 0012. Both run in US East (Virginia): Render has no South American region, it is the closest one to the first users in the Río de la Plata, and the database must sit next to the API because every request makes several queries. After the first setup, every merge to `main` deploys by itself once CI passes.
 
 ## First setup
 
 1. **Database (Neon)**
-   1. Create an account at neon.com and a project named `fluenture` (PostgreSQL 18, a region close to Render's `oregon`, such as `US West`).
+   1. Create an account at neon.com and a project named `fluenture` (PostgreSQL 18, the same area as Render's `virginia` region: `AWS US East 1 (N. Virginia)`).
    2. In **Connect**, choose the direct (not pooled) connection and copy the host, database, user and password.
    3. Build the JDBC URL: `jdbc:postgresql://<host>/<database>?sslmode=require`.
 2. **Web service (Render)**
