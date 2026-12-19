@@ -6,6 +6,13 @@ import { expect, test, type Page } from '@playwright/test';
  */
 
 async function installOffline(page: Page) {
+  // A device where the learner already logged in (the API is not part of this suite).
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      'fluenture.account',
+      JSON.stringify({ id: 'e2e-user', email: 'e2e@example.com' }),
+    );
+  });
   await page.goto('/');
   // The service worker is active once the app shell and every route chunk are precached.
   await page.evaluate(async () => {

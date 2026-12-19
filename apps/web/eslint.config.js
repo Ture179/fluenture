@@ -42,7 +42,12 @@ export default tseslint.config(
       // Loaders signal a missing page with `throw notFound()`, the router's own error object.
       '@typescript-eslint/only-throw-error': [
         'error',
-        { allow: [{ from: 'package', package: '@tanstack/router-core', name: 'NotFoundError' }] },
+        {
+          allow: [
+            { from: 'package', package: '@tanstack/router-core', name: 'NotFoundError' },
+            { from: 'package', package: '@tanstack/router-core', name: 'Redirect' },
+          ],
+        },
       ],
     },
   },

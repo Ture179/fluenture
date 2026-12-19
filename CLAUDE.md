@@ -98,7 +98,7 @@ pnpm format          # prettier --write
 pnpm format:check    # what CI runs
 
 # web (apps/web)
-pnpm web:dev                                  # dev server
+pnpm web:dev                                  # dev server; proxies /api to the API on :8080 (run it to log in)
 pnpm --filter @fluenture/web lint
 pnpm --filter @fluenture/web typecheck
 pnpm --filter @fluenture/web test             # vitest run

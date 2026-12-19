@@ -99,11 +99,47 @@
     "ready": "Hay una versión nueva de Fluenture.",
     "apply": "Actualizar"
   },
+  "auth": {
+    "welcome": {
+      "title": "Aprendé inglés entendiendo",
+      "text": "Lecciones que te explican todo antes de practicar, y repasos justo cuando te estás por olvidar.",
+      "createAccount": "Crear cuenta",
+      "haveAccount": "Ya tengo cuenta"
+    },
+    "signup": {
+      "title": "Creá tu cuenta",
+      "submit": "Crear cuenta",
+      "switchQuestion": "¿Ya tenés cuenta?",
+      "switchAction": "Entrá"
+    },
+    "login": {
+      "title": "Entrá a tu cuenta",
+      "submit": "Entrar",
+      "switchQuestion": "¿No tenés cuenta?",
+      "switchAction": "Creala"
+    },
+    "email": "Email",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 10 caracteres. Una frase es más fácil de recordar.",
+    "errors": {
+      "required": "Completá este campo.",
+      "emailInvalid": "Revisá el email.",
+      "passwordLength": "La contraseña tiene que tener entre 10 y 128 caracteres.",
+      "passwordInvalid": "Revisá la contraseña.",
+      "invalidCredentials": "El email o la contraseña no son correctos.",
+      "emailTaken": "Ya hay una cuenta con ese email. Probá entrar.",
+      "tooMany": "Hiciste muchos intentos. Probá de nuevo en unos minutos.",
+      "offline": "Necesitás conexión para crear tu cuenta o entrar la primera vez.",
+      "unknown": "Algo salió mal. Probá de nuevo."
+    }
+  },
   "placeholder": {
     "comingSoon": "Esta sección llega pronto."
   },
   "profile": {
     "title": "Perfil",
+    "account": "Cuenta",
+    "logOut": "Cerrar sesión",
     "theme": {
       "legend": "Tema",
       "system": "Sistema",

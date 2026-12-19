@@ -7,6 +7,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 
+import { createHttpAuthClient } from './account/auth';
 import { loadContent } from './content/loadContent';
 import { requestPersistentStorage } from './pwa/persistStorage';
 import { announceUpdate } from './pwa/updates';
@@ -23,7 +24,11 @@ const updateServiceWorker = registerSW({
 
 void requestPersistentStorage();
 
-const router = createAppRouter({ ...loadContent(), events: createIndexedDbEventStore() });
+const router = createAppRouter({
+  ...loadContent(),
+  events: createIndexedDbEventStore(),
+  auth: createHttpAuthClient(),
+});
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

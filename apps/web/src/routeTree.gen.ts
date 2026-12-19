@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TabsRouteImport } from './routes/_tabs'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ReviewSessionRouteImport } from './routes/review-session'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as TabsIndexRouteImport } from './routes/_tabs/index'
 import { Route as TabsProfileRouteImport } from './routes/_tabs/profile'
 import { Route as TabsProgressRouteImport } from './routes/_tabs/progress'
@@ -28,9 +31,24 @@ const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewSessionRoute = ReviewSessionRouteImport.update({
   id: '/review-session',
   path: '/review-session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TabsIndexRoute = TabsIndexRouteImport.update({
@@ -101,7 +119,10 @@ const LearnLanguageAreaSectionLessonPracticeRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof TabsIndexRoute
+  '/login': typeof LoginRoute
   '/review-session': typeof ReviewSessionRoute
+  '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
   '/profile': typeof TabsProfileRoute
   '/progress': typeof TabsProgressRoute
   '/review': typeof TabsReviewRoute
@@ -115,7 +136,10 @@ export interface FileRoutesByFullPath {
   '/learn/$language/$area/$section/$lesson/': typeof LearnLanguageAreaSectionLessonIndexRoute
 }
 export interface FileRoutesByTo {
+  '/login': typeof LoginRoute
   '/review-session': typeof ReviewSessionRoute
+  '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
   '/profile': typeof TabsProfileRoute
   '/progress': typeof TabsProgressRoute
   '/review': typeof TabsReviewRoute
@@ -132,7 +156,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_tabs': typeof TabsRouteWithChildren
+  '/login': typeof LoginRoute
   '/review-session': typeof ReviewSessionRoute
+  '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
   '/_tabs/profile': typeof TabsProfileRoute
   '/_tabs/progress': typeof TabsProgressRoute
   '/_tabs/review': typeof TabsReviewRoute
@@ -150,7 +177,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
     | '/review-session'
+    | '/signup'
+    | '/welcome'
     | '/profile'
     | '/progress'
     | '/review'
@@ -164,7 +194,10 @@ export interface FileRouteTypes {
     | '/learn/$language/$area/$section/$lesson/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/login'
     | '/review-session'
+    | '/signup'
+    | '/welcome'
     | '/profile'
     | '/progress'
     | '/review'
@@ -180,7 +213,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_tabs'
+    | '/login'
     | '/review-session'
+    | '/signup'
+    | '/welcome'
     | '/_tabs/profile'
     | '/_tabs/progress'
     | '/_tabs/review'
@@ -197,7 +233,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   TabsRoute: typeof TabsRouteWithChildren
+  LoginRoute: typeof LoginRoute
   ReviewSessionRoute: typeof ReviewSessionRoute
+  SignupRoute: typeof SignupRoute
+  WelcomeRoute: typeof WelcomeRoute
   LearnLanguageAreaIndexRoute: typeof LearnLanguageAreaIndexRoute
   LearnLanguageAreaSectionSituationRoute: typeof LearnLanguageAreaSectionSituationRoute
   LearnLanguageAreaSectionIndexRoute: typeof LearnLanguageAreaSectionIndexRoute
@@ -215,11 +254,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/review-session': {
       id: '/review-session'
       path: '/review-session'
       fullPath: '/review-session'
       preLoaderRoute: typeof ReviewSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_tabs/': {
@@ -331,7 +391,10 @@ const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   TabsRoute: TabsRouteWithChildren,
+  LoginRoute: LoginRoute,
   ReviewSessionRoute: ReviewSessionRoute,
+  SignupRoute: SignupRoute,
+  WelcomeRoute: WelcomeRoute,
   LearnLanguageAreaIndexRoute: LearnLanguageAreaIndexRoute,
   LearnLanguageAreaSectionSituationRoute:
     LearnLanguageAreaSectionSituationRoute,
