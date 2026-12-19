@@ -1,11 +1,13 @@
-import { computeStreak, localDayOf } from '@fluenture/lesson-engine';
+import { computeItemStates, computeStreak, localDayOf } from '@fluenture/lesson-engine';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ButtonLink } from '../../components/Button';
 import { Icon } from '../../components/Icon';
+import { AREA_ICONS, areaPalette } from '../../components/areaVisuals';
 import { findConfusions } from '../../practice/errorLog';
+import { areaProgress, type AreaProgress } from '../../progress/areaProgress';
 
 const RANGES = [7, 30] as const;
 
@@ -13,14 +15,21 @@ export const Route = createFileRoute('/_tabs/progress')({
   loader: async ({ context }) => {
     const answers = await context.events.all();
     const now = Date.now();
-    return { answers, now, streak: computeStreak(answers, localDayOf(now)) };
+    // One learning language for now; it stays data, never hard-coded.
+    const language = context.catalog.languages[0]?.code ?? 'en';
+    return {
+      answers,
+      now,
+      streak: computeStreak(answers, localDayOf(now)),
+      areas: areaProgress(context.lessons.values(), computeItemStates(answers), language),
+    };
   },
   component: ProgressPage,
 });
 
 function ProgressPage() {
   const { t } = useTranslation();
-  const { answers, now, streak } = Route.useLoaderData();
+  const { answers, now, streak, areas } = Route.useLoaderData();
   const { lessons } = Route.useRouteContext();
   const [days, setDays] = useState<(typeof RANGES)[number]>(7);
 
@@ -51,6 +60,19 @@ function ProgressPage() {
           </p>
         </div>
       </section>
+
+      {areas.length > 0 ? (
+        <section aria-labelledby="areas-heading" className="flex flex-col gap-3">
+          <h2 id="areas-heading" className="m-0 text-[19px] leading-[22px] font-black">
+            {t('progress.areasHeading')}
+          </h2>
+          <ul className="m-0 flex list-none flex-col gap-4 p-0">
+            {areas.map((entry) => (
+              <AreaProgressRow key={entry.area} progress={entry} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section aria-labelledby="errors-heading" className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
@@ -127,5 +149,40 @@ function ProgressPage() {
         )}
       </section>
     </div>
+  );
+}
+
+function AreaProgressRow({ progress }: { progress: AreaProgress }) {
+  const { t } = useTranslation();
+  const { area, total, notStarted, learning, known, mastered } = progress;
+  const percent = (count: number) => `${String((count / total) * 100)}%`;
+  const details = [
+    t('progress.known', { count: known }),
+    t('progress.learning', { count: learning }),
+    t('progress.notStarted', { count: notStarted }),
+  ];
+
+  return (
+    <li className="flex items-center gap-3">
+      <span
+        className={`flex size-11 flex-none items-center justify-center rounded-[14px] text-white ${areaPalette(area).header}`}
+      >
+        <Icon name={AREA_ICONS[area]} />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="m-0 text-base leading-5 font-extrabold">{t(`areas.${area}`)}</h3>
+          <span className="text-sm font-extrabold text-muted">
+            {t('progress.mastered', { count: mastered, total })}
+          </span>
+        </div>
+        <div aria-hidden="true" className="flex h-2.5 overflow-hidden rounded-full bg-subtle">
+          <span className="bg-primary" style={{ width: percent(mastered) }} />
+          <span className="bg-primary/55" style={{ width: percent(known) }} />
+          <span className="bg-primary/25" style={{ width: percent(learning) }} />
+        </div>
+        <p className="m-0 text-[13px] leading-[18px] text-muted">{details.join(' · ')}</p>
+      </div>
+    </li>
   );
 }
