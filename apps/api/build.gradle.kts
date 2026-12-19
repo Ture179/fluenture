@@ -46,6 +46,15 @@ tasks.withType<JavaCompile> {
     options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror", "-parameters"))
 }
 
+// The Docker image copies one jar with a stable name.
+tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") {
+    archiveFileName = "app.jar"
+}
+
+tasks.named<Jar>("jar") {
+    enabled = false
+}
+
 tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
     // Local development: emails (password reset links) are written to build/dev-emails.
     environment("FLUENTURE_EMAIL_PROVIDER", "file")

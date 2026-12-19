@@ -118,6 +118,9 @@ pnpm --filter @fluenture/content-schema test        # unit tests of the validato
 # lesson engine (packages/lesson-engine)
 pnpm --filter @fluenture/lesson-engine test         # answer evaluation and session composition
 
+# production image (ADR 0012; deploy steps in docs/deploy.md)
+docker build -t fluenture .
+
 # e2e (Playwright, against the production build; locally it uses the installed Chrome)
 pnpm --filter @fluenture/web build && pnpm --filter @fluenture/web e2e
 ```

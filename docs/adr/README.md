@@ -15,3 +15,4 @@ See [0001](0001-record-architecture-decisions.md) for the format and when to wri
 | [0009](0009-local-answer-event-log.md)         | Local answer event log                          | Accepted                               |
 | [0010](0010-mastery-and-spaced-repetition.md)  | Mastery levels and spaced repetition            | Accepted                               |
 | [0011](0011-accounts-sessions-and-sync.md)     | Accounts, sessions and sync                     | Accepted                               |
+| [0012](0012-hosting.md)                        | Hosting                                         | Accepted                               |

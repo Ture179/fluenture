@@ -58,8 +58,11 @@ class SecurityConfig {
                                 "/actuator/health",
                                 "/error")
                         .permitAll()
+                        .requestMatchers("/api/**", "/actuator/**")
+                        .authenticated()
+                        // The web app's static files (ADR 0012).
                         .anyRequest()
-                        .authenticated())
+                        .permitAll())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, e) -> {
                             response.setStatus(HttpStatus.UNAUTHORIZED.value());
                             response.setContentType(MediaType.APPLICATION_JSON_VALUE);

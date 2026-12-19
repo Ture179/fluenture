@@ -1,0 +1,21 @@
+# Production (ADR 0012). Secrets come from environment variables set in the hosting provider:
+# SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, FLUENTURE_APP_URL.
+server:
+  # The host sets PORT.
+  port: ${PORT:8080}
+  # TLS ends at the host's proxy: trust its X-Forwarded-* headers for the client address
+  # (rate limiting) and the original scheme.
+  forward-headers-strategy: framework
+  shutdown: graceful
+
+spring:
+  datasource:
+    hikari:
+      # A free database allows few connections; one instance needs few.
+      maximum-pool-size: 5
+      minimum-idle: 1
+
+fluenture:
+  email:
+    # No custom domain yet, so no email provider: password reset emails are not sent.
+    provider: ${FLUENTURE_EMAIL_PROVIDER:none}
