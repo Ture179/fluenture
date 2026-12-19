@@ -1,4 +1,5 @@
 import type { DialogueLine } from '@fluenture/content-schema';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '../components/Icon';
@@ -15,11 +16,12 @@ interface DialogueProps {
 /** Mini dialogue on the idea page: the lesson's items together, in context (ADR 0007). */
 export function Dialogue({ lines, lang, highlightClass, onListen }: DialogueProps) {
   const { t } = useTranslation();
+  const id = useId();
   const speakers = [...new Set(lines.map((line) => line.speaker))];
 
   return (
-    <section aria-labelledby="intro-dialogue" className="flex flex-col gap-2">
-      <SectionLabel id="intro-dialogue">{t('lesson.dialogue')}</SectionLabel>
+    <section aria-labelledby={id} className="flex flex-col gap-2">
+      <SectionLabel id={id}>{t('lesson.dialogue')}</SectionLabel>
       <ol className="m-0 flex list-none flex-col gap-2 p-0">
         {lines.map((line, index) => {
           const second = speakers.indexOf(line.speaker) % 2 === 1;
