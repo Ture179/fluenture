@@ -331,6 +331,207 @@
       "sentence": "I forgot to text you back. My ___!",
       "answer": "bad",
       "explanation": "«My bad» es «fue culpa mía» para errores chicos."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-13",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.sounds-good"],
+      "prompt": "Tu amigo propone «Let's grab pizza at eight». ¿Cómo aceptás?",
+      "answer": "Sounds good!",
+      "distractors": ["It sounds well!", "Sounds good to me it!", "Good sounds!"],
+      "explanation": "Sounds good es la forma corta de that sounds good: con sound va good, no well."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-14",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.no-way"],
+      "prompt": "¿Qué significa «No way!» cuando te cuentan algo increíble?",
+      "answer": "¡No te puedo creer!",
+      "distractors": ["¡No hay camino!", "¡No hay salida!", "¡No sé cómo!"],
+      "explanation": "Ante una noticia increíble, No way! es «¡no puede ser!», no habla de caminos."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-15",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.honestly"],
+      "prompt": "¿Qué significa «Honestly, I don't mind»?",
+      "answer": "La verdad, no me molesta.",
+      "distractors": [
+        "Sinceramente, no me importás.",
+        "Honestamente, no tengo mente.",
+        "La verdad, no me acuerdo."
+      ],
+      "explanation": "Honestly abre una opinión sincera y I don't mind es «no me molesta»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-16",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.im-beat"],
+      "prompt": "¿En qué situación decís «I'm beat»?",
+      "answer": "Volvés de correr diez kilómetros.",
+      "distractors": [
+        "Perdiste un partido de tenis.",
+        "Te aburriste en una clase.",
+        "Te pegaron en la calle."
+      ],
+      "explanation": "I'm beat es estar agotado; no tiene que ver con perder ni con que te peguen."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-17",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.reactions.my-bad"],
+      "prompt": "Le pisaste el pie a un amigo sin querer. ¿Qué decís?",
+      "answer": "Oops, my bad!",
+      "distractors": ["Oops, my wrong!", "Oops, bad me!", "Oops, my fault is!"],
+      "explanation": "My bad es la disculpa informal para un error chico."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-18",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.reactions.sounds-good"],
+      "instruction": "Elegí la opción para aceptar.",
+      "sentence": "Pick you up at seven? — ___ good!",
+      "answer": "Sounds",
+      "distractors": ["Sound like", "It's sound", "Listens"],
+      "explanation": "Sounds good es la forma corta de that sounds good."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-19",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.honestly"],
+      "prompt": "Completá: «___, I think the first movie was better.»",
+      "answer": "Honestly",
+      "distractors": ["Sincerely", "Honest", "In honesty"],
+      "explanation": "Para dar una opinión sincera va honestly; sincerely se usa para cerrar cartas."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-20",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.reactions.no-way"],
+      "instruction": "Elegí la reacción de sorpresa.",
+      "sentence": "She's moving to Japan next month? ___!",
+      "answer": "No way",
+      "distractors": ["No how", "Not way", "My bad"],
+      "explanation": "No way! muestra sorpresa ante una noticia increíble."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-21",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.im-beat"],
+      "prompt": "¿Cuál suena natural después de un día largo?",
+      "answer": "I'm beat. I'm going straight to bed.",
+      "distractors": [
+        "I'm beaten. I'm going straight to bed.",
+        "I'm tiring. I'm going straight to bed.",
+        "I'm boring. I'm going straight to bed."
+      ],
+      "explanation": "Para «estoy agotado» va I'm beat; beaten es derrotado y boring es aburrido."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-22",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.reactions.my-bad"],
+      "instruction": "Elegí la palabra que falta.",
+      "sentence": "Sorry, I took your seat. ___ bad!",
+      "answer": "My",
+      "distractors": ["Me", "I", "Mine"],
+      "explanation": "La disculpa informal es my bad, con el posesivo my."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-23",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.no-way"],
+      "prompt": "Tu hermano te pide plata prestada por tercera vez en el mes. ¿Cómo te negás con fuerza?",
+      "answer": "No way!",
+      "distractors": ["My bad!", "Sounds good!", "I'm beat!"],
+      "explanation": "No way! también sirve para negarse con fuerza: «ni loco»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-24",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.reactions.sounds-good", "en.reactions.honestly"],
+      "prompt": "A: «Should we cook at home tonight?» B: «___ I'm too tired to go out.»",
+      "answer": "Honestly, that sounds good.",
+      "distractors": [
+        "Honest, that sounds good.",
+        "Sincerely, that sounds well.",
+        "Honestly, that sounds well."
+      ],
+      "explanation": "Va honestly para la opinión y sounds good, porque con sound va un adjetivo."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-25",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.honestly"],
+      "instruction": "Completá: «la verdad,…».",
+      "sentence": "___, I don't really like sushi.",
+      "answer": "Honestly",
+      "acceptedAlternatives": ["To be honest"],
+      "explanation": "Honestly abre una opinión sincera."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-26",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.no-way"],
+      "instruction": "Completá la reacción de sorpresa.",
+      "sentence": "You won the lottery? No ___!",
+      "answer": "way",
+      "explanation": "No way! es «¡no puede ser!»."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-27",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.sounds-good"],
+      "instruction": "Escribí la palabra que falta.",
+      "sentence": "Let's study together tomorrow. — That ___ good.",
+      "answer": "sounds",
+      "explanation": "That sounds good lleva -s porque el sujeto es that."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-28",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.im-beat"],
+      "instruction": "Completá: «estoy muerto de cansancio».",
+      "sentence": "After that ten-hour shift, I'm totally ___.",
+      "answer": "beat",
+      "acceptedAlternatives": ["exhausted"],
+      "explanation": "I'm beat es la forma informal de decir que estás agotado."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-29",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.my-bad"],
+      "instruction": "Completá la disculpa informal.",
+      "sentence": "Oops, I sent the email to the wrong person. ___ bad.",
+      "answer": "My",
+      "explanation": "My bad es la disculpa informal para un error chico."
+    },
+    {
+      "id": "en.expressions.small-talk.2.ex-30",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.reactions.honestly"],
+      "instruction": "Escribí honest u honestly.",
+      "sentence": "Can I be ___ with you? I didn't like the plan.",
+      "answer": "honest",
+      "explanation": "Después de be va el adjetivo honest; honestly es el adverbio."
     }
   ]
 }

@@ -319,6 +319,209 @@
       "sentence": "I'm ___ with this assignment.",
       "answer": "struggling",
       "explanation": "Después de «I'm» va el verbo con -ing: «struggling»."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-13",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.everyday-verbs.deal-with"],
+      "prompt": "¿Qué significa «I'll deal with it tomorrow»?",
+      "answer": "Me ocupo mañana.",
+      "distractors": ["Lo negocio mañana.", "Lo reparto mañana.", "Lo vendo mañana."],
+      "explanation": "Deal with es ocuparse de algo; no tiene que ver con negociar ni repartir."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-14",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.everyday-verbs.achieve"],
+      "prompt": "¿Qué significa «She achieved a lot this year»?",
+      "answer": "Logró mucho este año.",
+      "distractors": [
+        "Archivó mucho este año.",
+        "Ahorró mucho este año.",
+        "Alcanzó a mucha gente este año."
+      ],
+      "explanation": "Achieve es lograr algo con esfuerzo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-15",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.everyday-verbs.afford"],
+      "prompt": "¿Cuál es correcta?",
+      "answer": "We can't afford to travel this year.",
+      "distractors": [
+        "We don't afford to travel this year.",
+        "We can't afford us to travel this year.",
+        "We can't afford for travel this year."
+      ],
+      "explanation": "Afford casi siempre va con can o can't, y después to más el verbo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-16",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.everyday-verbs.struggle"],
+      "prompt": "¿Cuál usa bien «struggle»?",
+      "answer": "She struggles with English pronunciation.",
+      "distractors": [
+        "English pronunciation struggles her.",
+        "She struggles English pronunciation.",
+        "She is struggle with English pronunciation."
+      ],
+      "explanation": "La persona es el sujeto: she struggles with algo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-17",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.everyday-verbs.avoid"],
+      "prompt": "¿Qué significa «He's avoiding me»?",
+      "answer": "Me está esquivando.",
+      "distractors": ["Me está avisando.", "Me está esperando.", "Me está ayudando."],
+      "explanation": "Avoid es evitar o esquivar; avisar se dice let know."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-18",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.everyday-verbs.deal-with"],
+      "instruction": "Elegí la opción correcta.",
+      "sentence": "How do you ___ stress at work?",
+      "answer": "deal with",
+      "distractors": ["deal", "deal to", "treat with"],
+      "explanation": "Deal siempre va con with cuando es lidiar con algo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-19",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.everyday-verbs.avoid"],
+      "prompt": "Completá: «I always avoid ___ in rush hour.»",
+      "answer": "driving",
+      "distractors": ["to drive", "drive", "of driving"],
+      "explanation": "Después de avoid va el verbo con -ing."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-20",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.everyday-verbs.struggle"],
+      "instruction": "Elegí la opción correcta.",
+      "sentence": "Many students ___ to pay rent.",
+      "answer": "struggle",
+      "distractors": ["fight", "suffer", "cost"],
+      "explanation": "Struggle to es costarle a alguien hacer algo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-21",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.everyday-verbs.achieve"],
+      "prompt": "¿Cuál es correcta?",
+      "answer": "We achieved great results.",
+      "distractors": [
+        "We achieved to get great results.",
+        "We achieved at great results.",
+        "We achieved of great results."
+      ],
+      "explanation": "Achieve va directo con lo que se logra, sin to ni preposición."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-22",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.everyday-verbs.afford"],
+      "instruction": "Elegí la opción correcta.",
+      "sentence": "I can't ___ to lose this job.",
+      "answer": "afford",
+      "distractors": ["allow me", "permit", "pay"],
+      "explanation": "Can't afford to es «no me puedo dar el lujo de»."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-23",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.everyday-verbs.struggle"],
+      "prompt": "¿Cómo decís «Me cuesta levantarme temprano»?",
+      "answer": "I struggle to wake up early.",
+      "distractors": [
+        "It costs me to wake up early.",
+        "Waking up early costs me a lot.",
+        "I'm struggled to wake up early."
+      ],
+      "explanation": "«Me cuesta» no se traduce con cost: en inglés la persona es el sujeto de struggle."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-24",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.avoid"],
+      "instruction": "Completá: «evitar».",
+      "sentence": "I try to ___ sugar.",
+      "answer": "avoid",
+      "explanation": "Avoid es evitar."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-25",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.achieve"],
+      "instruction": "Completá: «lograr».",
+      "sentence": "You can ___ anything if you work hard.",
+      "answer": "achieve",
+      "explanation": "Achieve es lograr algo con esfuerzo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-26",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.afford"],
+      "instruction": "Completá: «poder pagar».",
+      "sentence": "Can you ___ a new laptop?",
+      "answer": "afford",
+      "explanation": "Afford es tener la plata para algo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-27",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.deal-with"],
+      "instruction": "Completá con el verbo que falta.",
+      "sentence": "I have too many problems to ___ with.",
+      "answer": "deal",
+      "explanation": "Deal with es lidiar con algo."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-28",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.struggle"],
+      "instruction": "Escribí «struggle» en pasado.",
+      "sentence": "He ___ to find a job last year.",
+      "answer": "struggled",
+      "explanation": "Struggle es regular: struggled."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-29",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.avoid"],
+      "instruction": "Escribí «drink» en la forma correcta.",
+      "sentence": "Avoid ___ too much coffee.",
+      "answer": "drinking",
+      "explanation": "Después de avoid va el verbo con -ing."
+    },
+    {
+      "id": "en.vocabulary.everyday-verbs.1.ex-30",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.everyday-verbs.achieve"],
+      "instruction": "Completá: «lograr».",
+      "sentence": "Did you ___ what you wanted?",
+      "answer": "achieve",
+      "explanation": "Con did el verbo queda en forma base: achieve."
     }
   ]
 }

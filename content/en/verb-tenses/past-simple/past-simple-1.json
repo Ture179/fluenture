@@ -261,6 +261,213 @@
       "answer": "didn't",
       "acceptedAlternatives": ["did not"],
       "explanation": "Para negar en pasado: «didn't» más el verbo en forma base."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-12",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.irregular"],
+      "prompt": "¿Cuál es el pasado de «buy»?",
+      "answer": "bought",
+      "distractors": ["buyed", "brought", "buied"],
+      "explanation": "Buy es irregular: bought; brought es el pasado de bring."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-13",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.regular"],
+      "prompt": "¿Cuál está bien escrita?",
+      "answer": "studied",
+      "distractors": ["studyed", "studed", "studiet"],
+      "explanation": "Si el verbo termina en consonante más y, la y cambia a i: studied."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-14",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.did"],
+      "prompt": "¿Cuál es la negación correcta?",
+      "answer": "We didn't go out last night.",
+      "distractors": [
+        "We didn't went out last night.",
+        "We don't went out last night.",
+        "We not went out last night."
+      ],
+      "explanation": "Con didn't el verbo vuelve a la forma base: didn't go."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-15",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.irregular"],
+      "prompt": "¿Cuál es el pasado de «think»?",
+      "answer": "thought",
+      "distractors": ["thinked", "taught", "thank"],
+      "explanation": "Think es irregular: thought; taught es el pasado de teach."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-16",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.past.regular"],
+      "prompt": "¿Cuál habla del pasado?",
+      "answer": "She stopped smoking last year.",
+      "distractors": [
+        "She stops smoking last year.",
+        "She stoped smoking last year.",
+        "She is stop smoking last year."
+      ],
+      "explanation": "Stop duplica la p antes de -ed: stopped."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-17",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Elegí el pasado correcto.",
+      "sentence": "I ___ my keys at home this morning.",
+      "answer": "left",
+      "distractors": ["leaved", "leave", "lefted"],
+      "explanation": "Leave es irregular: su pasado es left."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-18",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.did"],
+      "instruction": "Elegí la palabra que falta.",
+      "sentence": "Where ___ you go on holiday last year?",
+      "answer": "did",
+      "distractors": ["do", "were", "went"],
+      "explanation": "Para preguntar en pasado se usa did, y el verbo queda en forma base."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-19",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.past.regular"],
+      "prompt": "Completá: «The movie ___ at nine and finished at eleven.»",
+      "answer": "started",
+      "distractors": ["start", "starts", "was start"],
+      "explanation": "Habla de algo terminado, como finished, así que va started."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-20",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Elegí el pasado correcto.",
+      "sentence": "She ___ me a really nice message yesterday.",
+      "answer": "wrote",
+      "distractors": ["writed", "written", "writes"],
+      "explanation": "Write es irregular: wrote en pasado y written en participio."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-21",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.past.did", "en.past.irregular"],
+      "prompt": "¿Cuál es la pregunta correcta?",
+      "answer": "What did you eat for lunch?",
+      "distractors": [
+        "What did you ate for lunch?",
+        "What you ate for lunch?",
+        "What do you ate for lunch?"
+      ],
+      "explanation": "Con did el verbo queda en forma base: did you eat, no did you ate."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-22",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.past.did"],
+      "instruction": "Elegí la forma correcta para negar.",
+      "sentence": "When I watched it, I ___ like the ending at all.",
+      "answer": "didn't",
+      "distractors": ["don't", "wasn't", "not"],
+      "explanation": "Habla del pasado, así que la negación es didn't más el verbo base."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-23",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.past.irregular"],
+      "prompt": "Completá: «We ___ the bus because we ___ late.»",
+      "answer": "took / were",
+      "distractors": ["taked / were", "took / was", "take / are"],
+      "explanation": "Take es irregular (took) y con we el pasado de be es were."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-24",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.regular"],
+      "instruction": "Escribí «study» en pasado.",
+      "sentence": "We ___ for the exam all weekend.",
+      "answer": "studied",
+      "explanation": "Consonante más y: la y cambia a i y se agrega -ed."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-25",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Escribí «have» en pasado.",
+      "sentence": "I ___ a coffee before class.",
+      "answer": "had",
+      "explanation": "Have es irregular: had."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-26",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Escribí «win» en pasado.",
+      "sentence": "They ___ the game 3-1.",
+      "answer": "won",
+      "explanation": "Win es irregular: won."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-27",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.did"],
+      "instruction": "Completá la pregunta.",
+      "sentence": "___ you like the concert?",
+      "answer": "Did",
+      "explanation": "Las preguntas en pasado empiezan con did."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-28",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.did"],
+      "instruction": "Completá la negación.",
+      "sentence": "He ___ answer my call.",
+      "answer": "didn't",
+      "acceptedAlternatives": ["did not"],
+      "explanation": "La negación en pasado es didn't más el verbo base."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-29",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.irregular"],
+      "instruction": "Escribí «go» en pasado.",
+      "sentence": "I ___ to Mendoza last month.",
+      "answer": "went",
+      "explanation": "Go es irregular: went."
+    },
+    {
+      "id": "en.verb-tenses.past-simple.1.ex-30",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.past.regular"],
+      "instruction": "Escribí «move» en pasado.",
+      "sentence": "She ___ to Spain in 2019.",
+      "answer": "moved",
+      "explanation": "Move termina en e, así que solo se agrega -d: moved."
     }
   ]
 }

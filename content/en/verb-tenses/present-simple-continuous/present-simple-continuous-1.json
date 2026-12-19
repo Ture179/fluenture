@@ -264,6 +264,218 @@
       "sentence": "I ___ some help with this.",
       "answer": "need",
       "explanation": "«Need» es de estado: va en simple, aunque hables de ahora."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-12",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.present-continuous"],
+      "prompt": "¿Cuál describe algo temporal?",
+      "answer": "I'm staying with my parents this month.",
+      "distractors": [
+        "I stay with my parents this month.",
+        "I'm stay with my parents this month.",
+        "I've been stay with my parents this month."
+      ],
+      "explanation": "Algo temporal, como this month, va en presente continuo: I'm staying."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-13",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.present-simple"],
+      "prompt": "¿Cuál habla de una rutina?",
+      "answer": "He usually gets up at seven.",
+      "distractors": [
+        "He's usually getting up at seven.",
+        "He usually get up at seven.",
+        "He usually is getting up at seven."
+      ],
+      "explanation": "Las rutinas van en present simple, y con he el verbo lleva -s: gets."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-14",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "prompt": "¿Cuál es correcta?",
+      "answer": "This soup tastes amazing.",
+      "distractors": [
+        "This soup is tasting amazing.",
+        "This soup taste amazing.",
+        "This soup tasting amazing."
+      ],
+      "explanation": "Taste, cuando describe cómo sabe algo, es un verbo de estado: va en present simple."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-15",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.present-simple"],
+      "prompt": "¿Cuál es la pregunta correcta?",
+      "answer": "Does she like coffee?",
+      "distractors": ["Does she likes coffee?", "Is she liking coffee?", "Do she like coffee?"],
+      "explanation": "Con she la pregunta usa does, y el verbo queda en forma base."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-16",
+      "type": "multiple-choice",
+      "phase": "recognize",
+      "itemIds": ["en.tenses.present-continuous"],
+      "prompt": "¿Qué significa «I'm working from home this week»?",
+      "answer": "Esta semana trabajo desde casa.",
+      "distractors": [
+        "Siempre trabajo desde casa.",
+        "La semana pasada trabajé desde casa.",
+        "Nunca trabajo desde casa."
+      ],
+      "explanation": "El presente continuo con this week marca algo temporal, no un hábito."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-17",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "Water ___ at 100 degrees.",
+      "answer": "boils",
+      "distractors": ["is boiling", "boil", "boiling"],
+      "explanation": "Un hecho que siempre es cierto va en present simple."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-18",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-continuous"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "Can you call back later? I ___ right now.",
+      "answer": "am driving",
+      "distractors": ["drive", "driving", "am drive"],
+      "explanation": "Right now marca algo que está pasando en este momento: presente continuo."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-19",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "prompt": "Completá: «Sorry, I don't ___ your name.»",
+      "answer": "remember",
+      "distractors": ["am remembering", "remembering", "remembers"],
+      "explanation": "Remember es un verbo de estado: va en present simple."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-20",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "My sister ___ meat.",
+      "answer": "doesn't eat",
+      "distractors": ["don't eat", "isn't eat", "doesn't eats"],
+      "explanation": "Con she la negación es doesn't más el verbo base."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-21",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-simple", "en.tenses.present-continuous"],
+      "prompt": "Completá: «He ___ in a café, but this month he ___ at a hotel.»",
+      "answer": "works / is working",
+      "distractors": ["is working / works", "works / works", "working / is work"],
+      "explanation": "Lo de siempre va en present simple y lo temporal en presente continuo."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-22",
+      "type": "fill-blank",
+      "phase": "use",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "instruction": "Elegí la forma correcta.",
+      "sentence": "This bag ___ to my sister.",
+      "answer": "belongs",
+      "distractors": ["is belonging", "belong", "belonging"],
+      "explanation": "Belong es un verbo de estado: va en present simple, con -s."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-23",
+      "type": "multiple-choice",
+      "phase": "use",
+      "itemIds": ["en.tenses.present-continuous"],
+      "prompt": "¿Cuál es correcta para algo que está pasando ahora?",
+      "answer": "Look! It's snowing.",
+      "distractors": ["Look! It snows.", "Look! It snowing.", "Look! It's snow."],
+      "explanation": "Look! muestra que pasa ahora, así que va presente continuo: it's snowing."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-24",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Escribí «go» en la forma correcta.",
+      "sentence": "He ___ to work by train.",
+      "answer": "goes",
+      "explanation": "Con he, go lleva -es: goes."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-25",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-continuous"],
+      "instruction": "Escribí «look» en presente continuo.",
+      "sentence": "I ___ for my keys. Have you seen them?",
+      "answer": "am looking",
+      "acceptedAlternatives": ["'m looking"],
+      "explanation": "Algo que está pasando ahora va en presente continuo."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-26",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "instruction": "Escribí «think» en la forma correcta.",
+      "sentence": "I ___ you're right.",
+      "answer": "think",
+      "explanation": "Think con el sentido de opinar es un verbo de estado: present simple."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-27",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Completá la pregunta.",
+      "sentence": "___ you speak Italian?",
+      "answer": "Do",
+      "explanation": "Las preguntas en present simple con you empiezan con do."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-28",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-continuous"],
+      "instruction": "Completá con el auxiliar que falta.",
+      "sentence": "What ___ you doing right now?",
+      "answer": "are",
+      "explanation": "El presente continuo con you usa are: What are you doing?"
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-29",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.stative-verbs"],
+      "instruction": "Escribí «understand» en la forma correcta.",
+      "sentence": "I don't ___ this exercise.",
+      "answer": "understand",
+      "explanation": "Understand es un verbo de estado: va en present simple."
+    },
+    {
+      "id": "en.verb-tenses.present-simple-continuous.1.ex-30",
+      "type": "fill-blank",
+      "phase": "produce",
+      "itemIds": ["en.tenses.present-simple"],
+      "instruction": "Completá la negación.",
+      "sentence": "We ___ work on Sundays.",
+      "answer": "don't",
+      "acceptedAlternatives": ["do not"],
+      "explanation": "Con we la negación en present simple es don't."
     }
   ]
 }
